@@ -1,18 +1,28 @@
 # Muhammad Ahmad Bajwa — Portfolio
 
-A 3D, animated personal portfolio built with React, Three.js and Tailwind CSS. Content is sourced
-from the LinkedIn profile at
-[linkedin.com/in/muhammad-ahmad-bajwa-b7594b381](https://www.linkedin.com/in/muhammad-ahmad-bajwa-b7594b381).
+Personal portfolio for **Muhammad Ahmad Bajwa** — Computer Science student at UET Lahore, full stack developer and cybersecurity enthusiast.
+
+Live content is based on his LinkedIn profile:  
+[linkedin.com/in/muhammad-ahmad-bajwa-b7594b381](https://www.linkedin.com/in/muhammad-ahmad-bajwa-b7594b381)
+
+## Features
+
+- Space-themed UI with CSS starfield (lightweight — no WebGL on the main experience)
+- Multi-page routing so Projects and Certificates load only when opened
+- Downloadable professional PDF resume from the hero
+- Responsive layout for desktop, tablet and mobile
+- Certificate images, issuer logos and credential links
+- Framer Motion scroll animations with `prefers-reduced-motion` support
 
 ## Tech stack
 
-| Purpose        | Library                                    |
-| -------------- | ------------------------------------------ |
-| Framework      | React 19 + Vite 8                          |
-| 3D rendering   | Three.js, @react-three/fiber, @react-three/drei |
-| Animation      | Framer Motion                              |
-| Styling        | Tailwind CSS 4                             |
-| Fonts          | Sora, JetBrains Mono                       |
+| Purpose   | Library                          |
+| --------- | -------------------------------- |
+| Framework | React 19 + Vite 8                |
+| Routing   | React Router (HashRouter)        |
+| Animation | Framer Motion                    |
+| Styling   | Tailwind CSS 4                   |
+| Fonts     | Space Grotesk, JetBrains Mono    |
 
 ## Getting started
 
@@ -23,55 +33,96 @@ npm run build    # production bundle in dist/
 npm run preview  # preview the production bundle
 ```
 
-## Editing your content
+**Important:** Use the Vite URL (`http://localhost:5173` or `http://127.0.0.1:5173`) while developing. Opening `dist/index.html` directly shows a stale build until you run `npm run build` again.
 
-Everything shown on the page — bio, skills, experience, projects, certifications and education —
-lives in a single file:
+## Pages
+
+| Route (hash)        | Contents                                      |
+| ------------------- | --------------------------------------------- |
+| `/#/`               | Home — Hero, About, Skills, Experience, Contact |
+| `/#/projects`       | Full projects gallery (lazy-loaded)           |
+| `/#/certificates`   | Certificates gallery with filters (lazy-loaded) |
+
+## Editing content
+
+All copy and data live in one file:
 
 ```
 src/data/profile.js
 ```
 
-Update the arrays there and the UI follows automatically. To swap the portrait, replace
-`src/assets/ahmad.png` with a new image of the same name.
+Update bio, skills, experience, projects, certifications, education and nav links there.  
+Swap the portrait by replacing `src/assets/ahmad.png`.
 
-## Structure
+### Resume
+
+- HTML source: `public/resume/Muhammad-Ahmad-Bajwa-Resume.html`
+- Downloadable PDF: `public/resume/Muhammad-Ahmad-Bajwa-Resume.pdf`
+- Hero button uses `profile.resume` from `src/data/profile.js`
+
+To regenerate the PDF after editing the HTML (Chrome/Edge required):
+
+```bash
+# From the project root (PowerShell example)
+$html = (Resolve-Path "public\resume\Muhammad-Ahmad-Bajwa-Resume.html").Path
+$pdf  = (Join-Path (Get-Location) "public\resume\Muhammad-Ahmad-Bajwa-Resume.pdf")
+$uri  = "file:///" + ($html -replace '\\','/')
+& "C:\Program Files\Google\Chrome\Application\chrome.exe" --headless=new --disable-gpu --no-pdf-header-footer --print-to-pdf="$pdf" "$uri"
+```
+
+### Logos & certificates
+
+- Institution / issuer logos: `src/assets/logo-*.png`
+- Certificate images: `public/certs/*.png`
+- Helper scripts (optional): `scripts/render-certs.mjs`, `scripts/trim-certs.mjs`
+
+## Project structure
 
 ```
 src/
-  App.jsx                 page composition
-  index.css               Tailwind theme, glassmorphism and keyframes
-  data/profile.js         all portfolio content
-  assets/ahmad.png        portrait
-  three/
-    BackgroundScene.jsx   fixed starfield, drifting blobs, camera parallax
-    HeroCore.jsx          orbiting atom centrepiece with electron trails
+  App.jsx                 HashRouter + layout shell
+  main.jsx
+  index.css               Theme, glass panels, animations
+  data/profile.js         All portfolio content
+  assets/                 Portrait + logos
+  pages/
+    HomePage.jsx
+    ProjectsPage.jsx
+    CertificatesPage.jsx
   components/
-    Preloader.jsx         boot animation
-    CursorGlow.jsx        pointer spotlight (desktop only)
-    Navbar.jsx            scroll-spy nav + scroll progress bar
-    Hero.jsx              typewriter intro, stats, marquee
-    About.jsx             portrait tilt card, bio, education
-    Skills.jsx            grouped skill cards
-    Experience.jsx        scroll-driven timeline
-    Projects.jsx          project tilt cards
-    Certifications.jsx    credential tilt cards
-    Contact.jsx           call to action
-    Footer.jsx
-    ui/Section.jsx        section shell + heading
-    ui/TiltCard.jsx       3D tilt + spotlight wrapper
+    Hero.jsx              Intro, CTAs, resume download
+    About.jsx             Bio + education
+    Skills.jsx
+    Experience.jsx
+    Projects.jsx
+    Certifications.jsx
+    ExploreLinks.jsx      Home links to Projects / Certificates
+    Contact.jsx
+    Navbar.jsx / Footer.jsx
+    Starfield.jsx         CSS stars (performance-friendly)
+    Preloader.jsx
+    ui/Section.jsx
+    ui/TiltCard.jsx
+public/
+  certs/                  Certificate images
+  resume/                 Resume HTML + PDF
 ```
 
 ## Deploying
 
-The build output is a fully static `dist/` folder and `base` is set to `./`, so it works on any
-static host.
+The build output is a static `dist/` folder with `base: './'`, so it works on most static hosts. Hash routing means deep links work without special server rewrite rules.
 
-- **Vercel / Netlify** — build command `npm run build`, output directory `dist`.
-- **GitHub Pages** — push `dist/` to a `gh-pages` branch, or use an action that builds and publishes it.
+- **Vercel / Netlify** — build command `npm run build`, publish directory `dist`
+- **GitHub Pages** — publish `dist/`, or use an action that builds and deploys it
 
-## Notes on accessibility and performance
+## Performance notes
 
-- All motion is disabled for users with `prefers-reduced-motion: reduce`.
-- The cursor spotlight only mounts on devices with a fine pointer.
-- Canvas device pixel ratio is capped so the 3D scenes stay smooth on laptops and phones.
+- Projects and Certificates are code-split and only load on their routes
+- Heavy 3D / WebGL scenes and cursor glow were removed to keep scrolling smooth
+- Glass blur is reduced on mobile; motion respects `prefers-reduced-motion`
+- Certificate images use lazy loading
+
+## Contact
+
+- Email: muhammadahmadbajwa811@gmail.com  
+- LinkedIn: [muhammad-ahmad-bajwa-b7594b381](https://www.linkedin.com/in/muhammad-ahmad-bajwa-b7594b381)
