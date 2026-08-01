@@ -53,16 +53,16 @@ export default function Certifications() {
   return (
     <Section id="certifications">
       <SectionHeading
-        eyebrow="Orbit 05 &middot; Credentials"
+        eyebrow={"Orbit 05 \u00B7 Credentials"}
         title={
           <>
             Licenses &amp; <span className="text-gradient">certifications</span>
           </>
         }
-        subtitle="17 licenses and certifications from Google, LinkedIn Learning and DigiSkills.pk, plus internship credentials and certificates from bootcamps, masterclasses and competitions — each shown with its original certificate. Click any certificate to view it full size."
+        subtitle={"Credentials from Google, Coursera, LinkedIn Learning and DigiSkills.pk, plus internships, bootcamps and competitions \u2014 each shown with its original certificate. Tap any card to open the full image."}
       />
 
-      <div className="mb-10 flex flex-wrap gap-2.5">
+      <div className="-mx-4 mb-8 flex gap-2 overflow-x-auto px-4 pb-1 [-ms-overflow-style:none] [scrollbar-width:none] sm:mx-0 sm:mb-10 sm:flex-wrap sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden">
         {certificationFilters.map((key) => {
           const active = filter === key
           return (
@@ -70,10 +70,10 @@ export default function Certifications() {
               key={key}
               type="button"
               onClick={() => setFilter(key)}
-              className={`relative rounded-full px-5 py-2.5 text-[13px] font-medium transition ${
+              className={`relative shrink-0 rounded-full px-4 py-2 text-[12px] font-medium transition sm:px-5 sm:py-2.5 sm:text-[13px] ${
                 active
                   ? 'text-white'
-                  : 'border border-white/10 bg-white/[0.03] text-slate-400 hover:border-white/20 hover:text-slate-100'
+                  : 'glass text-slate-400 hover:border-white/25 hover:text-slate-100'
               }`}
             >
               {active && (
@@ -96,16 +96,15 @@ export default function Certifications() {
         })}
       </div>
 
-      <motion.div layout className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-        <AnimatePresence mode="popLayout">
+      <div className="grid gap-4 sm:gap-5 md:grid-cols-2 xl:grid-cols-3">
+        <AnimatePresence mode="popLayout" initial={false}>
           {visible.map((cert) => (
             <motion.div
               key={cert.title + cert.issuer}
-              layout
-              initial={{ opacity: 0, y: 34, scale: 0.96 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.94 }}
-              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
               className="h-full"
             >
               <TiltCard glow={cert.accent} intensity={7} className="h-full">
@@ -138,10 +137,10 @@ export default function Certifications() {
                     </a>
                   )}
 
-                  <div className="flex flex-1 flex-col p-6">
-                    <div className="flex items-start gap-4">
+                  <div className="flex flex-1 flex-col p-4 sm:p-6">
+                    <div className="flex items-start gap-3 sm:gap-4">
                       <div
-                        className="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-xl border"
+                        className="grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-xl border sm:h-12 sm:w-12"
                         style={{
                           borderColor: `${cert.accent}33`,
                           background: cert.logo ? '#ffffff' : `${cert.accent}10`,
@@ -166,7 +165,7 @@ export default function Certifications() {
                         <p className="mt-1 text-[13px]" style={{ color: cert.accent }}>
                           {cert.issuer}
                           {cert.platform && (
-                            <span className="text-slate-500"> &middot; {cert.platform}</span>
+                            <span className="text-slate-500"> {'\u00B7'} {cert.platform}</span>
                           )}
                         </p>
                         <p className="mt-1 font-mono text-[10px] tracking-[0.14em] text-slate-500 uppercase">
@@ -179,7 +178,10 @@ export default function Certifications() {
 
                     <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5">
                       {cert.credentialId ? (
-                        <span className="rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1.5 font-mono text-[10px] text-slate-400">
+                        <span
+                          title={cert.credentialId}
+                          className="max-w-[min(100%,14rem)] truncate rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1.5 font-mono text-[10px] text-slate-400 sm:max-w-[16rem]"
+                        >
                           ID {cert.credentialId}
                         </span>
                       ) : (
@@ -203,7 +205,7 @@ export default function Certifications() {
             </motion.div>
           ))}
         </AnimatePresence>
-      </motion.div>
+      </div>
     </Section>
   )
 }

@@ -1,4 +1,5 @@
 import logoGoogle from '../assets/logo-google.png'
+import logoCoursera from '../assets/logo-coursera.png'
 import logoLinkedIn from '../assets/logo-linkedin.png'
 import logoDigiskills from '../assets/logo-digiskills.png'
 import logoCodeAlpha from '../assets/logo-codealpha.png'
@@ -25,6 +26,7 @@ export const profile = {
   location: 'Lahore, Punjab, Pakistan',
   linkedin: LINKEDIN,
   email: 'muhammadahmadbajwa811@gmail.com',
+  resume: 'resume/Muhammad-Ahmad-Bajwa-Resume.pdf',
   about: [
     'I am pursuing a Bachelor\u2019s in Computer Science at the University of Engineering and Technology, Lahore, as part of the CS-29 batch of 2025\u20132029. My work sits at the intersection of full stack engineering and cybersecurity \u2014 building things that are not only functional, but built on solid fundamentals.',
     'From console games in C++ and Windows Forms desktop applications in C#, to a full recommendation platform running on Node.js, Express and MySQL, and an Arduino-based smart ambulance traffic system, I enjoy taking a project from the first sketch all the way to a working, secure build.',
@@ -300,13 +302,15 @@ export const certifications = [
   {
     title: 'Build a Free Website with WordPress',
     issuer: 'Coursera',
-    platform: 'Coursera',
+    platform: 'Coursera Project Network',
     category: 'Coursera',
     issued: 'Jul 29, 2026',
     accent: '#60a5fa',
+    logo: logoCoursera,
+    image: 'certs/coursera-01.png',
     credentialId: '4MBZ6J2WZO62',
     note: 'Guided project on standing up a live WordPress site \u2014 configuring the CMS, adding pages and publishing a working web presence.',
-    credentialUrl: 'https://www.coursera.org/account/accomplishments/records/4MBZ6J2WZO62',
+    credentialUrl: 'https://coursera.org/verify/4MBZ6J2WZO62',
   },
 
   // ---- LinkedIn Learning ----
@@ -645,11 +649,11 @@ export const education = [
 ]
 
 export const navLinks = [
-  { id: 'home', label: 'Home' },
-  { id: 'about', label: 'About' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'certifications', label: 'Certificates' },
-  { id: 'contact', label: 'Contact' },
+  { id: 'home', label: 'Home', to: '/', type: 'section' },
+  { id: 'about', label: 'About', to: '/', type: 'section' },
+  { id: 'skills', label: 'Skills', to: '/', type: 'section' },
+  { id: 'experience', label: 'Experience', to: '/', type: 'section' },
+  { id: 'projects', label: 'Projects', to: '/projects', type: 'route' },
+  { id: 'certificates', label: 'Certificates', to: '/certificates', type: 'route' },
+  { id: 'contact', label: 'Contact', to: '/', type: 'section' },
 ]

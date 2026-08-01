@@ -7,29 +7,29 @@ export default function Projects() {
   return (
     <Section id="projects">
       <SectionHeading
-        eyebrow="Orbit 04 &middot; Launches"
+        eyebrow={"Orbit 04 \u00B7 Launches"}
         title={
           <>
             Projects I have <span className="text-gradient">shipped</span>
           </>
         }
-        subtitle="Four builds spanning a full stack recommendation platform, a C# desktop application, a C++ console game and a departmental website."
+        subtitle={"Full stack platforms, desktop apps, console games, hardware systems and departmental web work \u2014 each taken from idea to a working build."}
       />
 
-      <div className="grid gap-7 lg:grid-cols-2">
+      <div className="grid gap-5 sm:gap-7 lg:grid-cols-2">
         {projects.map((project, index) => (
           <motion.div
             key={project.title}
             initial={{ opacity: 0, y: 54 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-70px' }}
-            transition={{ duration: 0.75, delay: (index % 2) * 0.1, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.75, delay: (index % 2) * 0.08, ease: [0.22, 1, 0.36, 1] }}
             className="h-full"
           >
             <TiltCard glow={project.accent} intensity={7} className="h-full">
-              <div className="glass relative flex h-full flex-col overflow-hidden rounded-3xl p-7 sm:p-8">
+              <div className="glass relative flex h-full flex-col overflow-hidden rounded-3xl p-5 sm:p-7 md:p-8">
                 <div
-                  className="pointer-events-none absolute -top-28 -right-24 h-56 w-56 rounded-full opacity-25 blur-[70px] transition-opacity duration-500 group-hover:opacity-45"
+                  className="pointer-events-none absolute -top-28 -right-24 hidden h-56 w-56 rounded-full opacity-25 blur-[70px] transition-opacity duration-500 group-hover:opacity-45 md:block"
                   style={{ background: project.accent }}
                 />
 
@@ -47,9 +47,13 @@ export default function Projects() {
                   <span className="font-mono text-xs text-slate-600">{project.year}</span>
                 </div>
 
-                <h3 className="mt-6 text-2xl font-bold text-white sm:text-3xl">{project.title}</h3>
+                <h3 className="mt-5 text-xl font-bold break-words text-white sm:mt-6 sm:text-2xl md:text-3xl">
+                  {project.title}
+                </h3>
 
-                <p className="mt-4 text-sm leading-relaxed text-slate-400">{project.summary}</p>
+                <p className="mt-3 text-[13px] leading-relaxed text-slate-400 sm:mt-4 sm:text-sm">
+                  {project.summary}
+                </p>
 
                 <ul className="mt-6 space-y-2.5 border-l pl-4" style={{ borderColor: `${project.accent}33` }}>
                   {project.details.map((detail) => (
@@ -64,7 +68,7 @@ export default function Projects() {
                     {project.stack.map((tech) => (
                       <span
                         key={tech}
-                        className="rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1.5 font-mono text-[11px] text-slate-300"
+                        className="rounded-lg border border-white/12 bg-black/40 px-2.5 py-1.5 font-mono text-[11px] text-slate-200"
                       >
                         {tech}
                       </span>

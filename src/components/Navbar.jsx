@@ -1,9 +1,18 @@
 import { useEffect, useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion'
 import { navLinks, profile } from '../data/profile'
+import NavLinkItem from './NavLinkItem'
+
+function linkIsActive(link, pathname, sectionId) {
+  if (link.type === 'route') return pathname === link.to
+  if (link.id === 'home') return pathname === '/' && (sectionId === 'home' || !sectionId)
+  return pathname === '/' && sectionId === link.id
+}
 
 export default function Navbar() {
-  const [active, setActive] = useState('home')
+  const { pathname } = useLocation()
+  const [sectionId, setSectionId] = useState('home')
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
 
@@ -18,23 +27,33 @@ export default function Navbar() {
   }, [])
 
   useEffect(() => {
+    setOpen(false)
+  }, [pathname])
+
+  useEffect(() => {
+    if (pathname !== '/') {
+      setSectionId('')
+      return
+    }
+
+    const sectionLinks = navLinks.filter((link) => link.type === 'section')
     const observer = new IntersectionObserver(
       (entries) => {
         const visible = entries
           .filter((entry) => entry.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
-        if (visible) setActive(visible.target.id)
+        if (visible) setSectionId(visible.target.id)
       },
       { rootMargin: '-45% 0px -50% 0px', threshold: [0.05, 0.3, 0.6] }
     )
 
-    navLinks.forEach(({ id }) => {
+    sectionLinks.forEach(({ id }) => {
       const el = document.getElementById(id)
       if (el) observer.observe(el)
     })
 
     return () => observer.disconnect()
-  }, [])
+  }, [pathname])
 
   return (
     <>
@@ -45,12 +64,14 @@ export default function Navbar() {
 
       <header
         className={`fixed inset-x-0 top-0 z-[60] transition-all duration-500 ${
-          scrolled ? 'py-3' : 'py-6'
+          scrolled
+            ? 'border-b border-white/10 bg-black/80 py-3 backdrop-blur-md md:bg-black/45 md:backdrop-blur-xl'
+            : 'py-4 sm:py-6'
         }`}
       >
-        <nav className="mx-auto flex w-full max-w-7xl items-center justify-between px-5 sm:px-8">
-          <a
-            href="#home"
+        <nav className="site-shell flex items-center justify-between gap-3">
+          <Link
+            to="/"
             className="group relative flex items-center gap-3"
             onClick={() => setOpen(false)}
           >
@@ -58,37 +79,42 @@ export default function Navbar() {
               {profile.initials}
               <span className="absolute inset-0 rounded-xl ring-1 ring-fuchsia-400/0 transition group-hover:ring-fuchsia-400/60" />
             </span>
-            <span className="hidden text-sm leading-tight whitespace-nowrap md:block">
-              <span className="block font-semibold">{profile.name}</span>
+            <span className="hidden min-w-0 text-sm leading-tight sm:block">
+              <span className="block truncate font-semibold max-[380px]:max-w-[9rem] sm:max-w-[12rem] md:max-w-none md:whitespace-nowrap">
+                {profile.name}
+              </span>
               <span className="block font-mono text-[10px] tracking-[0.18em] text-slate-500 uppercase">
                 Portfolio
               </span>
             </span>
-          </a>
+          </Link>
 
           <div
             className={`hidden items-center gap-1 rounded-full px-2 py-2 transition-all duration-500 lg:flex ${
-              scrolled ? 'glass shadow-2xl shadow-black/40' : 'border border-transparent'
+              scrolled ? 'glass-nav shadow-2xl shadow-black/50' : 'glass-nav'
             }`}
           >
-            {navLinks.map((link) => (
-              <a
-                key={link.id}
-                href={`#${link.id}`}
-                className={`relative rounded-full px-4 py-2 text-[13px] font-medium transition-colors ${
-                  active === link.id ? 'text-white' : 'text-slate-400 hover:text-slate-100'
-                }`}
-              >
-                {active === link.id && (
-                  <motion.span
-                    layoutId="nav-pill"
-                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                    className="absolute inset-0 rounded-full bg-gradient-to-r from-violet-500/25 to-fuchsia-500/25 ring-1 ring-white/15"
-                  />
-                )}
-                <span className="relative">{link.label}</span>
-              </a>
-            ))}
+            {navLinks.map((link) => {
+              const active = linkIsActive(link, pathname, sectionId)
+              return (
+                <NavLinkItem
+                  key={link.id}
+                  link={link}
+                  className={`relative rounded-full px-3.5 py-2 text-[13px] font-medium transition-colors xl:px-4 ${
+                    active ? 'text-white' : 'text-slate-400 hover:text-slate-100'
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="nav-pill"
+                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                      className="absolute inset-0 rounded-full bg-gradient-to-r from-violet-500/25 to-fuchsia-500/25 ring-1 ring-white/15"
+                    />
+                  )}
+                  <span className="relative">{link.label}</span>
+                </NavLinkItem>
+              )
+            })}
           </div>
 
           <div className="flex items-center gap-3">
@@ -133,20 +159,23 @@ export default function Navbar() {
               className="mx-5 mt-3 lg:hidden"
             >
               <div className="glass grid gap-1 rounded-2xl p-3">
-                {navLinks.map((link) => (
-                  <a
-                    key={link.id}
-                    href={`#${link.id}`}
-                    onClick={() => setOpen(false)}
-                    className={`rounded-xl px-4 py-3 text-sm font-medium transition ${
-                      active === link.id
-                        ? 'bg-white/10 text-white'
-                        : 'text-slate-400 hover:bg-white/5 hover:text-white'
-                    }`}
-                  >
-                    {link.label}
-                  </a>
-                ))}
+                {navLinks.map((link) => {
+                  const active = linkIsActive(link, pathname, sectionId)
+                  return (
+                    <NavLinkItem
+                      key={link.id}
+                      link={link}
+                      onClick={() => setOpen(false)}
+                      className={`rounded-xl px-4 py-3 text-sm font-medium transition ${
+                        active
+                          ? 'bg-white/10 text-white'
+                          : 'text-slate-400 hover:bg-white/5 hover:text-white'
+                      }`}
+                    >
+                      {link.label}
+                    </NavLinkItem>
+                  )
+                })}
                 <a
                   href={profile.linkedin}
                   target="_blank"

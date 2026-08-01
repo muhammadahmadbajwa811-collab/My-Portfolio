@@ -47,7 +47,7 @@ export default function Preloader() {
             </div>
 
             <p className="mt-4 font-mono text-[11px] tracking-[0.28em] text-slate-500 uppercase">
-              Entering orbit &middot; {Math.round(progress)}%
+              Entering orbit {'\u00B7'} {Math.round(progress)}%
             </p>
           </div>
         </motion.div>

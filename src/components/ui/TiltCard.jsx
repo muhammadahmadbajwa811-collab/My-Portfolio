@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion, useMotionTemplate, useMotionValue, useSpring, useTransform } from 'framer-motion'
 
 const SPRING = { stiffness: 220, damping: 22, mass: 0.6 }
@@ -11,9 +11,16 @@ export default function TiltCard({
   scale = 1.015,
 }) {
   const ref = useRef(null)
+  const [canTilt, setCanTilt] = useState(false)
   const px = useMotionValue(0.5)
   const py = useMotionValue(0.5)
   const hovered = useMotionValue(0)
+
+  useEffect(() => {
+    const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    setCanTilt(fine && !reduce)
+  }, [])
 
   const rotateX = useSpring(useTransform(py, [0, 1], [intensity, -intensity]), SPRING)
   const rotateY = useSpring(useTransform(px, [0, 1], [-intensity, intensity]), SPRING)
@@ -25,6 +32,7 @@ export default function TiltCard({
   const spotlight = useMotionTemplate`radial-gradient(340px circle at ${glowX} ${glowY}, ${glow}2e, transparent 72%)`
 
   function handleMove(event) {
+    if (!canTilt) return
     const bounds = ref.current?.getBoundingClientRect()
     if (!bounds) return
     px.set((event.clientX - bounds.left) / bounds.width)
@@ -35,6 +43,10 @@ export default function TiltCard({
     px.set(0.5)
     py.set(0.5)
     hovered.set(0)
+  }
+
+  if (!canTilt) {
+    return <div className={`group relative overflow-hidden rounded-3xl ${className}`}>{children}</div>
   }
 
   return (
