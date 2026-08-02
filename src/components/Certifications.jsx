@@ -130,7 +130,7 @@ export default function Certifications() {
 
                 <div className="flex flex-1 flex-col p-4 sm:p-6">
                   <div className="flex items-start gap-3 sm:gap-4">
-                    <div className="grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-lg border border-[var(--color-line)] bg-white sm:h-12 sm:w-12">
+                    <div className="grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-lg border border-[var(--color-line)] bg-[var(--color-paper)] sm:h-12 sm:w-12">
                       {cert.logo ? (
                         <img
                           src={cert.logo}

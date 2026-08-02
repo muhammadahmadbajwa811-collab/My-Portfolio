@@ -43,6 +43,7 @@ npm run preview  # preview the production bundle
 | `/#/`               | Home — Hero, About, Skills, Experience, Contact |
 | `/#/projects`       | Full projects gallery (lazy-loaded)           |
 | `/#/certificates`   | Certificates gallery with filters (lazy-loaded) |
+| `/#/message`        | Contact form — sends messages to Gmail        |
 
 ## Editing content
 

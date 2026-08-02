@@ -134,7 +134,6 @@
     color: var(--color-navy);
   }
 
-  /* Short gold accent bar — CS department motif */
   .gold-rule {
     display: block;
     width: 3.4rem;
@@ -386,6 +385,35 @@
     background: var(--color-navy-deep);
     border-top: 3px solid var(--color-gold);
     color: rgba(255, 255, 255, 0.78);
+  }
+
+  .field-input {
+    width: 100%;
+    border-radius: 0.5rem;
+    border: 1px solid var(--color-line);
+    background: #fff;
+    padding: 0.8rem 0.95rem;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    color: var(--color-ink);
+    outline: none;
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+  .field-input::placeholder {
+    color: #8a93a0;
+  }
+  .field-input:focus {
+    border-color: rgba(0, 51, 102, 0.45);
+    box-shadow: 0 0 0 3px rgba(255, 204, 0, 0.22);
+  }
+  .field-input-error {
+    border-color: #b91c1c;
+  }
+  .field-input-error:focus {
+    border-color: #b91c1c;
+    box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.18);
   }
 }
 

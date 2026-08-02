@@ -9,6 +9,7 @@ import HomePage from './pages/HomePage'
 
 const ProjectsPage = lazy(() => import('./pages/ProjectsPage'))
 const CertificatesPage = lazy(() => import('./pages/CertificatesPage'))
+const ContactFormPage = lazy(() => import('./pages/ContactFormPage'))
 
 function PageFallback() {
   return (
@@ -35,6 +36,7 @@ export default function App() {
               <Route path="/" element={<HomePage />} />
               <Route path="/projects" element={<ProjectsPage />} />
               <Route path="/certificates" element={<CertificatesPage />} />
+              <Route path="/message" element={<ContactFormPage />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </Suspense>

@@ -59,9 +59,9 @@ export default function Contact() {
               <span aria-hidden>&rarr;</span>
             </a>
 
-            <a href={`mailto:${profile.email}`} className="btn-ghost-light">
+            <Link to="/message" className="btn-ghost-light">
               Email me
-            </a>
+            </Link>
 
             <Link to="/projects" className="btn-ghost-light">
               Review my projects
