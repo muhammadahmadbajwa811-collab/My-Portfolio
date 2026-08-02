@@ -1,10 +1,10 @@
 import { useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import Section, { SectionHeading } from './ui/Section'
-import TiltCard from './ui/TiltCard'
 import { certificationFilters, certifications } from '../data/profile'
 
 const BASE = import.meta.env.BASE_URL
+const ROYAL = '#003366'
 
 function SealIcon({ color }) {
   return (
@@ -53,13 +53,15 @@ export default function Certifications() {
   return (
     <Section id="certifications">
       <SectionHeading
-        eyebrow={"Orbit 05 \u00B7 Credentials"}
+        eyebrow={"05 \u00B7 Credentials"}
         title={
           <>
-            Licenses &amp; <span className="text-gradient">certifications</span>
+            Licenses &amp; <span className="text-[var(--color-ink)]">certifications</span>
           </>
         }
-        subtitle={"Credentials from Google, Coursera, LinkedIn Learning and DigiSkills.pk, plus internships, bootcamps and competitions \u2014 each shown with its original certificate. Tap any card to open the full image."}
+        subtitle={
+          'Credentials from Google, Coursera, LinkedIn Learning and DigiSkills.pk, plus internships, bootcamps and competitions \u2014 each shown with its original certificate. Tap any card to open the full image.'
+        }
       />
 
       <div className="-mx-4 mb-8 flex gap-2 overflow-x-auto px-4 pb-1 [-ms-overflow-style:none] [scrollbar-width:none] sm:mx-0 sm:mb-10 sm:flex-wrap sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden">
@@ -70,24 +72,22 @@ export default function Certifications() {
               key={key}
               type="button"
               onClick={() => setFilter(key)}
-              className={`relative shrink-0 rounded-full px-4 py-2 text-[12px] font-medium transition sm:px-5 sm:py-2.5 sm:text-[13px] ${
+              className={`relative shrink-0 rounded-md px-4 py-2 text-[12px] font-medium transition sm:px-5 sm:py-2.5 sm:text-[13px] ${
                 active
-                  ? 'text-white'
-                  : 'glass text-slate-400 hover:border-white/25 hover:text-slate-100'
+                  ? 'text-[var(--color-ink)]'
+                  : 'border border-[var(--color-line)] bg-white text-[var(--color-muted)]'
               }`}
             >
               {active && (
                 <motion.span
                   layoutId="cert-filter-pill"
                   transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                  className="absolute inset-0 rounded-full bg-gradient-to-r from-violet-500/30 to-fuchsia-500/30 ring-1 ring-white/20"
+                  className="absolute inset-0 rounded-md bg-[var(--color-royal)]/8 ring-1 ring-[var(--color-royal)]/25"
                 />
               )}
               <span className="relative">
                 {key}
-                <span
-                  className={`ml-2 font-mono text-[11px] ${active ? 'text-fuchsia-200' : 'text-slate-600'}`}
-                >
+                <span className="ml-2 font-mono text-[11px] text-[var(--color-ink)]">
                   {counts[key]}
                 </span>
               </span>
@@ -107,101 +107,89 @@ export default function Certifications() {
               transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
               className="h-full"
             >
-              <TiltCard glow={cert.accent} intensity={7} className="h-full">
-                <div className="glass relative flex h-full flex-col overflow-hidden rounded-3xl">
-                  <div
-                    className="absolute inset-x-0 top-0 z-10 h-px"
-                    style={{
-                      background: `linear-gradient(90deg, transparent, ${cert.accent}, transparent)`,
-                    }}
-                  />
+              <div className="glass relative flex h-full flex-col overflow-hidden rounded-xl">
+                {cert.image && (
+                  <a
+                    href={`${BASE}${cert.image}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    title={`Open ${cert.title} certificate full size`}
+                    className="group/img relative block overflow-hidden border-b border-[var(--color-line)] bg-white"
+                  >
+                    <img
+                      src={`${BASE}${cert.image}`}
+                      alt={`${cert.title} certificate`}
+                      loading="lazy"
+                      className="aspect-[16/10] w-full object-contain p-3"
+                    />
+                    <span className="absolute right-3 bottom-2.5 rounded-md bg-[var(--color-ink)]/85 px-3 py-1 font-mono text-[10px] tracking-wide text-white opacity-0 transition-opacity duration-300 group-hover/img:opacity-100">
+                      View full size &#8599;
+                    </span>
+                  </a>
+                )}
 
-                  {cert.image && (
-                    <a
-                      href={`${BASE}${cert.image}`}
-                      target="_blank"
-                      rel="noreferrer"
-                      title={`Open ${cert.title} certificate full size`}
-                      className="group/img relative block overflow-hidden border-b border-white/10 bg-white/[0.03]"
-                    >
-                      <img
-                        src={`${BASE}${cert.image}`}
-                        alt={`${cert.title} certificate`}
-                        loading="lazy"
-                        className="aspect-[16/10] w-full object-contain p-3 transition-transform duration-500 group-hover/img:scale-[1.04]"
-                      />
-                      <span className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover/img:opacity-100" />
-                      <span className="absolute right-3 bottom-2.5 rounded-full bg-black/70 px-3 py-1 font-mono text-[10px] tracking-wide text-white opacity-0 backdrop-blur transition-opacity duration-300 group-hover/img:opacity-100">
-                        View full size &#8599;
-                      </span>
-                    </a>
-                  )}
-
-                  <div className="flex flex-1 flex-col p-4 sm:p-6">
-                    <div className="flex items-start gap-3 sm:gap-4">
-                      <div
-                        className="grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-xl border sm:h-12 sm:w-12"
-                        style={{
-                          borderColor: `${cert.accent}33`,
-                          background: cert.logo ? '#ffffff' : `${cert.accent}10`,
-                        }}
-                      >
-                        {cert.logo ? (
-                          <img
-                            src={cert.logo}
-                            alt={`${cert.issuer} logo`}
-                            className="h-9 w-9 object-contain"
-                            loading="lazy"
-                          />
-                        ) : (
-                          <SealIcon color={cert.accent} />
-                        )}
-                      </div>
-
-                      <div className="min-w-0">
-                        <h3 className="text-[15px] leading-snug font-bold text-white">
-                          {cert.title}
-                        </h3>
-                        <p className="mt-1 text-[13px]" style={{ color: cert.accent }}>
-                          {cert.issuer}
-                          {cert.platform && (
-                            <span className="text-slate-500"> {'\u00B7'} {cert.platform}</span>
-                          )}
-                        </p>
-                        <p className="mt-1 font-mono text-[10px] tracking-[0.14em] text-slate-500 uppercase">
-                          Issued {cert.issued}
-                        </p>
-                      </div>
+                <div className="flex flex-1 flex-col p-4 sm:p-6">
+                  <div className="flex items-start gap-3 sm:gap-4">
+                    <div className="grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-lg border border-[var(--color-line)] bg-white sm:h-12 sm:w-12">
+                      {cert.logo ? (
+                        <img
+                          src={cert.logo}
+                          alt={`${cert.issuer} logo`}
+                          className="h-9 w-9 object-contain"
+                          loading="lazy"
+                        />
+                      ) : (
+                        <SealIcon color={ROYAL} />
+                      )}
                     </div>
 
-                    <p className="mt-4 text-[13px] leading-relaxed text-slate-400">{cert.note}</p>
-
-                    <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5">
-                      {cert.credentialId ? (
-                        <span
-                          title={cert.credentialId}
-                          className="max-w-[min(100%,14rem)] truncate rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1.5 font-mono text-[10px] text-slate-400 sm:max-w-[16rem]"
-                        >
-                          ID {cert.credentialId}
-                        </span>
-                      ) : (
-                        <span />
-                      )}
-
-                      <a
-                        href={cert.credentialUrl || `${BASE}${cert.image}`}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-2 text-[13px] font-semibold transition hover:gap-3"
-                        style={{ color: cert.accent }}
-                      >
-                        {cert.credentialUrl ? 'Show credential' : 'View certificate'}
-                        <span aria-hidden>&rarr;</span>
-                      </a>
+                    <div className="min-w-0">
+                      <h3 className="heading-sm text-lg leading-snug sm:text-xl">
+                        {cert.title}
+                      </h3>
+                      <p className="mt-1.5 text-sm font-medium text-[var(--color-ink)]">
+                        {cert.issuer}
+                        {cert.platform && (
+                          <span className="text-[var(--color-ink-soft)]">
+                            {' '}
+                            {'\u00B7'} {cert.platform}
+                          </span>
+                        )}
+                      </p>
+                      <p className="mt-1 font-mono text-[11px] font-medium tracking-[0.12em] text-[var(--color-royal)] uppercase">
+                        Issued {cert.issued}
+                      </p>
                     </div>
                   </div>
+
+                  <p className="mt-4 text-[15px] leading-relaxed text-[var(--color-ink-soft)]">
+                    {cert.note}
+                  </p>
+
+                  <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5">
+                    {cert.credentialId ? (
+                      <span
+                        title={cert.credentialId}
+                        className="max-w-[min(100%,14rem)] truncate rounded-md border border-[var(--color-line)] bg-white px-2.5 py-1.5 font-mono text-[10px] text-[var(--color-muted)] sm:max-w-[16rem]"
+                      >
+                        ID {cert.credentialId}
+                      </span>
+                    ) : (
+                      <span />
+                    )}
+
+                    <a
+                      href={cert.credentialUrl || `${BASE}${cert.image}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-royal)] underline-offset-4 hover:underline"
+                    >
+                      {cert.credentialUrl ? 'Show credential' : 'View certificate'}
+                      <span aria-hidden>&rarr;</span>
+                    </a>
+                  </div>
                 </div>
-              </TiltCard>
+              </div>
             </motion.div>
           ))}
         </AnimatePresence>

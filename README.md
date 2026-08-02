@@ -7,9 +7,10 @@ Live content is based on his LinkedIn profile:
 
 ## Features
 
-- Space-themed UI with CSS starfield (lightweight — no WebGL on the main experience)
+- Navy + gold theme inspired by the UET CS Department AICT site
+- Lightweight atmosphere grid (no WebGL / starfield)
 - Multi-page routing so Projects and Certificates load only when opened
-- Downloadable professional PDF resume from the hero
+- Downloadable professional PDF CV from the hero
 - Responsive layout for desktop, tablet and mobile
 - Certificate images, issuer logos and credential links
 - Framer Motion scroll animations with `prefers-reduced-motion` support
@@ -22,7 +23,7 @@ Live content is based on his LinkedIn profile:
 | Routing   | React Router (HashRouter)        |
 | Animation | Framer Motion                    |
 | Styling   | Tailwind CSS 4                   |
-| Fonts     | Space Grotesk, JetBrains Mono    |
+| Fonts     | Sora, Outfit, IBM Plex Mono      |
 
 ## Getting started
 
@@ -54,18 +55,18 @@ src/data/profile.js
 Update bio, skills, experience, projects, certifications, education and nav links there.  
 Swap the portrait by replacing `src/assets/ahmad.png`.
 
-### Resume
+### CV
 
-- HTML source: `public/resume/Muhammad-Ahmad-Bajwa-Resume.html`
-- Downloadable PDF: `public/resume/Muhammad-Ahmad-Bajwa-Resume.pdf`
+- HTML source: `public/resume/Muhammad-Ahmad-Bajwa-CV.html`
+- Downloadable PDF: `public/resume/Muhammad-Ahmad-Bajwa-CV.pdf`
 - Hero button uses `profile.resume` from `src/data/profile.js`
 
 To regenerate the PDF after editing the HTML (Chrome/Edge required):
 
 ```bash
 # From the project root (PowerShell example)
-$html = (Resolve-Path "public\resume\Muhammad-Ahmad-Bajwa-Resume.html").Path
-$pdf  = (Join-Path (Get-Location) "public\resume\Muhammad-Ahmad-Bajwa-Resume.pdf")
+$html = (Resolve-Path "public\resume\Muhammad-Ahmad-Bajwa-CV.html").Path
+$pdf  = (Join-Path (Get-Location) "public\resume\Muhammad-Ahmad-Bajwa-CV.pdf")
 $uri  = "file:///" + ($html -replace '\\','/')
 & "C:\Program Files\Google\Chrome\Application\chrome.exe" --headless=new --disable-gpu --no-pdf-header-footer --print-to-pdf="$pdf" "$uri"
 ```
@@ -90,7 +91,7 @@ src/
     ProjectsPage.jsx
     CertificatesPage.jsx
   components/
-    Hero.jsx              Intro, CTAs, resume download
+    Hero.jsx              Intro, CTAs, CV download
     About.jsx             Bio + education
     Skills.jsx
     Experience.jsx
@@ -99,13 +100,13 @@ src/
     ExploreLinks.jsx      Home links to Projects / Certificates
     Contact.jsx
     Navbar.jsx / Footer.jsx
-    Starfield.jsx         CSS stars (performance-friendly)
+    Atmosphere.jsx         daylight grid + color washes
     Preloader.jsx
     ui/Section.jsx
     ui/TiltCard.jsx
 public/
   certs/                  Certificate images
-  resume/                 Resume HTML + PDF
+  resume/                 CV HTML + PDF
 ```
 
 ## Deploying

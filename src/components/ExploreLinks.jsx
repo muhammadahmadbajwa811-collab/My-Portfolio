@@ -1,74 +1,76 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import Section from './ui/Section'
 
-const cards = [
+const BASE = import.meta.env.BASE_URL
+
+const banners = [
   {
     to: '/projects',
-    eyebrow: 'Launches',
     title: 'Projects',
-    copy: 'Full stack apps, desktop tools, games and hardware builds I have shipped.',
-    accent: '#c084fc',
+    copy: 'Full stack apps, desktop tools, games and hardware builds I have shipped end to end.',
+    cta: 'View Projects',
+    image: `${BASE}banners/banner-projects.jpg`,
+    align: 'center',
   },
   {
     to: '/certificates',
-    eyebrow: 'Credentials',
     title: 'Certificates',
     copy: 'Licenses and awards from Google, Coursera, LinkedIn Learning, DigiSkills and more.',
-    accent: '#7dd3fc',
+    cta: 'View Certificates',
+    image: `${BASE}banners/banner-certificates.jpg`,
+    align: 'start',
   },
 ]
 
 export default function ExploreLinks() {
   return (
-    <Section id="explore" className="!py-14 sm:!py-16 md:!py-20">
-      <div className="mb-8 max-w-2xl sm:mb-10">
-        <span className="glass inline-flex items-center gap-2.5 rounded-full px-3.5 py-1.5 font-mono text-[10px] tracking-[0.18em] text-fuchsia-200 uppercase sm:px-4 sm:text-[11px]">
-          <span className="h-1.5 w-1.5 rounded-full bg-fuchsia-300" />
-          Explore further
-        </span>
-        <h2 className="mt-4 text-[1.75rem] font-bold tracking-tight sm:text-4xl">
-          Dig into the <span className="text-gradient">details</span>
-        </h2>
-        <p className="mt-3 text-[15px] text-slate-400 sm:text-base">
-          Projects and certificates live on their own pages so the home experience stays fast.
-        </p>
+    <section id="explore" className="relative z-10 scroll-mt-20 py-14 sm:scroll-mt-24 sm:py-16 md:py-20">
+      <div className="site-shell mb-8 max-w-none sm:mb-10">
+        <div className="max-w-2xl">
+          <span className="eyebrow">
+            <span className="eyebrow-dot" />
+            Explore further
+          </span>
+          <h2 className="heading-xl mt-5 text-[2.1rem] sm:text-4xl md:text-5xl">
+            Dig into the details
+          </h2>
+          <span className="gold-rule" aria-hidden />
+          <p className="mt-3 text-base text-[var(--color-ink-soft)] sm:text-lg">
+            Browse the full projects gallery or certificate archive.
+          </p>
+        </div>
       </div>
 
-      <div className="grid gap-4 sm:gap-5 md:grid-cols-2">
-        {cards.map((card, index) => (
+      <div className="grid grid-cols-1 md:grid-cols-2">
+        {banners.map((banner, i) => (
           <motion.div
-            key={card.to}
-            initial={{ opacity: 0, y: 24 }}
+            key={banner.to}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-60px' }}
-            transition={{ duration: 0.55, delay: index * 0.08 }}
+            viewport={{ once: true, margin: '-40px' }}
+            transition={{ duration: 0.5, delay: i * 0.06 }}
+            className="h-full"
           >
             <Link
-              to={card.to}
-              className="glass group flex h-full flex-col rounded-3xl p-6 transition hover:-translate-y-0.5 sm:p-8"
-              style={{
-                boxShadow: `0 0 0 1px ${card.accent}22`,
-              }}
+              to={banner.to}
+              className="explore-photo-banner group"
+              style={{ backgroundImage: `url(${banner.image})` }}
             >
-              <span
-                className="font-mono text-[11px] tracking-[0.2em] uppercase"
-                style={{ color: card.accent }}
+              <div
+                className={`explore-photo-banner__content ${
+                  banner.align === 'center'
+                    ? 'items-center text-center'
+                    : 'items-start text-left'
+                }`}
               >
-                {card.eyebrow}
-              </span>
-              <h3 className="mt-3 text-2xl font-bold text-white sm:text-3xl">{card.title}</h3>
-              <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-400">{card.copy}</p>
-              <span
-                className="mt-6 inline-flex items-center gap-2 text-sm font-semibold transition group-hover:gap-3"
-                style={{ color: card.accent }}
-              >
-                Open page <span aria-hidden>&rarr;</span>
-              </span>
+                <h3 className="explore-photo-banner__title">{banner.title}</h3>
+                <p className="explore-photo-banner__copy">{banner.copy}</p>
+                <span className="explore-photo-banner__btn">{banner.cta}</span>
+              </div>
             </Link>
           </motion.div>
         ))}
       </div>
-    </Section>
+    </section>
   )
 }

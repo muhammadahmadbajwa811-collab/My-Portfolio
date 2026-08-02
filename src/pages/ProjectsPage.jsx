@@ -7,7 +7,7 @@ export default function ProjectsPage() {
       <div className="site-shell pb-2 pt-6">
         <Link
           to="/"
-          className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.18em] text-slate-500 uppercase transition hover:text-fuchsia-300"
+          className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.18em] text-[var(--color-muted)] uppercase transition underline-offset-4 hover:underline"
         >
           <span aria-hidden>&larr;</span> Back to home
         </Link>

@@ -27,27 +27,25 @@ export default function Preloader() {
     <AnimatePresence>
       {!done && (
         <motion.div
-          exit={{ opacity: 0, filter: 'blur(14px)' }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-0 z-[100] grid place-items-center bg-black"
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="fixed inset-0 z-[100] grid place-items-center bg-[var(--color-paper)]"
         >
           <div className="w-64 text-center">
-            <div className="relative mx-auto grid h-24 w-24 place-items-center">
-              <span className="absolute inset-0 animate-spin rounded-full border border-transparent border-t-sky-400 border-r-violet-500 [animation-duration:1.4s]" />
-              <span className="absolute inset-3 animate-spin rounded-full border border-transparent border-b-fuchsia-400 border-l-amber-300 [animation-direction:reverse] [animation-duration:2s]" />
-              <span className="font-mono text-lg font-bold text-white">{profile.initials}</span>
+            <div className="font-display mx-auto grid h-20 w-20 place-items-center rounded-xl border border-[var(--color-ink)] bg-[var(--color-ink)] text-xl font-bold text-white">
+              {profile.initials}
             </div>
 
-            <div className="mt-8 h-[3px] w-full overflow-hidden rounded-full bg-white/8">
+            <div className="mt-8 h-[3px] w-full overflow-hidden rounded-full bg-[var(--color-line)]">
               <motion.div
                 animate={{ width: `${progress}%` }}
                 transition={{ ease: 'easeOut', duration: 0.35 }}
-                className="h-full rounded-full bg-gradient-to-r from-sky-400 via-violet-500 to-fuchsia-400"
+                className="h-full rounded-full bg-[var(--color-royal)]"
               />
             </div>
 
-            <p className="mt-4 font-mono text-[11px] tracking-[0.28em] text-slate-500 uppercase">
-              Entering orbit {'\u00B7'} {Math.round(progress)}%
+            <p className="mt-4 font-mono text-[11px] tracking-[0.22em] text-[var(--color-muted)] uppercase">
+              Preparing portfolio {'\u00B7'} {Math.round(progress)}%
             </p>
           </div>
         </motion.div>

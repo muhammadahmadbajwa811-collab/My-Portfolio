@@ -1,0 +1,10 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# HashRouter works without SPA redirects, but this keeps deep links safe
+# if the site is opened with BrowserRouter later.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

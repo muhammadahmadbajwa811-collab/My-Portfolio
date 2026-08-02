@@ -6,13 +6,13 @@ export default function About() {
   return (
     <Section id="about">
       <SectionHeading
-        eyebrow={"Orbit 01 \u00B7 About me"}
+        eyebrow={"01 \u00B7 About me"}
         title={
           <>
             Fundamentals first,
             <br className="hidden sm:block" />
             <span className="sm:hidden"> </span>
-            <span className="text-gradient">then everything else.</span>
+            <span className="text-[var(--color-ink)]">then everything else.</span>
           </>
         }
         subtitle="A short look at who I am, what I build, and the path that got me here."
@@ -26,7 +26,7 @@ export default function About() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-70px' }}
             transition={{ duration: 0.65, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="glass w-full rounded-2xl p-5 text-[15px] leading-[1.75] text-slate-300 sm:p-6 sm:text-base md:leading-[1.8]"
+            className="glass w-full rounded-xl p-5 text-base leading-[1.75] text-[var(--color-ink-soft)] sm:p-6 sm:text-lg md:leading-[1.8]"
           >
             {paragraph}
           </motion.p>
@@ -41,14 +41,15 @@ export default function About() {
         className="mt-14 sm:mt-16 md:mt-20"
       >
         <div className="mb-8 max-w-3xl sm:mb-10">
-          <span className="glass inline-flex items-center gap-2.5 rounded-full px-3.5 py-1.5 font-mono text-[10px] tracking-[0.18em] text-sky-200 uppercase sm:px-4 sm:text-[11px] sm:tracking-[0.22em]">
-            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-sky-300 shadow-[0_0_10px_2px_rgba(125,211,252,0.9)]" />
-            Orbit 01B {'\u00B7'} Academic path
+          <span className="eyebrow">
+            <span className="eyebrow-dot" />
+            01B {'\u00B7'} Academic path
           </span>
-          <h3 className="mt-4 text-[1.65rem] leading-[1.15] font-bold tracking-tight text-white sm:mt-5 sm:text-3xl md:text-4xl lg:text-5xl">
-            Education &amp; <span className="text-gradient">academic journey</span>
+          <h3 className="heading-xl mt-5 text-[2rem] sm:mt-6 sm:text-3xl md:text-4xl lg:text-5xl">
+            Education &amp; academic journey
           </h3>
-          <p className="mt-3 text-[15px] leading-relaxed text-slate-400 sm:mt-4 sm:text-base md:text-lg">
+          <span className="gold-rule" aria-hidden />
+          <p className="mt-3 text-base leading-relaxed text-[var(--color-ink-soft)] sm:mt-4 sm:text-lg md:text-xl">
             From school science foundations to my Bachelor&rsquo;s in Computer Science at UET Lahore.
           </p>
         </div>
@@ -61,14 +62,20 @@ export default function About() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-60px' }}
               transition={{ duration: 0.55, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
-              style={{ '--accent': entry.accent }}
-              className="glass flex h-full flex-col rounded-2xl p-5 transition duration-300 hover:-translate-y-0.5 hover:border-[color:var(--accent)]/35 hover:shadow-[0_22px_50px_-32px_var(--accent)] sm:rounded-3xl sm:p-6"
+              className="glass relative rounded-xl p-5 sm:p-6 md:p-7"
             >
-              <div className="flex items-start gap-3 sm:gap-4">
-                <span
-                  className="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-xl border bg-white sm:h-14 sm:w-14 sm:rounded-2xl"
-                  style={{ borderColor: `${entry.accent}44` }}
-                >
+              <div className="absolute top-5 right-5 text-right sm:top-6 sm:right-6 md:top-7 md:right-7">
+                <p className="heading-sm text-base text-[var(--color-navy)] sm:text-lg">
+                  {entry.badge}
+                </p>
+                <span className="gold-rule gold-rule-sm ml-auto" aria-hidden />
+                <p className="mt-1 font-mono text-[11px] font-medium tracking-[0.08em] whitespace-nowrap text-[var(--color-ink-soft)] sm:text-xs">
+                  {entry.period}
+                </p>
+              </div>
+
+              <div className="flex items-start gap-3 pr-[6.5rem] sm:gap-4 sm:pr-[7.5rem]">
+                <span className="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-lg border border-[var(--color-line)] bg-white sm:h-14 sm:w-14">
                   <img
                     src={entry.logo}
                     alt={`${entry.school} logo`}
@@ -78,32 +85,18 @@ export default function About() {
                 </span>
 
                 <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span
-                      className="rounded-full border px-2.5 py-1 font-mono text-[10px] font-bold"
-                      style={{
-                        color: entry.accent,
-                        borderColor: `${entry.accent}44`,
-                        background: `${entry.accent}12`,
-                      }}
-                    >
-                      {entry.badge}
-                    </span>
-                    <span className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 font-mono text-[10px] whitespace-nowrap text-slate-400 sm:text-[11px]">
-                      {entry.period}
-                    </span>
-                  </div>
-
-                  <h4 className="mt-3 text-base leading-snug font-semibold text-white sm:text-lg">
+                  <h4 className="heading-sm text-lg sm:text-xl md:text-2xl">
                     {entry.degree}
                   </h4>
-                  <p className="mt-1.5 text-sm leading-snug" style={{ color: entry.accent }}>
+                  <p className="mt-1.5 text-base font-medium leading-snug text-[var(--color-ink)]">
                     {entry.school}
                   </p>
                 </div>
               </div>
 
-              <p className="mt-4 text-sm leading-relaxed text-slate-400 sm:mt-5">{entry.note}</p>
+              <p className="mt-4 text-[15px] leading-relaxed text-[var(--color-ink-soft)] sm:mt-5 sm:text-base">
+                {entry.note}
+              </p>
             </motion.article>
           ))}
         </div>
