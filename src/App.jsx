@@ -5,9 +5,11 @@ import Preloader from './components/Preloader'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import ScrollManager from './components/ScrollManager'
+import BackToTop from './components/BackToTop'
 import HomePage from './pages/HomePage'
 
 const ProjectsPage = lazy(() => import('./pages/ProjectsPage'))
+const ProjectDetailPage = lazy(() => import('./pages/ProjectDetailPage'))
 const CertificatesPage = lazy(() => import('./pages/CertificatesPage'))
 const ContactFormPage = lazy(() => import('./pages/ContactFormPage'))
 
@@ -35,6 +37,7 @@ export default function App() {
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/projects" element={<ProjectsPage />} />
+              <Route path="/projects/:projectId" element={<ProjectDetailPage />} />
               <Route path="/certificates" element={<CertificatesPage />} />
               <Route path="/message" element={<ContactFormPage />} />
               <Route path="*" element={<Navigate to="/" replace />} />
@@ -43,6 +46,7 @@ export default function App() {
         </main>
         <Footer />
       </div>
+      <BackToTop />
     </HashRouter>
   )
 }

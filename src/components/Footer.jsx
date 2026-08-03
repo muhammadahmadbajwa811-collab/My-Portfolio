@@ -1,7 +1,10 @@
 import NavLinkItem from './NavLinkItem'
+import useActiveNav from '../hooks/useActiveNav'
 import { navLinks, profile } from '../data/profile'
 
 export default function Footer() {
+  const { isActive } = useActiveNav()
+
   return (
     <footer className="site-footer relative z-10">
       <div className="site-shell flex flex-col gap-8 py-8 sm:py-10 md:flex-row md:items-start md:justify-between md:gap-10">
@@ -51,15 +54,22 @@ export default function Footer() {
         </div>
 
         <nav className="flex flex-wrap gap-x-6 gap-y-2 md:max-w-xs md:justify-end">
-          {navLinks.map((link) => (
-            <NavLinkItem
-              key={link.id}
-              link={link}
-              className="text-[13px] text-white/70 transition hover:text-white"
-            >
-              {link.label}
-            </NavLinkItem>
-          ))}
+          {navLinks.map((link) => {
+            const active = isActive(link)
+            return (
+              <NavLinkItem
+                key={link.id}
+                link={link}
+                className={`text-[13px] transition ${
+                  active
+                    ? 'font-semibold text-[var(--color-gold)]'
+                    : 'text-white/70 hover:text-white'
+                }`}
+              >
+                {link.label}
+              </NavLinkItem>
+            )
+          })}
         </nav>
 
         <p className="font-mono text-[11px] text-white/45 md:basis-full md:text-center lg:basis-auto lg:text-left">

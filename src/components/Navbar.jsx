@@ -1,18 +1,12 @@
 import { useEffect, useState } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion'
 import { navLinks, profile } from '../data/profile'
+import useActiveNav from '../hooks/useActiveNav'
 import NavLinkItem from './NavLinkItem'
 
-function linkIsActive(link, pathname, sectionId) {
-  if (link.type === 'route') return pathname === link.to
-  if (link.id === 'home') return pathname === '/' && (sectionId === 'home' || !sectionId)
-  return pathname === '/' && sectionId === link.id
-}
-
 export default function Navbar() {
-  const { pathname } = useLocation()
-  const [sectionId, setSectionId] = useState('home')
+  const { pathname, isActive } = useActiveNav()
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
 
@@ -28,31 +22,6 @@ export default function Navbar() {
 
   useEffect(() => {
     setOpen(false)
-  }, [pathname])
-
-  useEffect(() => {
-    if (pathname !== '/') {
-      setSectionId('')
-      return
-    }
-
-    const sectionLinks = navLinks.filter((link) => link.type === 'section')
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
-        if (visible) setSectionId(visible.target.id)
-      },
-      { rootMargin: '-45% 0px -50% 0px', threshold: [0.05, 0.3, 0.6] }
-    )
-
-    sectionLinks.forEach(({ id }) => {
-      const el = document.getElementById(id)
-      if (el) observer.observe(el)
-    })
-
-    return () => observer.disconnect()
   }, [pathname])
 
   return (
@@ -92,7 +61,7 @@ export default function Navbar() {
             }`}
           >
             {navLinks.map((link) => {
-              const active = linkIsActive(link, pathname, sectionId)
+              const active = isActive(link)
               return (
                 <NavLinkItem
                   key={link.id}
@@ -150,7 +119,7 @@ export default function Navbar() {
             >
               <div className="glass grid gap-1 rounded-xl p-3">
                 {navLinks.map((link) => {
-                  const active = linkIsActive(link, pathname, sectionId)
+                  const active = isActive(link)
                   return (
                     <NavLinkItem
                       key={link.id}

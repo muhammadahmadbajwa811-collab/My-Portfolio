@@ -175,102 +175,230 @@ export const experience = [
 
 export const projects = [
   {
+    id: 'cineverdex',
     title: 'CineVerdex',
     tag: 'Database Systems \u00b7 Team Project',
     year: '2026',
     accent: '#a8483a',
     summary:
       'A movie recommendation platform that serves every user a personalised movie pick each day based on their favourite genres, wrapped in a full cinematic browsing experience.',
+    overview:
+      'For my Database Systems project, my team and I built CineVerdex \u2014 a movie recommendation platform where you get a personalised movie pick every single day based on your favourite genres, plus a full cinematic browsing experience around it. The recommendation engine runs on a daily cron job that matches users to movies by genre interest. We designed the database from scratch (ERDs, normalisation, relational integrity) and built secure REST APIs with Express \u2014 no frontend frameworks, just fundamentals done right.',
     details: [
-      'Recommendation engine driven by a daily cron job that matches users to titles by genre interest.',
+      'Daily personalised movie recommendations driven by a cron job matching users to titles by genre interest.',
+      'Sign-up with genre preference selection, plus browse with search, filters and sorting.',
+      'Watchlist statuses: Planning, Watching, Completed and Dropped.',
+      'Star ratings and reviews with spoiler tags, plus notifications for each daily pick.',
+      'Badge rewards for engagement and a full admin panel to manage the platform.',
       'Database designed from scratch \u2014 ERDs, normalisation and relational integrity.',
-      'Secure REST APIs built with Express, no frontend frameworks \u2014 just fundamentals done right.',
+      'Secure REST APIs with Node.js and Express; vanilla JavaScript on the frontend.',
     ],
+    learnings: [
+      'Designing a real relational schema end to end.',
+      'Building secure APIs and wiring a recommendation workflow.',
+      'Seeing how cron jobs, user preferences and content catalogues fit together.',
+    ],
+    credits: {
+      supervisor: 'Mam Maimoona',
+      teammates: ['Tayyab Amin', 'Hafiza Sana Shoukat'],
+      org: 'Department of Computer Science \u00b7 UET Lahore',
+    },
     stack: ['Node.js', 'Express', 'MySQL', 'Vanilla JS', 'Cron'],
-    link: 'https://www.linkedin.com/posts/muhammad-ahmad-bajwa-b7594b381_databasesystems-fullstackdevelopment-nodejs-activity-7481725571434196992-JbcM',
-    linkLabel: 'View announcement',
+    github: 'https://github.com/muhammadahmadbajwa811-collab/CineVerdex',
+    linkedin:
+      'https://www.linkedin.com/posts/muhammad-ahmad-bajwa-b7594b381_databasesystems-fullstackdevelopment-nodejs-activity-7481725571434196992-JbcM',
+    videoEmbedId: '7481725571434196992',
+    documents: [
+      {
+        title: 'Database Normalization Report',
+        description: 'Full write-up of the CineVerdex schema design and normalisation process.',
+        file: 'projects/cineverdex/CineVerdex-Database-Normalization-Report.pdf',
+      },
+      {
+        title: 'Full Final ERD',
+        description: 'Complete entity-relationship diagram for the CineVerdex database.',
+        file: 'projects/cineverdex/Full-Final-ERD.pdf',
+      },
+    ],
   },
   {
+    id: 'ambunova',
     title: 'AmbuNova',
     tag: 'Digital Logic Design \u00b7 Team Project',
     year: '2026',
     accent: '#1e6b8a',
     summary:
       'A smart ambulance traffic management system built as a working hardware prototype, designed to clear a path for emergency vehicles by intelligently controlling traffic signals.',
+    overview:
+      'AmbuNova is a smart ambulance traffic management system built as a working hardware prototype for Digital Logic Design. The system is designed to clear a path for emergency vehicles by intelligently controlling traffic signals. It combines classroom logic design with real Arduino-driven hardware, and was selected for public display at the CS UET Lahore Project Exhibition 2026.',
     details: [
       'Arduino-driven prototype combining digital logic design with real hardware components.',
+      'Traffic-signal control logic focused on clearing a path for emergency vehicles.',
       'Built with a six-member team under the supervision of Sir Muzaffar Ali Khan.',
       'Selected for public display at the CS UET Lahore Project Exhibition 2026.',
+      'Bridges classroom theory in Digital Logic Design with a hands-on engineering build.',
     ],
+    learnings: [
+      'Translating digital logic concepts into a physical prototype.',
+      'Working as a hardware team under exhibition deadlines.',
+      'Presenting an engineering project to faculty and peers.',
+    ],
+    credits: {
+      supervisor: 'Sir Muzaffar Ali Khan',
+      teammates: [],
+      org: 'Department of Computer Science \u00b7 UET Lahore',
+    },
     stack: ['Arduino', 'Digital Logic Design', 'Embedded Hardware', 'Circuit Prototyping'],
-    link: 'https://www.linkedin.com/posts/muhammad-ahmad-bajwa-b7594b381_uetlahore-departmentofcomputerscience-activity-7468706325296865280-vTjj',
-    linkLabel: 'View announcement',
+    github: null,
+    linkedin:
+      'https://www.linkedin.com/posts/muhammad-ahmad-bajwa-b7594b381_uetlahore-departmentofcomputerscience-activity-7468706325296865280-vTjj',
+    videoEmbedId: '7468706325296865280',
   },
   {
+    id: 'luxe-store',
     title: 'LUXE STORE',
     tag: 'CodeAlpha Internship \u00b7 Full Stack E-Commerce',
     year: '2026',
     accent: '#c45c26',
     summary:
       'A complete professional e-commerce platform built from scratch as my CodeAlpha internship task \u2014 fully deployed and live on the internet, with a custom dark luxury theme.',
+    overview:
+      'LUXE STORE is a complete professional e-commerce platform built from scratch as my CodeAlpha internship task. It is fully deployed and publicly accessible, with a custom dark luxury theme, JWT-secured authentication, a six-table MySQL schema, and a live REST API connecting frontend and backend across Netlify, Render and cloud MySQL hosting.',
     details: [
-      'User registration and login secured with JWT authentication and Bcrypt password hashing, plus a user dashboard with order history.',
-      'Full shopping cart, checkout and order processing over a six-table MySQL schema (users, products, categories, cart, orders, order items).',
-      'Product listings with search, filter and sort; frontend on Netlify, Express REST API on Render, cloud-hosted MySQL database.',
+      'User registration and login secured with JWT authentication and Bcrypt password hashing.',
+      'User dashboard with order history.',
+      'Full shopping cart: add, remove and update quantity.',
+      'Complete order processing and checkout flow.',
+      'Product listings with search, filter and sort.',
+      'Fully responsive layout for mobile and desktop.',
+      'Six-table MySQL schema: users, products, categories, cart, orders, order_items.',
+      'Frontend hosted on Netlify; Express REST API on Render; cloud-hosted MySQL database.',
     ],
-    stack: ['Node.js', 'Express', 'MySQL', 'JWT', 'Bcrypt', 'Vanilla JS'],
-    link: 'https://www.linkedin.com/posts/muhammad-ahmad-bajwa-b7594b381_webdevelopment-fullstack-nodejs-activity-7455312153248587777-W1ZD',
-    linkLabel: 'View announcement',
+    learnings: [
+      'Building a complete REST API from scratch.',
+      'Database design with foreign keys and transactions.',
+      'Secure authentication with JWT tokens.',
+      'Connecting a frontend to a live backend.',
+      'Deploying a full stack app and debugging real-world CORS, MySQL and hosting issues.',
+    ],
+    credits: {
+      supervisor: null,
+      teammates: [],
+      org: 'CodeAlpha \u00b7 Full Stack Development Internship',
+    },
+    stack: ['HTML5', 'CSS3', 'JavaScript', 'Node.js', 'Express', 'MySQL', 'JWT', 'Bcrypt'],
+    github: 'https://github.com/muhammadahmadbajwa811-collab/ecommerce',
+    liveUrl: 'https://luxe-store.vercel.app/',
+    linkedin:
+      'https://www.linkedin.com/posts/muhammad-ahmad-bajwa-b7594b381_webdevelopment-fullstack-nodejs-activity-7455312153248587777-W1ZD',
+    videoEmbedId: '7455312153248587777',
   },
   {
+    id: 'mab-cricket-zone',
     title: 'MAB Cricket Zone',
     tag: 'Object-Oriented Programming',
     year: '2026',
     accent: '#1a7a6d',
     summary:
-      'A Windows Forms desktop application built in C# for my Object-Oriented Programming coursework, applying core OOP design to a cricket management experience.',
+      'A Windows Forms desktop application built in C# for my Object-Oriented Programming coursework, applying core OOP design to a cricket shop management experience.',
+    overview:
+      'MAB Cricket Zone is a Windows Forms desktop application developed in C# for my Object-Oriented Programming course. It is an enhanced version of my earlier Programming Fundamentals console-based Cricket Shop Management System, redesigned into a complete graphical desktop application using Windows Forms and OOP principles, with MySQL database integration.',
     details: [
-      'Built on classes, inheritance, encapsulation and polymorphism rather than procedural scripting.',
-      'Event-driven Windows Forms UI with structured navigation between modules.',
-      'Demonstrates practical desktop application architecture in the .NET ecosystem.',
+      'User authentication and role management.',
+      'Product management for a cricket shop catalogue.',
+      'Shopping cart functionality and order processing.',
+      'User management module for administrative workflows.',
+      'Database integration with MySQL.',
+      'Secure, structured Windows Forms interface.',
+      'Applied encapsulation, abstraction, inheritance and polymorphism throughout the design.',
     ],
-    stack: ['C#', '.NET', 'Windows Forms', 'OOP'],
-    link: 'https://www.linkedin.com/posts/muhammad-ahmad-bajwa-b7594b381_mabcricketzone-oop-csharp-activity-7475877292989280256-HQLk',
-    linkLabel: 'View announcement',
+    learnings: [
+      'How OOP principles turn a console project into a real desktop solution.',
+      'Event-driven UI architecture with Windows Forms.',
+      'Connecting a .NET desktop app to MySQL.',
+    ],
+    credits: {
+      supervisor: "Ma'am Nimra Akram",
+      teammates: [],
+      org: 'Department of Computer Science \u00b7 UET Lahore',
+    },
+    stack: ['C#', '.NET', 'Windows Forms', 'MySQL', 'OOP'],
+    github: 'https://github.com/muhammadahmadbajwa811-collab/OOP-Project-MABCricketZone',
+    linkedin:
+      'https://www.linkedin.com/posts/muhammad-ahmad-bajwa-b7594b381_mabcricketzone-oop-csharp-activity-7475877292989280256-HQLk',
+    videoEmbedId: '7475877292989280256',
   },
   {
+    id: 'spaze-maze-shooter',
     title: 'Spaze Maze Shooter',
     tag: 'Programming Fundamentals',
     year: '2026',
     accent: '#2a4a5c',
     summary:
       'A console-based 2D action maze game written in C++, combining maze navigation with real-time shooting mechanics across progressively harder levels.',
+    overview:
+      'Spaze Maze Shooter is a console-based 2D action maze game developed in C++ as part of my Programming Fundamentals coursework. The project integrates maze navigation with shooting mechanics, requiring the player to move through levels, engage enemies and progress through increasingly challenging stages \u2014 all inside a clean interactive console interface.',
     details: [
       'Real-time keyboard input handling using Windows console functions.',
-      'Enemy movement and shooting behaviour, health and scoring systems, level-based progression.',
-      'Implements functions, arrays, loops, conditionals and structured game logic in a clean console interface.',
+      'Enemy movement and shooting behaviour.',
+      'Health and scoring systems with level-based progression.',
+      'Implements functions, arrays, loops, conditionals and structured game logic.',
+      'Strategic maze navigation combined with combat mechanics.',
     ],
+    learnings: [
+      'Strengthened problem-solving and logic building.',
+      'Hands-on application of programming fundamentals to a complete game loop.',
+      'Experience structuring a non-trivial console application.',
+    ],
+    credits: {
+      supervisor: 'Muhammad Waseem',
+      teammates: [],
+      org: 'Department of Computer Science \u00b7 UET Lahore',
+      thanks: 'TA iLsa Javaid',
+    },
     stack: ['C++', 'Console Graphics', 'Game Logic', 'Windows API'],
-    link: 'https://www.linkedin.com/posts/muhammad-ahmad-bajwa-b7594b381_cplusplus-programmingfundamentals-gamedevelopment-activity-7421539803185426432-33ge',
-    linkLabel: 'View announcement',
+    github: 'https://github.com/muhammadahmadbajwa811-collab/Space-Maze-Shooter',
+    linkedin:
+      'https://www.linkedin.com/posts/muhammad-ahmad-bajwa-b7594b381_cplusplus-programmingfundamentals-gamedevelopment-activity-7421539803185426432-33ge',
+    videoEmbedId: '7421539803185426432',
   },
   {
+    id: 'cs-department-website',
     title: 'CS Department Website \u2014 UET Lahore',
     tag: 'AICT Lab Project',
     year: '2026',
     accent: '#0c6b58',
     summary:
       'An introductory website for the Department of Computer Science at UET Lahore, designed to highlight the vision, scope and impact of Computer Science.',
+    overview:
+      'An introductory website for the Department of Computer Science at UET Lahore, built for AICT Lab. The site highlights the vision, scope and impact of Computer Science while presenting departmental information in a clear, engaging layout \u2014 from AI and cybersecurity to the broader role of computing in society.',
     details: [
       'Presents departmental information in a clear, engaging and structured layout.',
       'Hand-written semantic HTML and CSS with a focus on readability and hierarchy.',
-      'Built as part of the AICT Lab coursework in the first year of the programme.',
+      'Communicates the vision and real-world impact of Computer Science.',
+      'Built as a collaborative group project in the first year of the programme.',
     ],
+    learnings: [
+      'Structuring multi-section academic content for the web.',
+      'Collaboration on a frontend group project.',
+      'Presenting departmental messaging with clean HTML and CSS.',
+    ],
+    credits: {
+      supervisor: 'Ashir Kamal',
+      teammates: ['Syed Fahad', 'Dur E Nayab'],
+      org: 'Department of Computer Science \u00b7 UET Lahore',
+    },
     stack: ['HTML5', 'CSS3', 'Responsive Layout'],
-    link: 'https://www.linkedin.com/posts/muhammad-ahmad-bajwa-b7594b381_aictlab-uetlahore-computerscience-activity-7423240214719967232-3-sb',
-    linkLabel: 'View announcement',
+    github: null,
+    linkedin:
+      'https://www.linkedin.com/posts/muhammad-ahmad-bajwa-b7594b381_aictlab-uetlahore-computerscience-activity-7423240214719967232-3-sb',
+    videoEmbedId: '7423240214719967232',
   },
 ]
+
+export function getProjectById(id) {
+  return projects.find((project) => project.id === id)
+}
 
 export const certifications = [
   // ---- Coursera (Google + Coursera Project Network) ----
