@@ -520,12 +520,51 @@
   border: 0;
 }
 
-/* PDF embeds on project pages — shorter on small screens */
+/*
+  PDF embeds: phones/tablets often cannot show PDFs inside iframes.
+  Mobile → show a clear “View document” card
+  Desktop → show the iframe preview
+*/
+.project-pdf-wrap {
+  margin-top: 1rem;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-line);
+  background: #fff;
+}
+
+.project-pdf-mobile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 1.25rem 1.15rem;
+}
+
+.project-pdf-mobile p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--color-ink-soft);
+}
+
 .project-pdf-frame {
+  display: none;
   width: 100%;
   height: min(55vh, 28rem);
   min-height: 16rem;
   border: 0;
+}
+
+@media (min-width: 768px) {
+  .project-pdf-mobile {
+    display: none;
+  }
+
+  .project-pdf-frame {
+    display: block;
+    height: min(60vh, 32rem);
+  }
 }
 
 @media (min-width: 1024px) {
