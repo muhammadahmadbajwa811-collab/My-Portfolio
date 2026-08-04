@@ -4,8 +4,11 @@
   ============================================
   Cycles through the role titles under the name.
   Only used on pages/index.html
+  Uses textContent (safer than innerHTML).
   ============================================
 */
+
+import './site.js'
 
 const roles = [
   'Computer Science Student @ UET Lahore',
@@ -20,6 +23,15 @@ if (el) {
   let index = 0
   let text = ''
   let deleting = false
+
+  const cursor = document.createElement('span')
+  cursor.className =
+    'ml-0.5 inline-block h-[1.05em] w-[2px] translate-y-[3px] animate-pulse bg-[var(--color-gold)]'
+  cursor.setAttribute('aria-hidden', 'true')
+
+  const label = document.createElement('span')
+
+  el.replaceChildren(label, cursor)
 
   function tick() {
     const word = roles[index]
@@ -39,9 +51,7 @@ if (el) {
         text = word.slice(0, text.length + 1)
       }
 
-      el.innerHTML =
-        text +
-        '<span class="ml-0.5 inline-block h-[1.05em] w-[2px] translate-y-[3px] animate-pulse bg-[var(--color-gold)]"></span>'
+      label.textContent = text
       tick()
     }, delay)
   }

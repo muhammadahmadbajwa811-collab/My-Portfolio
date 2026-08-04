@@ -4,10 +4,15 @@
   ============================================
   Checks name, email, subject, message.
   Sends to Gmail through FormSubmit.
+  Extra safety: honeypot, length limits, rate limit,
+  safe DOM updates (no trusting server HTML).
   ============================================
 */
 
+import './site.js'
+
 const MY_EMAIL = 'muhammadahmadbajwa811@gmail.com'
+const FORMSUBMIT_URL = 'https://formsubmit.co/ajax/' + MY_EMAIL
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/i
 const NAME_RE = /^[\p{L}\p{M}' .\-]+$/u
@@ -19,27 +24,74 @@ const LIMITS = {
   message: { min: 20, max: 2000 },
 }
 
+/* Stop spam bursts from one browser (client-side; not a full server firewall) */
+const RATE_KEY = 'portfolio_contact_sends'
+const RATE_WINDOW_MS = 10 * 60 * 1000
+const RATE_MAX = 3
+
+function readSendLog() {
+  try {
+    const raw = sessionStorage.getItem(RATE_KEY)
+    const list = raw ? JSON.parse(raw) : []
+    const now = Date.now()
+    return Array.isArray(list) ? list.filter(function (t) {
+      return typeof t === 'number' && now - t < RATE_WINDOW_MS
+    }) : []
+  } catch (e) {
+    return []
+  }
+}
+
+function recordSend() {
+  try {
+    const list = readSendLog()
+    list.push(Date.now())
+    sessionStorage.setItem(RATE_KEY, JSON.stringify(list))
+  } catch (e) {
+    /* storage blocked — ignore */
+  }
+}
+
+function isRateLimited() {
+  return readSendLog().length >= RATE_MAX
+}
+
+/* Strip control characters that can break headers / logs */
+function cleanText(value) {
+  return String(value || '')
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
+    .trim()
+}
+
 const form = document.getElementById('contact-form')
 if (!form) {
-  // Not on the contact page
+  /* Not on the contact page */
 } else {
   const fields = ['name', 'email', 'subject', 'message']
   const touched = {}
 
   function validateField(field, value) {
-    const trimmed = value.trim()
+    const trimmed = cleanText(value)
 
     if (field === 'name') {
       if (!trimmed) return 'Please enter your name.'
-      if (trimmed.length < LIMITS.name.min) return 'Name must be at least ' + LIMITS.name.min + ' characters.'
-      if (trimmed.length > LIMITS.name.max) return 'Name must be under ' + LIMITS.name.max + ' characters.'
-      if (!NAME_RE.test(trimmed)) return 'Name can only include letters, spaces, hyphens, and apostrophes.'
+      if (trimmed.length < LIMITS.name.min) {
+        return 'Name must be at least ' + LIMITS.name.min + ' characters.'
+      }
+      if (trimmed.length > LIMITS.name.max) {
+        return 'Name must be under ' + LIMITS.name.max + ' characters.'
+      }
+      if (!NAME_RE.test(trimmed)) {
+        return 'Name can only include letters, spaces, hyphens, and apostrophes.'
+      }
       return ''
     }
 
     if (field === 'email') {
       if (!trimmed) return 'Please enter your email address.'
-      if (trimmed.length > LIMITS.email.max) return 'Email must be under ' + LIMITS.email.max + ' characters.'
+      if (trimmed.length > LIMITS.email.max) {
+        return 'Email must be under ' + LIMITS.email.max + ' characters.'
+      }
       if (/\s/.test(trimmed) || !EMAIL_RE.test(trimmed)) {
         return 'Please enter a valid email address (e.g. name@example.com).'
       }
@@ -78,13 +130,60 @@ if (!form) {
     if (input) input.classList.toggle('field-input-error', Boolean(msg))
   }
 
+  function showFormError(text) {
+    const formError = document.getElementById('form-error')
+    if (!formError) return
+    formError.textContent = text
+    formError.classList.remove('hidden')
+  }
+
+  function showSuccess() {
+    const panel = document.getElementById('form-panel')
+    if (!panel) return
+
+    const box = document.createElement('div')
+    box.className = 'glass rounded-xl p-6 sm:p-8'
+
+    const title = document.createElement('h2')
+    title.className = 'heading-md text-xl sm:text-2xl'
+    title.textContent = 'Message sent'
+
+    const copy = document.createElement('p')
+    copy.className = 'mt-3 text-[var(--color-ink-soft)]'
+    copy.textContent = "Thanks for reaching out. I'll get back to you as soon as I can."
+
+    const actions = document.createElement('div')
+    actions.className = 'mt-6 flex flex-wrap gap-3'
+
+    const again = document.createElement('button')
+    again.type = 'button'
+    again.className = 'btn-primary'
+    again.textContent = 'Send another message'
+    again.addEventListener('click', function () {
+      location.reload()
+    })
+
+    const home = document.createElement('a')
+    home.href = 'index.html'
+    home.className = 'btn-ghost'
+    home.textContent = 'Back to home'
+
+    actions.appendChild(again)
+    actions.appendChild(home)
+    box.appendChild(title)
+    box.appendChild(copy)
+    box.appendChild(actions)
+
+    panel.replaceChildren(box)
+  }
+
   fields.forEach(function (field) {
     const input = document.getElementById('contact-' + field)
     if (!input) return
 
     input.addEventListener('input', function () {
       if (field === 'message') {
-        const len = input.value.trim().length
+        const len = cleanText(input.value).length
         const counter = document.getElementById('msg-count')
         if (counter) {
           counter.textContent = len + '/' + LIMITS.message.max
@@ -107,8 +206,13 @@ if (!form) {
   form.addEventListener('submit', async function (event) {
     event.preventDefault()
 
-    // Honeypot field (bots fill this; humans do not)
+    /* Honeypot — bots often fill hidden fields */
     if (form.website && form.website.value) return
+
+    if (isRateLimited()) {
+      showFormError('Too many messages from this browser. Please try again in a few minutes.')
+      return
+    }
 
     const values = {}
     let firstInvalid = null
@@ -121,12 +225,8 @@ if (!form) {
       if (msg && !firstInvalid) firstInvalid = f
     })
 
-    const formError = document.getElementById('form-error')
     if (firstInvalid) {
-      if (formError) {
-        formError.textContent = 'Please fix the highlighted fields and try again.'
-        formError.classList.remove('hidden')
-      }
+      showFormError('Please fix the highlighted fields and try again.')
       document.getElementById('contact-' + firstInvalid).focus()
       return
     }
@@ -135,40 +235,66 @@ if (!form) {
     btn.disabled = true
     btn.textContent = 'Sending...'
 
+    const name = cleanText(values.name)
+    const email = cleanText(values.email)
+    const subject = cleanText(values.subject)
+    const message = cleanText(values.message)
+
     try {
-      const response = await fetch('https://formsubmit.co/ajax/' + MY_EMAIL, {
+      const controller = new AbortController()
+      const timeout = setTimeout(function () {
+        controller.abort()
+      }, 20000)
+
+      const response = await fetch(FORMSUBMIT_URL, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
         body: JSON.stringify({
-          name: values.name.trim(),
-          email: values.email.trim(),
-          _subject: '[Portfolio] ' + values.subject.trim(),
-          purpose: values.subject.trim(),
-          message: values.message.trim(),
+          name: name,
+          email: email,
+          _subject: '[Portfolio] ' + subject.slice(0, 100),
+          purpose: subject,
+          message: message,
           _template: 'table',
           _captcha: 'false',
+          _honey: '',
         }),
+        signal: controller.signal,
+        credentials: 'omit',
+        referrerPolicy: 'no-referrer',
       })
-      const data = await response.json().catch(function () {
-        return {}
-      })
-      if (!response.ok) throw new Error(data.message || 'Unable to send message right now.')
 
-      document.getElementById('form-panel').innerHTML =
-        '<div class="glass rounded-xl p-6 sm:p-8">' +
-        '<h2 class="heading-md text-xl sm:text-2xl">Message sent</h2>' +
-        '<p class="mt-3 text-[var(--color-ink-soft)]">Thanks for reaching out. I&rsquo;ll get back to you as soon as I can.</p>' +
-        '<div class="mt-6 flex flex-wrap gap-3">' +
-        '<button type="button" class="btn-primary" onclick="location.reload()">Send another message</button>' +
-        '<a href="index.html" class="btn-ghost">Back to home</a>' +
-        '</div></div>'
-    } catch (err) {
-      if (formError) {
-        formError.textContent = err.message || 'Something went wrong. Please try again.'
-        formError.classList.remove('hidden')
+      clearTimeout(timeout)
+
+      /* Do not render raw server messages in the page (XSS / phishing risk) */
+      if (!response.ok) {
+        throw new Error('send_failed')
       }
+
+      const data = await response.json().catch(function () {
+        return null
+      })
+      if (data && data.success === 'false') {
+        throw new Error('send_failed')
+      }
+
+      recordSend()
+      showSuccess()
+    } catch (err) {
+      showFormError(
+        err && err.name === 'AbortError'
+          ? 'The request timed out. Please check your connection and try again.'
+          : 'Unable to send your message right now. Please try again, or email me directly.'
+      )
       btn.disabled = false
-      btn.innerHTML = 'Send to Gmail <span aria-hidden>&rarr;</span>'
+      btn.textContent = 'Send to Gmail'
+      const arrow = document.createElement('span')
+      arrow.setAttribute('aria-hidden', 'true')
+      arrow.textContent = ' →'
+      btn.appendChild(arrow)
     }
   })
 }

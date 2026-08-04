@@ -80,6 +80,22 @@ Hosted on **Vercel**. Build: `npm run build` · output: `dist/`.
 
 ---
 
+## Security (what this site does)
+
+This is a static site, so there is no login database to “hack,” but these protections are in place:
+
+| Protection | Where |
+| ---------- | ----- |
+| HTTPS + HSTS, clickjacking block, MIME sniffing block | `vercel.json` headers |
+| Content Security Policy (limits scripts, frames, form posts) | `vercel.json` |
+| Contact form validation, honeypot, rate limit, safe DOM updates | `js/contact.js` |
+| Safe project redirects (whitelist only) | `js/project-redirect.js` |
+| External links use `rel="noreferrer"` | HTML pages |
+
+After deploy, confirm the contact form still sends and LinkedIn project videos still load. If a CSP rule is too strict, adjust `Content-Security-Policy` in `vercel.json`.
+
+---
+
 ## License
 
 Personal portfolio — all rights reserved © Muhammad Ahmad Bajwa.

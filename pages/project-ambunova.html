@@ -23,6 +23,7 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="/css/styles.css" />
   </head>
   <body data-page="project">
     <!-- ========== PAGE BACKGROUND ========== -->
@@ -196,7 +197,7 @@
         </div>
       </div>
     </header>
-    <main class="relative z-10">
+    <main class="relative z-10 min-w-0 max-w-full overflow-x-clip">
       <!-- Project detail -->
       <div class="pt-20 sm:pt-24">
         <div class="site-shell pb-16">
@@ -215,7 +216,7 @@
                 >2026</span
               >
             </div>
-            <h1 class="heading-xl mt-5 text-[2.1rem] sm:text-4xl md:text-5xl">
+            <h1 class="heading-xl mt-5 break-words text-[2.1rem] sm:text-4xl md:text-5xl">
               AmbuNova
             </h1>
             <span class="gold-rule" aria-hidden="true"></span>
@@ -264,9 +265,9 @@
             <section class="mt-12">
               <h2 class="heading-md text-xl sm:text-2xl">Project video</h2>
               <span class="gold-rule gold-rule-sm" aria-hidden="true"></span>
-              <div class="glass mt-5 overflow-hidden rounded-xl">
+              <div class="glass project-video-shell mt-5 overflow-hidden rounded-xl">
                 <div
-                  class="relative aspect-[4/5] w-full bg-[var(--color-navy-deep)] sm:aspect-video"
+                  class="project-video"
                 >
                   <iframe
                     title="AmbuNova LinkedIn video"

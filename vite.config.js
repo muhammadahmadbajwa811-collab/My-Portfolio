@@ -33,16 +33,16 @@ function removeHtmlFromAssets() {
 }
 
 export default defineConfig({
-  // Absolute paths work well on Vercel (site is at domain root)
-  base: '/',
+  // Relative base so CSS/JS resolve correctly from /pages/*.html
+  base: './',
   plugins: [tailwindcss(), removeHtmlFromAssets()],
   server: {
     open: '/pages/index.html',
   },
   build: {
+    cssCodeSplit: false,
     rollupOptions: {
       input: {
-        // Small root redirect → /pages/index.html
         redirect: resolve(__dirname, 'index.html'),
         home: resolve(__dirname, 'pages/index.html'),
         projects: resolve(__dirname, 'pages/projects.html'),

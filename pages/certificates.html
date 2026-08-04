@@ -23,6 +23,7 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="/css/styles.css" />
   </head>
   <body data-page="certificates">
     <!-- ========== PAGE BACKGROUND ========== -->
@@ -196,7 +197,7 @@
         </div>
       </div>
     </header>
-    <main class="relative z-10">
+    <main class="relative z-10 min-w-0 max-w-full overflow-x-clip">
       <div class="pt-20 sm:pt-24">
         <div class="site-shell pb-2 pt-6">
           <a
@@ -232,13 +233,12 @@
             </p>
           </div>
           <div
-            id="cert-filters"
-            class="-mx-4 mb-8 flex gap-2 overflow-x-auto px-4 pb-1 [-ms-overflow-style:none] [scrollbar-width:none] sm:mx-0 sm:mb-10 sm:flex-wrap sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden"
+            id="cert-filters" class="mb-8 flex gap-2 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] sm:mb-10 sm:flex-wrap sm:overflow-visible [&::-webkit-scrollbar]:hidden"
           >
             <button
               type="button"
               data-filter="All"
-              class="relative shrink-0 rounded-md px-4 py-2 text-[12px] font-medium transition sm:px-5 sm:py-2.5 sm:text-[13px] bg-[var(--color-royal)]/8 text-[var(--color-ink)] ring-1 ring-[var(--color-royal)]/25"
+              class="relative shrink-0 rounded-md px-3 py-2 text-[11px] font-medium transition sm:px-5 sm:py-2.5 sm:text-[13px] bg-[var(--color-royal)]/8 text-[var(--color-ink)] ring-1 ring-[var(--color-royal)]/25"
             >
               All<span
                 class="ml-2 font-mono text-[11px] text-[var(--color-ink)]"
@@ -247,7 +247,7 @@
             ><button
               type="button"
               data-filter="Coursera"
-              class="relative shrink-0 rounded-md px-4 py-2 text-[12px] font-medium transition sm:px-5 sm:py-2.5 sm:text-[13px] border border-[var(--color-line)] bg-white text-[var(--color-muted)]"
+              class="relative shrink-0 rounded-md px-3 py-2 text-[11px] font-medium transition sm:px-5 sm:py-2.5 sm:text-[13px] border border-[var(--color-line)] bg-white text-[var(--color-muted)]"
             >
               Coursera<span
                 class="ml-2 font-mono text-[11px] text-[var(--color-ink)]"
@@ -256,7 +256,7 @@
             ><button
               type="button"
               data-filter="LinkedIn"
-              class="relative shrink-0 rounded-md px-4 py-2 text-[12px] font-medium transition sm:px-5 sm:py-2.5 sm:text-[13px] border border-[var(--color-line)] bg-white text-[var(--color-muted)]"
+              class="relative shrink-0 rounded-md px-3 py-2 text-[11px] font-medium transition sm:px-5 sm:py-2.5 sm:text-[13px] border border-[var(--color-line)] bg-white text-[var(--color-muted)]"
             >
               LinkedIn<span
                 class="ml-2 font-mono text-[11px] text-[var(--color-ink)]"
@@ -265,7 +265,7 @@
             ><button
               type="button"
               data-filter="DigiSkills"
-              class="relative shrink-0 rounded-md px-4 py-2 text-[12px] font-medium transition sm:px-5 sm:py-2.5 sm:text-[13px] border border-[var(--color-line)] bg-white text-[var(--color-muted)]"
+              class="relative shrink-0 rounded-md px-3 py-2 text-[11px] font-medium transition sm:px-5 sm:py-2.5 sm:text-[13px] border border-[var(--color-line)] bg-white text-[var(--color-muted)]"
             >
               DigiSkills<span
                 class="ml-2 font-mono text-[11px] text-[var(--color-ink)]"
@@ -274,7 +274,7 @@
             ><button
               type="button"
               data-filter="Internships"
-              class="relative shrink-0 rounded-md px-4 py-2 text-[12px] font-medium transition sm:px-5 sm:py-2.5 sm:text-[13px] border border-[var(--color-line)] bg-white text-[var(--color-muted)]"
+              class="relative shrink-0 rounded-md px-3 py-2 text-[11px] font-medium transition sm:px-5 sm:py-2.5 sm:text-[13px] border border-[var(--color-line)] bg-white text-[var(--color-muted)]"
             >
               Internships<span
                 class="ml-2 font-mono text-[11px] text-[var(--color-ink)]"
@@ -283,7 +283,7 @@
             ><button
               type="button"
               data-filter="Events"
-              class="relative shrink-0 rounded-md px-4 py-2 text-[12px] font-medium transition sm:px-5 sm:py-2.5 sm:text-[13px] border border-[var(--color-line)] bg-white text-[var(--color-muted)]"
+              class="relative shrink-0 rounded-md px-3 py-2 text-[11px] font-medium transition sm:px-5 sm:py-2.5 sm:text-[13px] border border-[var(--color-line)] bg-white text-[var(--color-muted)]"
             >
               Events<span
                 class="ml-2 font-mono text-[11px] text-[var(--color-ink)]"
@@ -293,7 +293,7 @@
           </div>
           <div
             id="cert-grid"
-            class="grid gap-4 sm:gap-5 md:grid-cols-2 xl:grid-cols-3"
+            class="grid min-w-0 gap-4 sm:gap-5 md:grid-cols-2 xl:grid-cols-3"
           >
             <div class="cert-card h-full" data-category="Coursera">
               <div
@@ -356,11 +356,11 @@
                     CIA triad, and common security frameworks and controls.
                   </p>
                   <div
-                    class="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5"
+                    class="cert-card-foot"
                   >
                     <span
                       title="ONG89DKHK87E"
-                      class="max-w-[min(100%,14rem)] truncate rounded-md border border-[var(--color-line)] bg-white px-2.5 py-1.5 font-mono text-[10px] text-[var(--color-muted)] sm:max-w-[16rem]"
+                      class="cert-id"
                       >ID ONG89DKHK87E</span
                     >
                     <a
@@ -435,11 +435,11 @@
                     management, SIEM tools and incident response playbooks.
                   </p>
                   <div
-                    class="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5"
+                    class="cert-card-foot"
                   >
                     <span
                       title="K5RXIGDVJB2G"
-                      class="max-w-[min(100%,14rem)] truncate rounded-md border border-[var(--color-line)] bg-white px-2.5 py-1.5 font-mono text-[10px] text-[var(--color-muted)] sm:max-w-[16rem]"
+                      class="cert-id"
                       >ID K5RXIGDVJB2G</span
                     >
                     <a
@@ -514,11 +514,11 @@
                     web presence.
                   </p>
                   <div
-                    class="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5"
+                    class="cert-card-foot"
                   >
                     <span
                       title="4MBZ6J2WZO62"
-                      class="max-w-[min(100%,14rem)] truncate rounded-md border border-[var(--color-line)] bg-white px-2.5 py-1.5 font-mono text-[10px] text-[var(--color-muted)] sm:max-w-[16rem]"
+                      class="cert-id"
                       >ID 4MBZ6J2WZO62</span
                     >
                     <a
@@ -590,11 +590,11 @@
                     through servers, databases and deployment.
                   </p>
                   <div
-                    class="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5"
+                    class="cert-card-foot"
                   >
                     <span
                       title="e2f12604ad602a6b044041896060813b6133fdcb11fa4ae39ec3e12f2d7c99aa"
-                      class="max-w-[min(100%,14rem)] truncate rounded-md border border-[var(--color-line)] bg-white px-2.5 py-1.5 font-mono text-[10px] text-[var(--color-muted)] sm:max-w-[16rem]"
+                      class="cert-id"
                       >ID
                       e2f12604ad602a6b044041896060813b6133fdcb11fa4ae39ec3e12f2d7c99aa</span
                     >
@@ -667,11 +667,11 @@
                     and PMI continuing-education accredited.
                   </p>
                   <div
-                    class="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5"
+                    class="cert-card-foot"
                   >
                     <span
                       title="0a770a307c2f7ea286d9b7638e8caee2a73c7b2fe7cac784af405c84cf67a53d"
-                      class="max-w-[min(100%,14rem)] truncate rounded-md border border-[var(--color-line)] bg-white px-2.5 py-1.5 font-mono text-[10px] text-[var(--color-muted)] sm:max-w-[16rem]"
+                      class="cert-id"
                       >ID
                       0a770a307c2f7ea286d9b7638e8caee2a73c7b2fe7cac784af405c84cf67a53d</span
                     >
@@ -743,11 +743,11 @@
                     codes, authentication and consuming APIs.
                   </p>
                   <div
-                    class="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5"
+                    class="cert-card-foot"
                   >
                     <span
                       title="2c151a5c966a1185aea569588bc37de41277be79273638a8537b4c3d67092898"
-                      class="max-w-[min(100%,14rem)] truncate rounded-md border border-[var(--color-line)] bg-white px-2.5 py-1.5 font-mono text-[10px] text-[var(--color-muted)] sm:max-w-[16rem]"
+                      class="cert-id"
                       >ID
                       2c151a5c966a1185aea569588bc37de41277be79273638a8537b4c3d67092898</span
                     >
@@ -819,11 +819,11 @@
                     and graph stores, and when to choose each.
                   </p>
                   <div
-                    class="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5"
+                    class="cert-card-foot"
                   >
                     <span
                       title="2b5fa54519c90a115dd2c252c599bddb42575001b26896ba67d99fdc872a95f8"
-                      class="max-w-[min(100%,14rem)] truncate rounded-md border border-[var(--color-line)] bg-white px-2.5 py-1.5 font-mono text-[10px] text-[var(--color-muted)] sm:max-w-[16rem]"
+                      class="cert-id"
                       >ID
                       2b5fa54519c90a115dd2c252c599bddb42575001b26896ba67d99fdc872a95f8</span
                     >
@@ -896,11 +896,11 @@
                     accredited.
                   </p>
                   <div
-                    class="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5"
+                    class="cert-card-foot"
                   >
                     <span
                       title="efa6d502b3449474712d1a8de0c85cacc49e3901a97f5a540d80728e2157586c"
-                      class="max-w-[min(100%,14rem)] truncate rounded-md border border-[var(--color-line)] bg-white px-2.5 py-1.5 font-mono text-[10px] text-[var(--color-muted)] sm:max-w-[16rem]"
+                      class="cert-id"
                       >ID
                       efa6d502b3449474712d1a8de0c85cacc49e3901a97f5a540d80728e2157586c</span
                     >
@@ -972,11 +972,11 @@
                     loop, streams, file system access and npm tooling.
                   </p>
                   <div
-                    class="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5"
+                    class="cert-card-foot"
                   >
                     <span
                       title="5091c0465041ce99c129eec6d3f1dceaf672e3ceb23d8fa923707cba9c7b84bd"
-                      class="max-w-[min(100%,14rem)] truncate rounded-md border border-[var(--color-line)] bg-white px-2.5 py-1.5 font-mono text-[10px] text-[var(--color-muted)] sm:max-w-[16rem]"
+                      class="cert-id"
                       >ID
                       5091c0465041ce99c129eec6d3f1dceaf672e3ceb23d8fa923707cba9c7b84bd</span
                     >
@@ -1048,11 +1048,11 @@
                     state, hooks and composition patterns.
                   </p>
                   <div
-                    class="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5"
+                    class="cert-card-foot"
                   >
                     <span
                       title="e3a729d6094c5d8b42e432b31537d670b0dfb1fe1b6ee439c8108408b4fdeb3c"
-                      class="max-w-[min(100%,14rem)] truncate rounded-md border border-[var(--color-line)] bg-white px-2.5 py-1.5 font-mono text-[10px] text-[var(--color-muted)] sm:max-w-[16rem]"
+                      class="cert-id"
                       >ID
                       e3a729d6094c5d8b42e432b31537d670b0dfb1fe1b6ee439c8108408b4fdeb3c</span
                     >
@@ -1124,11 +1124,11 @@
                     rebasing, remotes and conflict resolution.
                   </p>
                   <div
-                    class="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5"
+                    class="cert-card-foot"
                   >
                     <span
                       title="4417680882b60fc1f187070a91196259b235eea7de6f7888e332fe038032f1b6"
-                      class="max-w-[min(100%,14rem)] truncate rounded-md border border-[var(--color-line)] bg-white px-2.5 py-1.5 font-mono text-[10px] text-[var(--color-muted)] sm:max-w-[16rem]"
+                      class="cert-id"
                       >ID
                       4417680882b60fc1f187070a91196259b235eea7de6f7888e332fe038032f1b6</span
                     >
@@ -1200,11 +1200,11 @@
                     functions, destructuring, modules, promises and async/await.
                   </p>
                   <div
-                    class="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5"
+                    class="cert-card-foot"
                   >
                     <span
                       title="52dc13abd07a9d5d71b84f778cd1a96adc5f3e5b7bf04fd1af0d8010a4e2dc2b"
-                      class="max-w-[min(100%,14rem)] truncate rounded-md border border-[var(--color-line)] bg-white px-2.5 py-1.5 font-mono text-[10px] text-[var(--color-muted)] sm:max-w-[16rem]"
+                      class="cert-id"
                       >ID
                       52dc13abd07a9d5d71b84f778cd1a96adc5f3e5b7bf04fd1af0d8010a4e2dc2b</span
                     >
@@ -1277,11 +1277,11 @@
                     fast.
                   </p>
                   <div
-                    class="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5"
+                    class="cert-card-foot"
                   >
                     <span
                       title="09f1e2a2b3fcbde5f77ecdfff6e16d236b24f9fe63ae1171008f5b38bf3bbb74"
-                      class="max-w-[min(100%,14rem)] truncate rounded-md border border-[var(--color-line)] bg-white px-2.5 py-1.5 font-mono text-[10px] text-[var(--color-muted)] sm:max-w-[16rem]"
+                      class="cert-id"
                       >ID
                       09f1e2a2b3fcbde5f77ecdfff6e16d236b24f9fe63ae1171008f5b38bf3bbb74</span
                     >
@@ -1353,11 +1353,11 @@
                     and accessible markup practices.
                   </p>
                   <div
-                    class="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5"
+                    class="cert-card-foot"
                   >
                     <span
                       title="7c4e037ce2f5b5ff3e1fc32b448a523d6eabfbb69a86f9e52eaf6205e573db11"
-                      class="max-w-[min(100%,14rem)] truncate rounded-md border border-[var(--color-line)] bg-white px-2.5 py-1.5 font-mono text-[10px] text-[var(--color-muted)] sm:max-w-[16rem]"
+                      class="cert-id"
                       >ID
                       7c4e037ce2f5b5ff3e1fc32b448a523d6eabfbb69a86f9e52eaf6205e573db11</span
                     >
@@ -1430,11 +1430,11 @@
                     minutes.
                   </p>
                   <div
-                    class="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5"
+                    class="cert-card-foot"
                   >
                     <span
                       title="82d0e4532fb2acd478d0bd20fba73de61541b756d668815dcb511611278efc9f"
-                      class="max-w-[min(100%,14rem)] truncate rounded-md border border-[var(--color-line)] bg-white px-2.5 py-1.5 font-mono text-[10px] text-[var(--color-muted)] sm:max-w-[16rem]"
+                      class="cert-id"
                       >ID
                       82d0e4532fb2acd478d0bd20fba73de61541b756d668815dcb511611278efc9f</span
                     >
@@ -1507,11 +1507,11 @@
                     5 hours 26 minutes.
                   </p>
                   <div
-                    class="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5"
+                    class="cert-card-foot"
                   >
                     <span
                       title="2f2ed66f716e239044fd102be713b2c8bab8cf36daad003e8b948882352f73ae"
-                      class="max-w-[min(100%,14rem)] truncate rounded-md border border-[var(--color-line)] bg-white px-2.5 py-1.5 font-mono text-[10px] text-[var(--color-muted)] sm:max-w-[16rem]"
+                      class="cert-id"
                       >ID
                       2f2ed66f716e239044fd102be713b2c8bab8cf36daad003e8b948882352f73ae</span
                     >
@@ -1587,11 +1587,11 @@
                     and campaign measurement.
                   </p>
                   <div
-                    class="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5"
+                    class="cert-card-foot"
                   >
                     <span
                       title="H39HEJSMK"
-                      class="max-w-[min(100%,14rem)] truncate rounded-md border border-[var(--color-line)] bg-white px-2.5 py-1.5 font-mono text-[10px] text-[var(--color-muted)] sm:max-w-[16rem]"
+                      class="cert-id"
                       >ID H39HEJSMK</span
                     >
                     <a
@@ -1666,11 +1666,11 @@
                     listings, fulfilment and customers.
                   </p>
                   <div
-                    class="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5"
+                    class="cert-card-foot"
                   >
                     <span
                       title="S8D5NKCMK"
-                      class="max-w-[min(100%,14rem)] truncate rounded-md border border-[var(--color-line)] bg-white px-2.5 py-1.5 font-mono text-[10px] text-[var(--color-muted)] sm:max-w-[16rem]"
+                      class="cert-id"
                       >ID S8D5NKCMK</span
                     >
                     <a
@@ -1742,11 +1742,11 @@
                     28, 2026), a global internship credential.
                   </p>
                   <div
-                    class="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5"
+                    class="cert-card-foot"
                   >
                     <span
                       title="FSD062996"
-                      class="max-w-[min(100%,14rem)] truncate rounded-md border border-[var(--color-line)] bg-white px-2.5 py-1.5 font-mono text-[10px] text-[var(--color-muted)] sm:max-w-[16rem]"
+                      class="cert-id"
                       >ID FSD062996</span
                     >
                     <a
@@ -1818,11 +1818,11 @@
                     30, 2026).
                   </p>
                   <div
-                    class="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5"
+                    class="cert-card-foot"
                   >
                     <span
                       title="CA/DF1/41581"
-                      class="max-w-[min(100%,14rem)] truncate rounded-md border border-[var(--color-line)] bg-white px-2.5 py-1.5 font-mono text-[10px] text-[var(--color-muted)] sm:max-w-[16rem]"
+                      class="cert-id"
                       >ID CA/DF1/41581</span
                     >
                     <a
@@ -1894,11 +1894,11 @@
                     emerging technologies and a high level of productivity.
                   </p>
                   <div
-                    class="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5"
+                    class="cert-card-foot"
                   >
                     <span
                       title="CA/DF1/41581"
-                      class="max-w-[min(100%,14rem)] truncate rounded-md border border-[var(--color-line)] bg-white px-2.5 py-1.5 font-mono text-[10px] text-[var(--color-muted)] sm:max-w-[16rem]"
+                      class="cert-id"
                       >ID CA/DF1/41581</span
                     >
                     <a
@@ -2001,7 +2001,7 @@
                     University Islamabad.
                   </p>
                   <div
-                    class="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5"
+                    class="cert-card-foot"
                   >
                     <span></span>
                     <a
@@ -2104,7 +2104,7 @@
                     participation throughout.
                   </p>
                   <div
-                    class="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5"
+                    class="cert-card-foot"
                   >
                     <span></span>
                     <a
@@ -2206,7 +2206,7 @@
                     and a commitment to deepening AI skills.
                   </p>
                   <div
-                    class="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5"
+                    class="cert-card-foot"
                   >
                     <span></span>
                     <a
@@ -2309,11 +2309,11 @@
                     &amp; Digital Forensics.
                   </p>
                   <div
-                    class="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5"
+                    class="cert-card-foot"
                   >
                     <span
                       title="CCSDF-2026-IT-CH-006"
-                      class="max-w-[min(100%,14rem)] truncate rounded-md border border-[var(--color-line)] bg-white px-2.5 py-1.5 font-mono text-[10px] text-[var(--color-muted)] sm:max-w-[16rem]"
+                      class="cert-id"
                       >ID CCSDF-2026-IT-CH-006</span
                     >
                     <a
@@ -2415,7 +2415,7 @@
                     designs — a milestone on the design journey.
                   </p>
                   <div
-                    class="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5"
+                    class="cert-card-foot"
                   >
                     <span></span>
                     <a
@@ -2518,7 +2518,7 @@
                     Pakistan Rising Stars.
                   </p>
                   <div
-                    class="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5"
+                    class="cert-card-foot"
                   >
                     <span></span>
                     <a
@@ -2698,7 +2698,6 @@
         </p>
       </div>
     </div>
-    <script type="module" src="/js/site.js"></script>
     <script type="module" src="/js/certificates.js"></script>
   </body>
 </html>
