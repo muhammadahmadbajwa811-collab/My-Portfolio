@@ -1,0 +1,1653 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!--
+  ============================================
+  Home page
+  File: pages/index.html
+  Portfolio — Muhammad Ahmad Bajwa
+  ============================================
+-->
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f0f2f5" />
+    <meta
+      name="description"
+      content="Muhammad Ahmad Bajwa — Computer Science student at UET Lahore, Full Stack Engineer and Cybersecurity enthusiast. C++, C#, Node.js, MySQL."
+    />
+    <title>
+      Muhammad Ahmad Bajwa — Computer Scientist &amp; Full Stack Engineer
+    </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body data-page="home">
+    <!-- ========== PAGE BACKGROUND ========== -->
+    <div
+      aria-hidden="true"
+      class="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+    >
+      <div class="absolute inset-0 bg-[var(--color-paper)]"></div>
+      <div class="atmosphere-veil absolute inset-0"></div>
+      <div class="atmosphere-grid opacity-80"></div>
+      <div
+        class="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[var(--color-paper)] to-transparent"
+      ></div>
+    </div>
+    <!-- ========== SCROLL PROGRESS BAR ========== -->
+    <div
+      id="scroll-progress"
+      class="fixed top-0 left-0 z-[70] h-[2px] w-full origin-left scale-x-0 bg-[var(--color-royal)]"
+    ></div>
+    <!-- ========== NAVIGATION BAR ========== -->
+    <header
+      id="site-header"
+      class="site-header fixed inset-x-0 top-0 z-[60] py-4 transition-all duration-500 sm:py-6"
+    >
+      <nav class="site-shell flex items-center justify-between gap-3">
+        <a
+          href="index.html"
+          class="group relative flex items-center gap-3"
+          id="brand-link"
+        >
+          <span
+            class="relative grid h-11 w-11 place-items-center rounded-lg bg-[var(--color-royal)] font-mono text-sm font-semibold tracking-tight text-white"
+            >MAB</span
+          >
+          <span class="hidden min-w-0 text-sm leading-tight sm:block">
+            <span
+              class="heading-sm block truncate text-sm max-[380px]:max-w-[9rem] sm:max-w-[12rem] sm:text-[15px] md:max-w-none md:whitespace-nowrap"
+              >Muhammad Ahmad Bajwa</span
+            >
+            <span
+              class="block font-mono text-[10px] tracking-[0.18em] text-[var(--color-muted)] uppercase"
+              >Portfolio</span
+            >
+          </span>
+        </a>
+        <div
+          id="desktop-nav"
+          class="hidden items-center gap-1 rounded-xl border border-transparent px-2 py-2 transition-all duration-500 lg:flex"
+        >
+          <a
+            href="index.html#home"
+            data-nav-id="home"
+            class="nav-link rounded-none px-3.5 py-2 text-[13px] font-medium xl:px-4 is-active"
+            >Home</a
+          >
+          <a
+            href="index.html#about"
+            data-nav-id="about"
+            class="nav-link rounded-none px-3.5 py-2 text-[13px] font-medium xl:px-4"
+            >About</a
+          >
+          <a
+            href="index.html#skills"
+            data-nav-id="skills"
+            class="nav-link rounded-none px-3.5 py-2 text-[13px] font-medium xl:px-4"
+            >Skills</a
+          >
+          <a
+            href="index.html#experience"
+            data-nav-id="experience"
+            class="nav-link rounded-none px-3.5 py-2 text-[13px] font-medium xl:px-4"
+            >Experience</a
+          >
+          <a
+            href="projects.html"
+            data-nav-id="projects"
+            class="nav-link rounded-none px-3.5 py-2 text-[13px] font-medium xl:px-4"
+            >Projects</a
+          >
+          <a
+            href="certificates.html"
+            data-nav-id="certificates"
+            class="nav-link rounded-none px-3.5 py-2 text-[13px] font-medium xl:px-4"
+            >Certificates</a
+          >
+          <a
+            href="message.html"
+            data-nav-id="contact"
+            class="nav-link rounded-none px-3.5 py-2 text-[13px] font-medium xl:px-4"
+            >Contact</a
+          >
+        </div>
+        <div class="flex items-center gap-3">
+          <a
+            href="https://www.linkedin.com/in/muhammad-ahmad-bajwa-b7594b381"
+            target="_blank"
+            rel="noreferrer"
+            class="btn-primary hidden !px-5 !py-2.5 sm:inline-flex"
+            >Connect</a
+          >
+          <button
+            type="button"
+            id="menu-toggle"
+            aria-label="Toggle navigation menu"
+            class="glass grid h-11 w-11 place-items-center rounded-lg lg:hidden"
+          >
+            <span class="relative block h-3.5 w-5">
+              <span
+                id="burger-1"
+                class="absolute top-0 left-0 block h-0.5 w-5 rounded bg-[var(--color-ink)] transition-all duration-300"
+              ></span>
+              <span
+                id="burger-2"
+                class="absolute top-3 left-0 block h-0.5 w-5 rounded bg-[var(--color-ink)] transition-all duration-300"
+              ></span>
+            </span>
+          </button>
+        </div>
+      </nav>
+      <div id="mobile-menu" class="mx-5 mt-3 hidden lg:hidden">
+        <div class="glass grid gap-1 rounded-xl p-3">
+          <a
+            href="index.html#home"
+            data-nav-id="home"
+            class="rounded-lg px-4 py-3 text-sm font-medium transition bg-[var(--color-navy)]/10 text-[var(--color-navy)]"
+            >Home</a
+          >
+          <a
+            href="index.html#about"
+            data-nav-id="about"
+            class="rounded-lg px-4 py-3 text-sm font-medium transition text-[var(--color-muted)] hover:bg-white hover:text-[var(--color-navy)]"
+            >About</a
+          >
+          <a
+            href="index.html#skills"
+            data-nav-id="skills"
+            class="rounded-lg px-4 py-3 text-sm font-medium transition text-[var(--color-muted)] hover:bg-white hover:text-[var(--color-navy)]"
+            >Skills</a
+          >
+          <a
+            href="index.html#experience"
+            data-nav-id="experience"
+            class="rounded-lg px-4 py-3 text-sm font-medium transition text-[var(--color-muted)] hover:bg-white hover:text-[var(--color-navy)]"
+            >Experience</a
+          >
+          <a
+            href="projects.html"
+            data-nav-id="projects"
+            class="rounded-lg px-4 py-3 text-sm font-medium transition text-[var(--color-muted)] hover:bg-white hover:text-[var(--color-navy)]"
+            >Projects</a
+          >
+          <a
+            href="certificates.html"
+            data-nav-id="certificates"
+            class="rounded-lg px-4 py-3 text-sm font-medium transition text-[var(--color-muted)] hover:bg-white hover:text-[var(--color-navy)]"
+            >Certificates</a
+          >
+          <a
+            href="message.html"
+            data-nav-id="contact"
+            class="rounded-lg px-4 py-3 text-sm font-medium transition text-[var(--color-muted)] hover:bg-white hover:text-[var(--color-navy)]"
+            >Contact</a
+          >
+          <a
+            href="https://www.linkedin.com/in/muhammad-ahmad-bajwa-b7594b381"
+            target="_blank"
+            rel="noreferrer"
+            class="btn-primary mt-1 justify-center"
+            >Connect on LinkedIn</a
+          >
+        </div>
+      </div>
+    </header>
+    <main class="relative z-10">
+      <!-- ========== HERO SECTION ========== -->
+      <section
+        id="home"
+        class="relative z-10 flex min-h-[100svh] flex-col overflow-hidden pt-24 pb-0 sm:pt-28 lg:pt-24"
+      >
+        <div
+          class="site-shell relative grid flex-1 items-center gap-10 py-8 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12 xl:gap-16"
+        >
+          <div class="min-w-0">
+            <span class="eyebrow"
+              ><span class="eyebrow-dot"></span>Open to opportunities</span
+            >
+            <p
+              class="mt-7 font-mono text-sm font-medium tracking-wide text-[var(--color-navy)] sm:mt-8"
+            >
+              Hi, I&rsquo;m
+            </p>
+            <h1 class="heading-xl mt-2 text-[clamp(2.75rem,7.5vw,6.1rem)]">
+              <span class="block">Muhammad</span>
+              <span class="block">Ahmad Bajwa</span>
+            </h1>
+            <div
+              class="mt-5 min-h-[2rem] text-lg font-medium text-[var(--color-ink)] sm:mt-6 sm:text-xl md:text-2xl"
+            >
+              <span class="text-[var(--color-gold-deep)]">&gt; </span>
+              <span
+                id="typewriter"
+                class="font-medium text-[var(--color-ink)]"
+              ></span>
+            </div>
+            <p
+              class="mt-6 max-w-xl text-base leading-relaxed text-[var(--color-ink-soft)] sm:mt-7 sm:text-lg md:text-xl"
+            >
+              Building full stack products on solid fundamentals &mdash; from
+              ERD to secure API &mdash; while leading public relations at the
+              <span class="font-semibold text-[var(--color-ink)]"
+                >Cyber Security Society, UET Lahore</span
+              >.
+            </p>
+            <div class="mt-8 flex flex-wrap items-center gap-3 sm:mt-10">
+              <a href="projects.html" class="btn-primary"
+                >Explore my work <span aria-hidden>&rarr;</span></a
+              >
+              <a
+                href="https://www.linkedin.com/in/muhammad-ahmad-bajwa-b7594b381"
+                target="_blank"
+                rel="noreferrer"
+                class="btn-ghost"
+                >LinkedIn Profile</a
+              >
+              <a
+                href="/resume/Muhammad-Ahmad-Bajwa-CV.pdf"
+                download="Muhammad-Ahmad-Bajwa-CV.pdf"
+                class="btn-ghost"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  class="h-4 w-4 fill-current"
+                  aria-hidden
+                >
+                  <path
+                    d="M12 3a1 1 0 0 1 1 1v9.59l2.3-2.3a1 1 0 1 1 1.4 1.42l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.42L11 13.59V4a1 1 0 0 1 1-1zm-7 14a1 1 0 0 1 1 1v1h12v-1a1 1 0 1 1 2 0v2a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1z"
+                  />
+                </svg>
+                Download CV
+              </a>
+            </div>
+            <dl
+              class="mt-10 grid max-w-2xl grid-cols-2 gap-3 sm:mt-12 sm:grid-cols-4"
+            >
+              <div
+                class="rounded-xl border border-[var(--color-line)] bg-white/70 px-3 py-3.5 text-center sm:px-4 sm:py-4"
+              >
+                <dt class="heading-md text-2xl sm:text-3xl">6</dt>
+                <dd
+                  class="mt-1.5 text-[11px] font-medium leading-tight text-[var(--color-ink-soft)] sm:text-xs"
+                >
+                  Shipped Projects
+                </dd>
+              </div>
+              <div
+                class="rounded-xl border border-[var(--color-line)] bg-white/70 px-3 py-3.5 text-center sm:px-4 sm:py-4"
+              >
+                <dt class="heading-md text-2xl sm:text-3xl">27</dt>
+                <dd
+                  class="mt-1.5 text-[11px] font-medium leading-tight text-[var(--color-ink-soft)] sm:text-xs"
+                >
+                  Certificates &amp; Awards
+                </dd>
+              </div>
+              <div
+                class="rounded-xl border border-[var(--color-line)] bg-white/70 px-3 py-3.5 text-center sm:px-4 sm:py-4"
+              >
+                <dt class="heading-md text-2xl sm:text-3xl">2</dt>
+                <dd
+                  class="mt-1.5 text-[11px] font-medium leading-tight text-[var(--color-ink-soft)] sm:text-xs"
+                >
+                  Dev Internships
+                </dd>
+              </div>
+              <div
+                class="rounded-xl border border-[var(--color-line)] bg-white/70 px-3 py-3.5 text-center sm:px-4 sm:py-4"
+              >
+                <dt class="heading-md text-2xl sm:text-3xl">2</dt>
+                <dd
+                  class="mt-1.5 text-[11px] font-medium leading-tight text-[var(--color-ink-soft)] sm:text-xs"
+                >
+                  Society Roles
+                </dd>
+              </div>
+            </dl>
+          </div>
+          <div
+            class="relative mx-auto w-full max-w-sm sm:max-w-md lg:mx-0 lg:max-w-none lg:justify-self-end"
+          >
+            <div
+              class="portrait-frame relative mx-auto aspect-[4/5] w-full max-h-[min(72vh,720px)] lg:ml-auto lg:max-h-[min(78vh,760px)] lg:max-w-[500px] xl:max-w-[540px]"
+            >
+              <img
+                src="/assets/ahmad.png"
+                alt="Muhammad Ahmad Bajwa portrait"
+                class="h-full w-full object-cover object-top"
+                fetchpriority="high"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-[var(--color-ink)]/85 via-[var(--color-ink)]/15 to-transparent"
+              ></div>
+              <div class="absolute inset-x-0 bottom-0 z-[2] p-5 sm:p-6">
+                <p
+                  class="font-mono text-[10px] tracking-[0.2em] text-white/80 uppercase"
+                >
+                  Lahore, Punjab, Pakistan
+                </p>
+                <p
+                  class="font-display mt-1 text-lg font-bold text-white sm:text-xl"
+                >
+                  Muhammad Ahmad Bajwa
+                </p>
+                <p class="text-sm text-white/75">CS-29 &middot; UET Lahore</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          class="relative mt-auto overflow-hidden border-y border-[var(--color-line)] bg-white/40 py-3 sm:py-4"
+        >
+          <div
+            class="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-[var(--color-paper)] to-transparent sm:w-24"
+          ></div>
+          <div
+            class="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-[var(--color-paper)] to-transparent sm:w-24"
+          ></div>
+          <div
+            class="animate-marquee flex w-max gap-8 whitespace-nowrap sm:gap-10"
+          >
+            <span
+              class="font-mono text-xs tracking-[0.14em] text-[var(--color-muted)] uppercase sm:text-sm"
+              >C++<span class="ml-8 text-[var(--color-royal)]/35 sm:ml-10"
+                >/</span
+              ></span
+            ><span
+              class="font-mono text-xs tracking-[0.14em] text-[var(--color-muted)] uppercase sm:text-sm"
+              >C#<span class="ml-8 text-[var(--color-royal)]/35 sm:ml-10"
+                >/</span
+              ></span
+            ><span
+              class="font-mono text-xs tracking-[0.14em] text-[var(--color-muted)] uppercase sm:text-sm"
+              >Node.js<span class="ml-8 text-[var(--color-royal)]/35 sm:ml-10"
+                >/</span
+              ></span
+            ><span
+              class="font-mono text-xs tracking-[0.14em] text-[var(--color-muted)] uppercase sm:text-sm"
+              >React<span class="ml-8 text-[var(--color-royal)]/35 sm:ml-10"
+                >/</span
+              ></span
+            ><span
+              class="font-mono text-xs tracking-[0.14em] text-[var(--color-muted)] uppercase sm:text-sm"
+              >MySQL<span class="ml-8 text-[var(--color-royal)]/35 sm:ml-10"
+                >/</span
+              ></span
+            ><span
+              class="font-mono text-xs tracking-[0.14em] text-[var(--color-muted)] uppercase sm:text-sm"
+              >JavaScript<span
+                class="ml-8 text-[var(--color-royal)]/35 sm:ml-10"
+                >/</span
+              ></span
+            ><span
+              class="font-mono text-xs tracking-[0.14em] text-[var(--color-muted)] uppercase sm:text-sm"
+              >Express<span class="ml-8 text-[var(--color-royal)]/35 sm:ml-10"
+                >/</span
+              ></span
+            ><span
+              class="font-mono text-xs tracking-[0.14em] text-[var(--color-muted)] uppercase sm:text-sm"
+              >REST APIs<span class="ml-8 text-[var(--color-royal)]/35 sm:ml-10"
+                >/</span
+              ></span
+            ><span
+              class="font-mono text-xs tracking-[0.14em] text-[var(--color-muted)] uppercase sm:text-sm"
+              >HTML5<span class="ml-8 text-[var(--color-royal)]/35 sm:ml-10"
+                >/</span
+              ></span
+            ><span
+              class="font-mono text-xs tracking-[0.14em] text-[var(--color-muted)] uppercase sm:text-sm"
+              >CSS3<span class="ml-8 text-[var(--color-royal)]/35 sm:ml-10"
+                >/</span
+              ></span
+            ><span
+              class="font-mono text-xs tracking-[0.14em] text-[var(--color-muted)] uppercase sm:text-sm"
+              >NoSQL<span class="ml-8 text-[var(--color-royal)]/35 sm:ml-10"
+                >/</span
+              ></span
+            ><span
+              class="font-mono text-xs tracking-[0.14em] text-[var(--color-muted)] uppercase sm:text-sm"
+              >Git<span class="ml-8 text-[var(--color-royal)]/35 sm:ml-10"
+                >/</span
+              ></span
+            ><span
+              class="font-mono text-xs tracking-[0.14em] text-[var(--color-muted)] uppercase sm:text-sm"
+              >DevOps<span class="ml-8 text-[var(--color-royal)]/35 sm:ml-10"
+                >/</span
+              ></span
+            ><span
+              class="font-mono text-xs tracking-[0.14em] text-[var(--color-muted)] uppercase sm:text-sm"
+              >OOP<span class="ml-8 text-[var(--color-royal)]/35 sm:ml-10"
+                >/</span
+              ></span
+            ><span
+              class="font-mono text-xs tracking-[0.14em] text-[var(--color-muted)] uppercase sm:text-sm"
+              >Cybersecurity<span
+                class="ml-8 text-[var(--color-royal)]/35 sm:ml-10"
+                >/</span
+              ></span
+            ><span
+              class="font-mono text-xs tracking-[0.14em] text-[var(--color-muted)] uppercase sm:text-sm"
+              >Digital Logic Design<span
+                class="ml-8 text-[var(--color-royal)]/35 sm:ml-10"
+                >/</span
+              ></span
+            ><span
+              class="font-mono text-xs tracking-[0.14em] text-[var(--color-muted)] uppercase sm:text-sm"
+              >C++<span class="ml-8 text-[var(--color-royal)]/35 sm:ml-10"
+                >/</span
+              ></span
+            ><span
+              class="font-mono text-xs tracking-[0.14em] text-[var(--color-muted)] uppercase sm:text-sm"
+              >C#<span class="ml-8 text-[var(--color-royal)]/35 sm:ml-10"
+                >/</span
+              ></span
+            ><span
+              class="font-mono text-xs tracking-[0.14em] text-[var(--color-muted)] uppercase sm:text-sm"
+              >Node.js<span class="ml-8 text-[var(--color-royal)]/35 sm:ml-10"
+                >/</span
+              ></span
+            ><span
+              class="font-mono text-xs tracking-[0.14em] text-[var(--color-muted)] uppercase sm:text-sm"
+              >React<span class="ml-8 text-[var(--color-royal)]/35 sm:ml-10"
+                >/</span
+              ></span
+            ><span
+              class="font-mono text-xs tracking-[0.14em] text-[var(--color-muted)] uppercase sm:text-sm"
+              >MySQL<span class="ml-8 text-[var(--color-royal)]/35 sm:ml-10"
+                >/</span
+              ></span
+            ><span
+              class="font-mono text-xs tracking-[0.14em] text-[var(--color-muted)] uppercase sm:text-sm"
+              >JavaScript<span
+                class="ml-8 text-[var(--color-royal)]/35 sm:ml-10"
+                >/</span
+              ></span
+            ><span
+              class="font-mono text-xs tracking-[0.14em] text-[var(--color-muted)] uppercase sm:text-sm"
+              >Express<span class="ml-8 text-[var(--color-royal)]/35 sm:ml-10"
+                >/</span
+              ></span
+            ><span
+              class="font-mono text-xs tracking-[0.14em] text-[var(--color-muted)] uppercase sm:text-sm"
+              >REST APIs<span class="ml-8 text-[var(--color-royal)]/35 sm:ml-10"
+                >/</span
+              ></span
+            ><span
+              class="font-mono text-xs tracking-[0.14em] text-[var(--color-muted)] uppercase sm:text-sm"
+              >HTML5<span class="ml-8 text-[var(--color-royal)]/35 sm:ml-10"
+                >/</span
+              ></span
+            ><span
+              class="font-mono text-xs tracking-[0.14em] text-[var(--color-muted)] uppercase sm:text-sm"
+              >CSS3<span class="ml-8 text-[var(--color-royal)]/35 sm:ml-10"
+                >/</span
+              ></span
+            ><span
+              class="font-mono text-xs tracking-[0.14em] text-[var(--color-muted)] uppercase sm:text-sm"
+              >NoSQL<span class="ml-8 text-[var(--color-royal)]/35 sm:ml-10"
+                >/</span
+              ></span
+            ><span
+              class="font-mono text-xs tracking-[0.14em] text-[var(--color-muted)] uppercase sm:text-sm"
+              >Git<span class="ml-8 text-[var(--color-royal)]/35 sm:ml-10"
+                >/</span
+              ></span
+            ><span
+              class="font-mono text-xs tracking-[0.14em] text-[var(--color-muted)] uppercase sm:text-sm"
+              >DevOps<span class="ml-8 text-[var(--color-royal)]/35 sm:ml-10"
+                >/</span
+              ></span
+            ><span
+              class="font-mono text-xs tracking-[0.14em] text-[var(--color-muted)] uppercase sm:text-sm"
+              >OOP<span class="ml-8 text-[var(--color-royal)]/35 sm:ml-10"
+                >/</span
+              ></span
+            ><span
+              class="font-mono text-xs tracking-[0.14em] text-[var(--color-muted)] uppercase sm:text-sm"
+              >Cybersecurity<span
+                class="ml-8 text-[var(--color-royal)]/35 sm:ml-10"
+                >/</span
+              ></span
+            ><span
+              class="font-mono text-xs tracking-[0.14em] text-[var(--color-muted)] uppercase sm:text-sm"
+              >Digital Logic Design<span
+                class="ml-8 text-[var(--color-royal)]/35 sm:ml-10"
+                >/</span
+              ></span
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== ABOUT SECTION ========== -->
+      <section
+        id="about"
+        class="site-shell relative z-10 scroll-mt-20 py-16 sm:scroll-mt-24 sm:py-20 md:py-28 lg:py-32"
+      >
+        <div class="mb-10 max-w-3xl sm:mb-12 md:mb-14 lg:max-w-4xl">
+          <span class="eyebrow"
+            ><span class="eyebrow-dot"></span
+            ><span class="truncate">01 · About me</span></span
+          >
+          <h2
+            class="heading-xl mt-5 text-[2.1rem] break-words sm:mt-6 sm:text-4xl md:text-5xl lg:text-[3.55rem]"
+          >
+            Fundamentals first,<br class="hidden sm:block" /><span
+              class="sm:hidden"
+            >
+            </span
+            ><span class="text-[var(--color-ink)]">then everything else.</span>
+          </h2>
+          <span class="gold-rule" aria-hidden="true"></span>
+          <p
+            class="mt-4 max-w-2xl text-base leading-relaxed text-[var(--color-ink-soft)] sm:mt-5 sm:text-lg md:max-w-3xl md:text-xl"
+          >
+            A short look at who I am, what I build, and the path that got me
+            here.
+          </p>
+        </div>
+        <div class="flex flex-col gap-4 sm:gap-5">
+          <p
+            class="glass w-full rounded-xl p-5 text-base leading-[1.75] text-[var(--color-ink-soft)] sm:p-6 sm:text-lg md:leading-[1.8]"
+          >
+            I am pursuing a Bachelor’s in Computer Science at the University of
+            Engineering and Technology, Lahore, as part of the CS-29 batch of
+            2025–2029. My work sits at the intersection of full stack
+            engineering and cybersecurity — building things that are not only
+            functional, but built on solid fundamentals.
+          </p>
+          <p
+            class="glass w-full rounded-xl p-5 text-base leading-[1.75] text-[var(--color-ink-soft)] sm:p-6 sm:text-lg md:leading-[1.8]"
+          >
+            From console games in C++ and Windows Forms desktop applications in
+            C#, to a full recommendation platform running on Node.js, Express
+            and MySQL, and an Arduino-based smart ambulance traffic system, I
+            enjoy taking a project from the first sketch all the way to a
+            working, secure build.
+          </p>
+          <p
+            class="glass w-full rounded-xl p-5 text-base leading-[1.75] text-[var(--color-ink-soft)] sm:p-6 sm:text-lg md:leading-[1.8]"
+          >
+            Alongside my degree I serve as Public Relation Lead at the Cyber
+            Security Society UET and as a member of the PR team at the UET
+            Science Society. I have completed full stack development internships
+            with CodeAlpha and Decodelabs, and I hold 18 licenses and
+            certifications from Google, Coursera, LinkedIn Learning and
+            DigiSkills.pk — plus certificates from bootcamps, masterclasses and
+            IT competitions.
+          </p>
+        </div>
+        <!-- ========== EDUCATION ========== -->
+        <div class="mt-14 sm:mt-16 md:mt-20">
+          <div class="mb-8 max-w-3xl sm:mb-10">
+            <span class="eyebrow"
+              ><span class="eyebrow-dot"></span>01B · Academic path</span
+            >
+            <h3
+              class="heading-xl mt-5 text-[2rem] sm:mt-6 sm:text-3xl md:text-4xl lg:text-5xl"
+            >
+              Education &amp; academic journey
+            </h3>
+            <span class="gold-rule" aria-hidden="true"></span>
+            <p
+              class="mt-3 text-base leading-relaxed text-[var(--color-ink-soft)] sm:mt-4 sm:text-lg md:text-xl"
+            >
+              From school science foundations to my Bachelor&rsquo;s in Computer
+              Science at UET Lahore.
+            </p>
+          </div>
+          <div class="flex flex-col gap-4 sm:gap-5">
+            <article class="glass relative rounded-xl p-5 sm:p-6 md:p-7">
+              <div
+                class="absolute top-5 right-5 text-right sm:top-6 sm:right-6 md:top-7 md:right-7"
+              >
+                <p
+                  class="heading-sm text-base text-[var(--color-navy)] sm:text-lg"
+                >
+                  GPA 3.78
+                </p>
+                <span
+                  class="gold-rule gold-rule-sm ml-auto"
+                  aria-hidden="true"
+                ></span>
+                <p
+                  class="mt-1 font-mono text-[11px] font-medium tracking-[0.08em] whitespace-nowrap text-[var(--color-ink-soft)] sm:text-xs"
+                >
+                  2025 — Present
+                </p>
+              </div>
+              <div
+                class="flex items-start gap-3 pr-[6.5rem] sm:gap-4 sm:pr-[7.5rem]"
+              >
+                <span
+                  class="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-lg border border-[var(--color-line)] bg-white sm:h-14 sm:w-14"
+                >
+                  <img
+                    src="/assets/logo-uet.png"
+                    alt="University of Engineering and Technology, Lahore logo"
+                    class="h-9 w-9 object-contain sm:h-11 sm:w-11"
+                    loading="lazy"
+                  />
+                </span>
+                <div class="min-w-0 flex-1">
+                  <h4 class="heading-sm text-lg sm:text-xl md:text-2xl">
+                    Bachelor of Science in Computer Science
+                  </h4>
+                  <p
+                    class="mt-1.5 text-base font-medium leading-snug text-[var(--color-ink)]"
+                  >
+                    University of Engineering and Technology, Lahore
+                  </p>
+                </div>
+              </div>
+              <p
+                class="mt-4 text-[15px] leading-relaxed text-[var(--color-ink-soft)] sm:mt-5 sm:text-base"
+              >
+                Coursework spanning Programming Fundamentals, Object-Oriented
+                Programming, Data Structures, Database Systems, Digital Logic
+                Design and AICT.
+              </p>
+            </article>
+            <article class="glass relative rounded-xl p-5 sm:p-6 md:p-7">
+              <div
+                class="absolute top-5 right-5 text-right sm:top-6 sm:right-6 md:top-7 md:right-7"
+              >
+                <p
+                  class="heading-sm text-base text-[var(--color-navy)] sm:text-lg"
+                >
+                  A+
+                </p>
+                <span
+                  class="gold-rule gold-rule-sm ml-auto"
+                  aria-hidden="true"
+                ></span>
+                <p
+                  class="mt-1 font-mono text-[11px] font-medium tracking-[0.08em] whitespace-nowrap text-[var(--color-ink-soft)] sm:text-xs"
+                >
+                  2023 — 2025
+                </p>
+              </div>
+              <div
+                class="flex items-start gap-3 pr-[6.5rem] sm:gap-4 sm:pr-[7.5rem]"
+              >
+                <span
+                  class="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-lg border border-[var(--color-line)] bg-white sm:h-14 sm:w-14"
+                >
+                  <img
+                    src="/assets/logo-aspire.png"
+                    alt="Aspire College Khanpur, Rahim Yar Khan logo"
+                    class="h-9 w-9 object-contain sm:h-11 sm:w-11"
+                    loading="lazy"
+                  />
+                </span>
+                <div class="min-w-0 flex-1">
+                  <h4 class="heading-sm text-lg sm:text-xl md:text-2xl">
+                    FSc Pre-Engineering (Intermediate)
+                  </h4>
+                  <p
+                    class="mt-1.5 text-base font-medium leading-snug text-[var(--color-ink)]"
+                  >
+                    Aspire College Khanpur, Rahim Yar Khan
+                  </p>
+                </div>
+              </div>
+              <p
+                class="mt-4 text-[15px] leading-relaxed text-[var(--color-ink-soft)] sm:mt-5 sm:text-base"
+              >
+                Pre-engineering group with Mathematics, Physics and Chemistry —
+                graduated with an A+ grade.
+              </p>
+            </article>
+            <article class="glass relative rounded-xl p-5 sm:p-6 md:p-7">
+              <div
+                class="absolute top-5 right-5 text-right sm:top-6 sm:right-6 md:top-7 md:right-7"
+              >
+                <p
+                  class="heading-sm text-base text-[var(--color-navy)] sm:text-lg"
+                >
+                  A+
+                </p>
+                <span
+                  class="gold-rule gold-rule-sm ml-auto"
+                  aria-hidden="true"
+                ></span>
+                <p
+                  class="mt-1 font-mono text-[11px] font-medium tracking-[0.08em] whitespace-nowrap text-[var(--color-ink-soft)] sm:text-xs"
+                >
+                  2021 — 2023
+                </p>
+              </div>
+              <div
+                class="flex items-start gap-3 pr-[6.5rem] sm:gap-4 sm:pr-[7.5rem]"
+              >
+                <span
+                  class="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-lg border border-[var(--color-line)] bg-white sm:h-14 sm:w-14"
+                >
+                  <img
+                    src="/assets/logo-ali-school.png"
+                    alt="Ali Higher Secondary School of Sciences, Khanpur logo"
+                    class="h-9 w-9 object-contain sm:h-11 sm:w-11"
+                    loading="lazy"
+                  />
+                </span>
+                <div class="min-w-0 flex-1">
+                  <h4 class="heading-sm text-lg sm:text-xl md:text-2xl">
+                    Matriculation (Science)
+                  </h4>
+                  <p
+                    class="mt-1.5 text-base font-medium leading-snug text-[var(--color-ink)]"
+                  >
+                    Ali Higher Secondary School of Sciences, Khanpur
+                  </p>
+                </div>
+              </div>
+              <p
+                class="mt-4 text-[15px] leading-relaxed text-[var(--color-ink-soft)] sm:mt-5 sm:text-base"
+              >
+                Science group with Mathematics, Biology, Chemistry and Physics —
+                graduated with an A+ grade.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== SKILLS SECTION ========== -->
+      <section
+        id="skills"
+        class="site-shell relative z-10 scroll-mt-20 py-16 sm:scroll-mt-24 sm:py-20 md:py-28 lg:py-32"
+      >
+        <div class="mb-10 max-w-3xl sm:mb-12 md:mb-14 lg:max-w-4xl">
+          <span class="eyebrow"
+            ><span class="eyebrow-dot"></span
+            ><span class="truncate">02 · Capabilities</span></span
+          >
+          <h2
+            class="heading-xl mt-5 text-[2.1rem] break-words sm:mt-6 sm:text-4xl md:text-5xl lg:text-[3.55rem]"
+          >
+            The stack I <span class="text-[var(--color-ink)]">build with</span>
+          </h2>
+          <span class="gold-rule" aria-hidden="true"></span>
+          <p
+            class="mt-4 max-w-2xl text-base leading-relaxed text-[var(--color-ink-soft)] sm:mt-5 sm:text-lg md:max-w-3xl md:text-xl"
+          >
+            33 skills across languages, the full web stack, cybersecurity and
+            computer science fundamentals — built up through coursework,
+            internships and certifications.
+          </p>
+        </div>
+        <div class="grid gap-4 sm:gap-6 md:grid-cols-2">
+          <div class="md:last:col-span-2">
+            <div class="glass h-full rounded-xl p-5 sm:p-7">
+              <div class="flex items-center gap-3">
+                <span
+                  class="h-8 w-1 rounded-full bg-[var(--color-gold)]"
+                ></span>
+                <h3 class="heading-md text-xl sm:text-2xl">
+                  Languages &amp; Markup
+                </h3>
+                <span
+                  class="ml-auto font-mono text-xs font-medium text-[var(--color-navy)]"
+                  >06</span
+                >
+              </div>
+              <div class="mt-6 flex flex-wrap gap-2.5">
+                <span
+                  class="rounded-md border border-[var(--color-line)] bg-white px-3 py-1.5 text-[13px] font-medium text-[var(--color-ink)] sm:px-3.5 sm:py-2 sm:text-sm"
+                  >C++</span
+                ><span
+                  class="rounded-md border border-[var(--color-line)] bg-white px-3 py-1.5 text-[13px] font-medium text-[var(--color-ink)] sm:px-3.5 sm:py-2 sm:text-sm"
+                  >C#</span
+                ><span
+                  class="rounded-md border border-[var(--color-line)] bg-white px-3 py-1.5 text-[13px] font-medium text-[var(--color-ink)] sm:px-3.5 sm:py-2 sm:text-sm"
+                  >JavaScript</span
+                ><span
+                  class="rounded-md border border-[var(--color-line)] bg-white px-3 py-1.5 text-[13px] font-medium text-[var(--color-ink)] sm:px-3.5 sm:py-2 sm:text-sm"
+                  >ECMAScript 6+ (ES6+)</span
+                ><span
+                  class="rounded-md border border-[var(--color-line)] bg-white px-3 py-1.5 text-[13px] font-medium text-[var(--color-ink)] sm:px-3.5 sm:py-2 sm:text-sm"
+                  >HTML5</span
+                ><span
+                  class="rounded-md border border-[var(--color-line)] bg-white px-3 py-1.5 text-[13px] font-medium text-[var(--color-ink)] sm:px-3.5 sm:py-2 sm:text-sm"
+                  >CSS3</span
+                >
+              </div>
+            </div>
+          </div>
+          <div class="md:last:col-span-2">
+            <div class="glass h-full rounded-xl p-5 sm:p-7">
+              <div class="flex items-center gap-3">
+                <span
+                  class="h-8 w-1 rounded-full bg-[var(--color-gold)]"
+                ></span>
+                <h3 class="heading-md text-xl sm:text-2xl">Frontend</h3>
+                <span
+                  class="ml-auto font-mono text-xs font-medium text-[var(--color-navy)]"
+                  >05</span
+                >
+              </div>
+              <div class="mt-6 flex flex-wrap gap-2.5">
+                <span
+                  class="rounded-md border border-[var(--color-line)] bg-white px-3 py-1.5 text-[13px] font-medium text-[var(--color-ink)] sm:px-3.5 sm:py-2 sm:text-sm"
+                  >React.js</span
+                ><span
+                  class="rounded-md border border-[var(--color-line)] bg-white px-3 py-1.5 text-[13px] font-medium text-[var(--color-ink)] sm:px-3.5 sm:py-2 sm:text-sm"
+                  >Responsive Web Design</span
+                ><span
+                  class="rounded-md border border-[var(--color-line)] bg-white px-3 py-1.5 text-[13px] font-medium text-[var(--color-ink)] sm:px-3.5 sm:py-2 sm:text-sm"
+                  >DOM Manipulation</span
+                ><span
+                  class="rounded-md border border-[var(--color-line)] bg-white px-3 py-1.5 text-[13px] font-medium text-[var(--color-ink)] sm:px-3.5 sm:py-2 sm:text-sm"
+                  >UI Layout Design</span
+                ><span
+                  class="rounded-md border border-[var(--color-line)] bg-white px-3 py-1.5 text-[13px] font-medium text-[var(--color-ink)] sm:px-3.5 sm:py-2 sm:text-sm"
+                  >Vanilla JavaScript</span
+                >
+              </div>
+            </div>
+          </div>
+          <div class="md:last:col-span-2">
+            <div class="glass h-full rounded-xl p-5 sm:p-7">
+              <div class="flex items-center gap-3">
+                <span
+                  class="h-8 w-1 rounded-full bg-[var(--color-gold)]"
+                ></span>
+                <h3 class="heading-md text-xl sm:text-2xl">
+                  Backend &amp; Databases
+                </h3>
+                <span
+                  class="ml-auto font-mono text-xs font-medium text-[var(--color-navy)]"
+                  >07</span
+                >
+              </div>
+              <div class="mt-6 flex flex-wrap gap-2.5">
+                <span
+                  class="rounded-md border border-[var(--color-line)] bg-white px-3 py-1.5 text-[13px] font-medium text-[var(--color-ink)] sm:px-3.5 sm:py-2 sm:text-sm"
+                  >Node.js</span
+                ><span
+                  class="rounded-md border border-[var(--color-line)] bg-white px-3 py-1.5 text-[13px] font-medium text-[var(--color-ink)] sm:px-3.5 sm:py-2 sm:text-sm"
+                  >Express.js</span
+                ><span
+                  class="rounded-md border border-[var(--color-line)] bg-white px-3 py-1.5 text-[13px] font-medium text-[var(--color-ink)] sm:px-3.5 sm:py-2 sm:text-sm"
+                  >REST APIs</span
+                ><span
+                  class="rounded-md border border-[var(--color-line)] bg-white px-3 py-1.5 text-[13px] font-medium text-[var(--color-ink)] sm:px-3.5 sm:py-2 sm:text-sm"
+                  >MySQL</span
+                ><span
+                  class="rounded-md border border-[var(--color-line)] bg-white px-3 py-1.5 text-[13px] font-medium text-[var(--color-ink)] sm:px-3.5 sm:py-2 sm:text-sm"
+                  >SQL</span
+                ><span
+                  class="rounded-md border border-[var(--color-line)] bg-white px-3 py-1.5 text-[13px] font-medium text-[var(--color-ink)] sm:px-3.5 sm:py-2 sm:text-sm"
+                  >NoSQL</span
+                ><span
+                  class="rounded-md border border-[var(--color-line)] bg-white px-3 py-1.5 text-[13px] font-medium text-[var(--color-ink)] sm:px-3.5 sm:py-2 sm:text-sm"
+                  >Database Design (ERD &amp; Normalization)</span
+                >
+              </div>
+            </div>
+          </div>
+          <div class="md:last:col-span-2">
+            <div class="glass h-full rounded-xl p-5 sm:p-7">
+              <div class="flex items-center gap-3">
+                <span
+                  class="h-8 w-1 rounded-full bg-[var(--color-gold)]"
+                ></span>
+                <h3 class="heading-md text-xl sm:text-2xl">
+                  Engineering &amp; Tooling
+                </h3>
+                <span
+                  class="ml-auto font-mono text-xs font-medium text-[var(--color-navy)]"
+                  >05</span
+                >
+              </div>
+              <div class="mt-6 flex flex-wrap gap-2.5">
+                <span
+                  class="rounded-md border border-[var(--color-line)] bg-white px-3 py-1.5 text-[13px] font-medium text-[var(--color-ink)] sm:px-3.5 sm:py-2 sm:text-sm"
+                  >Full-Stack Web Development</span
+                ><span
+                  class="rounded-md border border-[var(--color-line)] bg-white px-3 py-1.5 text-[13px] font-medium text-[var(--color-ink)] sm:px-3.5 sm:py-2 sm:text-sm"
+                  >Git</span
+                ><span
+                  class="rounded-md border border-[var(--color-line)] bg-white px-3 py-1.5 text-[13px] font-medium text-[var(--color-ink)] sm:px-3.5 sm:py-2 sm:text-sm"
+                  >GitHub</span
+                ><span
+                  class="rounded-md border border-[var(--color-line)] bg-white px-3 py-1.5 text-[13px] font-medium text-[var(--color-ink)] sm:px-3.5 sm:py-2 sm:text-sm"
+                  >DevOps Foundations</span
+                ><span
+                  class="rounded-md border border-[var(--color-line)] bg-white px-3 py-1.5 text-[13px] font-medium text-[var(--color-ink)] sm:px-3.5 sm:py-2 sm:text-sm"
+                  >Web Search Techniques</span
+                >
+              </div>
+            </div>
+          </div>
+          <div class="md:last:col-span-2">
+            <div class="glass h-full rounded-xl p-5 sm:p-7">
+              <div class="flex items-center gap-3">
+                <span
+                  class="h-8 w-1 rounded-full bg-[var(--color-gold)]"
+                ></span>
+                <h3 class="heading-md text-xl sm:text-2xl">Cybersecurity</h3>
+                <span
+                  class="ml-auto font-mono text-xs font-medium text-[var(--color-navy)]"
+                  >03</span
+                >
+              </div>
+              <div class="mt-6 flex flex-wrap gap-2.5">
+                <span
+                  class="rounded-md border border-[var(--color-line)] bg-white px-3 py-1.5 text-[13px] font-medium text-[var(--color-ink)] sm:px-3.5 sm:py-2 sm:text-sm"
+                  >Cybersecurity Foundations</span
+                ><span
+                  class="rounded-md border border-[var(--color-line)] bg-white px-3 py-1.5 text-[13px] font-medium text-[var(--color-ink)] sm:px-3.5 sm:py-2 sm:text-sm"
+                  >Security Risk Management</span
+                ><span
+                  class="rounded-md border border-[var(--color-line)] bg-white px-3 py-1.5 text-[13px] font-medium text-[var(--color-ink)] sm:px-3.5 sm:py-2 sm:text-sm"
+                  >Security Frameworks &amp; Controls</span
+                >
+              </div>
+            </div>
+          </div>
+          <div class="md:last:col-span-2">
+            <div class="glass h-full rounded-xl p-5 sm:p-7">
+              <div class="flex items-center gap-3">
+                <span
+                  class="h-8 w-1 rounded-full bg-[var(--color-gold)]"
+                ></span>
+                <h3 class="heading-md text-xl sm:text-2xl">
+                  Computer Science Fundamentals
+                </h3>
+                <span
+                  class="ml-auto font-mono text-xs font-medium text-[var(--color-navy)]"
+                  >04</span
+                >
+              </div>
+              <div class="mt-6 flex flex-wrap gap-2.5">
+                <span
+                  class="rounded-md border border-[var(--color-line)] bg-white px-3 py-1.5 text-[13px] font-medium text-[var(--color-ink)] sm:px-3.5 sm:py-2 sm:text-sm"
+                  >Object-Oriented Programming</span
+                ><span
+                  class="rounded-md border border-[var(--color-line)] bg-white px-3 py-1.5 text-[13px] font-medium text-[var(--color-ink)] sm:px-3.5 sm:py-2 sm:text-sm"
+                  >Data Structures</span
+                ><span
+                  class="rounded-md border border-[var(--color-line)] bg-white px-3 py-1.5 text-[13px] font-medium text-[var(--color-ink)] sm:px-3.5 sm:py-2 sm:text-sm"
+                  >Digital Logic Design</span
+                ><span
+                  class="rounded-md border border-[var(--color-line)] bg-white px-3 py-1.5 text-[13px] font-medium text-[var(--color-ink)] sm:px-3.5 sm:py-2 sm:text-sm"
+                  >Problem Solving</span
+                >
+              </div>
+            </div>
+          </div>
+          <div class="md:last:col-span-2">
+            <div class="glass h-full rounded-xl p-5 sm:p-7">
+              <div class="flex items-center gap-3">
+                <span
+                  class="h-8 w-1 rounded-full bg-[var(--color-gold)]"
+                ></span>
+                <h3 class="heading-md text-xl sm:text-2xl">
+                  Business &amp; Professional
+                </h3>
+                <span
+                  class="ml-auto font-mono text-xs font-medium text-[var(--color-navy)]"
+                  >03</span
+                >
+              </div>
+              <div class="mt-6 flex flex-wrap gap-2.5">
+                <span
+                  class="rounded-md border border-[var(--color-line)] bg-white px-3 py-1.5 text-[13px] font-medium text-[var(--color-ink)] sm:px-3.5 sm:py-2 sm:text-sm"
+                  >Digital Marketing</span
+                ><span
+                  class="rounded-md border border-[var(--color-line)] bg-white px-3 py-1.5 text-[13px] font-medium text-[var(--color-ink)] sm:px-3.5 sm:py-2 sm:text-sm"
+                  >E-Commerce Management</span
+                ><span
+                  class="rounded-md border border-[var(--color-line)] bg-white px-3 py-1.5 text-[13px] font-medium text-[var(--color-ink)] sm:px-3.5 sm:py-2 sm:text-sm"
+                  >Public Relations</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== EXPERIENCE SECTION ========== -->
+      <section
+        id="experience"
+        class="site-shell relative z-10 scroll-mt-20 py-16 sm:scroll-mt-24 sm:py-20 md:py-28 lg:py-32"
+      >
+        <div class="mb-10 max-w-3xl sm:mb-12 md:mb-14 lg:max-w-4xl">
+          <span class="eyebrow"
+            ><span class="eyebrow-dot"></span
+            ><span class="truncate">03 · Experience</span></span
+          >
+          <h2
+            class="heading-xl mt-5 text-[2.1rem] break-words sm:mt-6 sm:text-4xl md:text-5xl lg:text-[3.55rem]"
+          >
+            Experience &amp;
+            <span class="text-[var(--color-ink)]">leadership</span>
+          </h2>
+          <span class="gold-rule" aria-hidden="true"></span>
+          <p
+            class="mt-4 max-w-2xl text-base leading-relaxed text-[var(--color-ink-soft)] sm:mt-5 sm:text-lg md:max-w-3xl md:text-xl"
+          >
+            Internships and society leadership that turned coursework into
+            shipped, real-world practice.
+          </p>
+        </div>
+        <div class="relative pl-8 sm:pl-12">
+          <div
+            class="absolute top-2 bottom-2 left-[9px] w-px bg-[var(--color-line)] sm:left-[13px]"
+          ></div>
+          <div class="space-y-8">
+            <article class="relative">
+              <span
+                class="absolute top-8 -left-8 grid h-[19px] w-[19px] place-items-center rounded-full border-2 border-[var(--color-paper)] bg-[var(--color-navy)] sm:-left-12"
+              >
+                <span
+                  class="h-1.5 w-1.5 rounded-full bg-[var(--color-gold)]"
+                ></span>
+              </span>
+              <div class="glass rounded-xl p-5 sm:p-7 md:p-8">
+                <div
+                  class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-start sm:justify-between sm:gap-4"
+                >
+                  <div class="flex min-w-0 items-start gap-3 sm:gap-4">
+                    <span
+                      class="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-lg border border-[var(--color-line)] bg-white sm:h-14 sm:w-14"
+                      ><img
+                        src="/assets/logo-css-uet.png"
+                        alt="Cyber Security Society, UET Lahore logo"
+                        class="h-9 w-9 object-contain sm:h-11 sm:w-11"
+                        loading="lazy"
+                    /></span>
+                    <div class="min-w-0">
+                      <h3
+                        class="heading-md text-xl sm:text-2xl md:text-[1.65rem]"
+                      >
+                        Public Relation Lead
+                      </h3>
+                      <p
+                        class="mt-1.5 text-base font-semibold text-[var(--color-ink)] sm:text-lg"
+                      >
+                        Cyber Security Society, UET Lahore
+                      </p>
+                      <p
+                        class="mt-1 font-mono text-xs font-medium tracking-[0.12em] text-[var(--color-navy)] uppercase"
+                      >
+                        Leadership · On-site
+                      </p>
+                    </div>
+                  </div>
+                  <span
+                    class="w-fit rounded-md border border-[var(--color-line)] bg-white/80 px-3 py-1.5 font-mono text-[10px] whitespace-nowrap text-[var(--color-muted)] sm:px-4 sm:text-[11px]"
+                    >Jun 2026 — Present</span
+                  >
+                </div>
+                <ul class="mt-5 space-y-2.5 sm:mt-6 sm:space-y-3">
+                  <li
+                    class="flex gap-3 text-[15px] leading-relaxed text-[var(--color-ink-soft)] sm:text-base"
+                  >
+                    <span
+                      class="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-gold)]"
+                    ></span
+                    >Lead public relations for a society established in
+                    collaboration with the National Centre for Cyber Security
+                    (NCCS) and KICS.
+                  </li>
+                  <li
+                    class="flex gap-3 text-[15px] leading-relaxed text-[var(--color-ink-soft)] sm:text-base"
+                  >
+                    <span
+                      class="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-gold)]"
+                    ></span
+                    >Drive outreach, communications and community engagement for
+                    cybersecurity awareness events on campus.
+                  </li>
+                  <li
+                    class="flex gap-3 text-[15px] leading-relaxed text-[var(--color-ink-soft)] sm:text-base"
+                  >
+                    <span
+                      class="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-gold)]"
+                    ></span
+                    >Coordinate with the technical team to promote hands-on
+                    security workshops for students.
+                  </li>
+                </ul>
+              </div>
+            </article>
+            <article class="relative">
+              <span
+                class="absolute top-8 -left-8 grid h-[19px] w-[19px] place-items-center rounded-full border-2 border-[var(--color-paper)] bg-[var(--color-navy)] sm:-left-12"
+              >
+                <span
+                  class="h-1.5 w-1.5 rounded-full bg-[var(--color-gold)]"
+                ></span>
+              </span>
+              <div class="glass rounded-xl p-5 sm:p-7 md:p-8">
+                <div
+                  class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-start sm:justify-between sm:gap-4"
+                >
+                  <div class="flex min-w-0 items-start gap-3 sm:gap-4">
+                    <span
+                      class="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-lg border border-[var(--color-line)] bg-white sm:h-14 sm:w-14"
+                      ><img
+                        src="/assets/logo-uet-science.png"
+                        alt="UET Science Society logo"
+                        class="h-9 w-9 object-contain sm:h-11 sm:w-11"
+                        loading="lazy"
+                    /></span>
+                    <div class="min-w-0">
+                      <h3
+                        class="heading-md text-xl sm:text-2xl md:text-[1.65rem]"
+                      >
+                        Member — Public Relations Team
+                      </h3>
+                      <p
+                        class="mt-1.5 text-base font-semibold text-[var(--color-ink)] sm:text-lg"
+                      >
+                        UET Science Society
+                      </p>
+                      <p
+                        class="mt-1 font-mono text-xs font-medium tracking-[0.12em] text-[var(--color-navy)] uppercase"
+                      >
+                        Society · On-site
+                      </p>
+                    </div>
+                  </div>
+                  <span
+                    class="w-fit rounded-md border border-[var(--color-line)] bg-white/80 px-3 py-1.5 font-mono text-[10px] whitespace-nowrap text-[var(--color-muted)] sm:px-4 sm:text-[11px]"
+                    >Mar 2026 — Present</span
+                  >
+                </div>
+                <ul class="mt-5 space-y-2.5 sm:mt-6 sm:space-y-3">
+                  <li
+                    class="flex gap-3 text-[15px] leading-relaxed text-[var(--color-ink-soft)] sm:text-base"
+                  >
+                    <span
+                      class="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-gold)]"
+                    ></span
+                    >Serve on the PR team of one of the largest student science
+                    societies at UET Lahore.
+                  </li>
+                  <li
+                    class="flex gap-3 text-[15px] leading-relaxed text-[var(--color-ink-soft)] sm:text-base"
+                  >
+                    <span
+                      class="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-gold)]"
+                    ></span
+                    >Support outreach and promotion for science events,
+                    competitions and student activities.
+                  </li>
+                  <li
+                    class="flex gap-3 text-[15px] leading-relaxed text-[var(--color-ink-soft)] sm:text-base"
+                  >
+                    <span
+                      class="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-gold)]"
+                    ></span
+                    >Collaborate with fellow members to grow engagement across
+                    the student community.
+                  </li>
+                </ul>
+              </div>
+            </article>
+            <article class="relative">
+              <span
+                class="absolute top-8 -left-8 grid h-[19px] w-[19px] place-items-center rounded-full border-2 border-[var(--color-paper)] bg-[var(--color-navy)] sm:-left-12"
+              >
+                <span
+                  class="h-1.5 w-1.5 rounded-full bg-[var(--color-gold)]"
+                ></span>
+              </span>
+              <div class="glass rounded-xl p-5 sm:p-7 md:p-8">
+                <div
+                  class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-start sm:justify-between sm:gap-4"
+                >
+                  <div class="flex min-w-0 items-start gap-3 sm:gap-4">
+                    <span
+                      class="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-lg border border-[var(--color-line)] bg-white sm:h-14 sm:w-14"
+                      ><img
+                        src="/assets/logo-decodelabs.png"
+                        alt="Decodelabs logo"
+                        class="h-9 w-9 object-contain sm:h-11 sm:w-11"
+                        loading="lazy"
+                    /></span>
+                    <div class="min-w-0">
+                      <h3
+                        class="heading-md text-xl sm:text-2xl md:text-[1.65rem]"
+                      >
+                        Full Stack Engineer — Virtual Internship
+                      </h3>
+                      <p
+                        class="mt-1.5 text-base font-semibold text-[var(--color-ink)] sm:text-lg"
+                      >
+                        Decodelabs
+                      </p>
+                      <p
+                        class="mt-1 font-mono text-xs font-medium tracking-[0.12em] text-[var(--color-navy)] uppercase"
+                      >
+                        Internship · Remote
+                      </p>
+                    </div>
+                  </div>
+                  <span
+                    class="w-fit rounded-md border border-[var(--color-line)] bg-white/80 px-3 py-1.5 font-mono text-[10px] whitespace-nowrap text-[var(--color-muted)] sm:px-4 sm:text-[11px]"
+                    >May 2026 — Jun 2026</span
+                  >
+                </div>
+                <ul class="mt-5 space-y-2.5 sm:mt-6 sm:space-y-3">
+                  <li
+                    class="flex gap-3 text-[15px] leading-relaxed text-[var(--color-ink-soft)] sm:text-base"
+                  >
+                    <span
+                      class="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-gold)]"
+                    ></span
+                    >Completed the one-month DecodeLabs Virtual Internship
+                    Program in Full Stack Development (May 28 — Jun 28, 2026).
+                  </li>
+                  <li
+                    class="flex gap-3 text-[15px] leading-relaxed text-[var(--color-ink-soft)] sm:text-base"
+                  >
+                    <span
+                      class="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-gold)]"
+                    ></span
+                    >Worked on practical projects solving real-world problems
+                    across the frontend and backend.
+                  </li>
+                  <li
+                    class="flex gap-3 text-[15px] leading-relaxed text-[var(--color-ink-soft)] sm:text-base"
+                  >
+                    <span
+                      class="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-gold)]"
+                    ></span
+                    >Recognised for dedication, consistency and hands-on
+                    problem-solving across collaborative tasks.
+                  </li>
+                </ul>
+              </div>
+            </article>
+            <article class="relative">
+              <span
+                class="absolute top-8 -left-8 grid h-[19px] w-[19px] place-items-center rounded-full border-2 border-[var(--color-paper)] bg-[var(--color-navy)] sm:-left-12"
+              >
+                <span
+                  class="h-1.5 w-1.5 rounded-full bg-[var(--color-gold)]"
+                ></span>
+              </span>
+              <div class="glass rounded-xl p-5 sm:p-7 md:p-8">
+                <div
+                  class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-start sm:justify-between sm:gap-4"
+                >
+                  <div class="flex min-w-0 items-start gap-3 sm:gap-4">
+                    <span
+                      class="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-lg border border-[var(--color-line)] bg-white sm:h-14 sm:w-14"
+                      ><img
+                        src="/assets/logo-codealpha.png"
+                        alt="CodeAlpha logo"
+                        class="h-9 w-9 object-contain sm:h-11 sm:w-11"
+                        loading="lazy"
+                    /></span>
+                    <div class="min-w-0">
+                      <h3
+                        class="heading-md text-xl sm:text-2xl md:text-[1.65rem]"
+                      >
+                        Full Stack Engineer — Internship
+                      </h3>
+                      <p
+                        class="mt-1.5 text-base font-semibold text-[var(--color-ink)] sm:text-lg"
+                      >
+                        CodeAlpha
+                      </p>
+                      <p
+                        class="mt-1 font-mono text-xs font-medium tracking-[0.12em] text-[var(--color-navy)] uppercase"
+                      >
+                        Internship · Remote
+                      </p>
+                    </div>
+                  </div>
+                  <span
+                    class="w-fit rounded-md border border-[var(--color-line)] bg-white/80 px-3 py-1.5 font-mono text-[10px] whitespace-nowrap text-[var(--color-muted)] sm:px-4 sm:text-[11px]"
+                    >Apr 2026</span
+                  >
+                </div>
+                <ul class="mt-5 space-y-2.5 sm:mt-6 sm:space-y-3">
+                  <li
+                    class="flex gap-3 text-[15px] leading-relaxed text-[var(--color-ink-soft)] sm:text-base"
+                  >
+                    <span
+                      class="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-gold)]"
+                    ></span
+                    >Completed the CodeAlpha Virtual Internship Program in Full
+                    Stack Development (Apr 1 — Apr 30, 2026).
+                  </li>
+                  <li
+                    class="flex gap-3 text-[15px] leading-relaxed text-[var(--color-ink-soft)] sm:text-base"
+                  >
+                    <span
+                      class="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-gold)]"
+                    ></span
+                    >Built LUXE STORE, a fully deployed e-commerce platform, as
+                    the flagship internship task.
+                  </li>
+                  <li
+                    class="flex gap-3 text-[15px] leading-relaxed text-[var(--color-ink-soft)] sm:text-base"
+                  >
+                    <span
+                      class="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-gold)]"
+                    ></span
+                    >Earned a Letter of Recommendation from the CEO for
+                    analytical skills and productivity.
+                  </li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== EXPLORE BANNERS ========== -->
+      <section
+        id="explore"
+        class="relative z-10 scroll-mt-20 py-14 sm:scroll-mt-24 sm:py-16 md:py-20"
+      >
+        <div class="site-shell mb-8 max-w-none sm:mb-10">
+          <div class="max-w-2xl">
+            <span class="eyebrow"
+              ><span class="eyebrow-dot"></span>Explore further</span
+            >
+            <h2 class="heading-xl mt-5 text-[2.1rem] sm:text-4xl md:text-5xl">
+              Dig into the details
+            </h2>
+            <span class="gold-rule" aria-hidden="true"></span>
+            <p class="mt-3 text-base text-[var(--color-ink-soft)] sm:text-lg">
+              Browse the full projects gallery or certificate archive.
+            </p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2">
+          <a
+            href="projects.html"
+            class="explore-photo-banner group"
+            style="
+              background-image: url('/banners/banner-projects.jpg');
+            "
+          >
+            <div class="explore-photo-banner__content items-center text-center">
+              <h3 class="explore-photo-banner__title">Projects</h3>
+              <p class="explore-photo-banner__copy">
+                Full stack apps, desktop tools, games and hardware builds I have
+                shipped end to end.
+              </p>
+              <span class="explore-photo-banner__btn">View Projects</span>
+            </div>
+          </a>
+          <a
+            href="certificates.html"
+            class="explore-photo-banner group"
+            style="
+              background-image: url('/banners/banner-certificates.jpg');
+            "
+          >
+            <div class="explore-photo-banner__content items-start text-left">
+              <h3 class="explore-photo-banner__title">Certificates</h3>
+              <p class="explore-photo-banner__copy">
+                Licenses and awards from Google, Coursera, LinkedIn Learning,
+                DigiSkills and more.
+              </p>
+              <span class="explore-photo-banner__btn">View Certificates</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- ========== CONTACT CTA ========== -->
+      <section
+        id="contact"
+        class="site-shell relative z-10 scroll-mt-20 py-16 pb-16 sm:scroll-mt-24 sm:py-20 md:py-28 lg:py-32"
+      >
+        <div
+          class="contact-panel relative overflow-hidden rounded-2xl px-4 py-12 text-center sm:px-10 sm:py-16 md:px-14 md:py-20"
+        >
+          <div class="relative">
+            <span class="eyebrow eyebrow-light mx-auto"
+              ><span class="eyebrow-dot"></span>Let&rsquo;s talk</span
+            >
+            <h2
+              class="heading-xl mx-auto mt-5 max-w-3xl text-[2.1rem] !text-white sm:mt-6 sm:text-4xl md:text-5xl lg:text-6xl"
+            >
+              Have a project<br />or an opportunity?
+            </h2>
+            <span class="gold-rule mx-auto" aria-hidden="true"></span>
+            <p
+              class="mx-auto mt-5 max-w-xl text-base leading-relaxed text-white/80 sm:mt-6 sm:text-lg md:text-xl"
+            >
+              I&rsquo;m always open to internships, collaborations on full stack
+              or security-focused builds, and conversations with people who love
+              shipping software. Reach me on LinkedIn, GitHub, or drop me an
+              email.
+            </p>
+            <div
+              class="mt-8 flex flex-wrap items-center justify-center gap-3 sm:mt-10"
+            >
+              <a
+                href="https://www.linkedin.com/in/muhammad-ahmad-bajwa-b7594b381"
+                target="_blank"
+                rel="noreferrer"
+                class="inline-flex items-center gap-2 rounded-lg bg-[var(--color-gold)] px-5 py-3.5 text-sm font-semibold text-[var(--color-navy)] transition hover:bg-[var(--color-gold-deep)]"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  class="h-4 w-4 fill-current"
+                  aria-hidden
+                >
+                  <path
+                    d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"
+                  />
+                </svg>
+                Connect on LinkedIn <span aria-hidden>&rarr;</span>
+              </a>
+              <a
+                href="https://github.com/muhammadahmadbajwa811-collab"
+                target="_blank"
+                rel="noreferrer"
+                class="btn-ghost-light"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  class="h-4 w-4 fill-current"
+                  aria-hidden
+                >
+                  <path
+                    d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58 0-.29-.01-1.04-.02-2.05-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22 0 1.6-.01 2.89-.01 3.28 0 .32.21.7.82.58A12.01 12.01 0 0 0 24 12c0-6.63-5.37-12-12-12z"
+                  />
+                </svg>
+                View GitHub <span aria-hidden>&rarr;</span>
+              </a>
+              <a href="message.html" class="btn-ghost-light">Email me</a>
+              <a href="projects.html" class="btn-ghost-light"
+                >Review my projects</a
+              >
+            </div>
+            <a
+              href="mailto:muhammadahmadbajwa811@gmail.com"
+              class="mt-8 inline-block max-w-full break-all font-mono text-xs text-white/85 underline-offset-4 hover:underline sm:text-sm"
+              >muhammadahmadbajwa811@gmail.com</a
+            >
+            <p
+              class="mt-4 font-mono text-[11px] tracking-[0.18em] text-white/55 uppercase"
+            >
+              Lahore, Punjab, Pakistan
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!-- ========== FOOTER ========== -->
+    <footer class="site-footer relative z-10">
+      <div
+        class="site-shell flex flex-col gap-8 py-8 sm:py-10 md:flex-row md:items-start md:justify-between md:gap-10"
+      >
+        <div>
+          <p class="heading-sm text-base !text-white">Muhammad Ahmad Bajwa</p>
+          <p
+            class="mt-1 font-mono text-[11px] tracking-[0.14em] text-white/55 uppercase"
+          >
+            CS 29 at UET · Computer Scientist · Cybersecurity Enthusiast
+          </p>
+          <a
+            href="mailto:muhammadahmadbajwa811@gmail.com"
+            class="mt-1.5 inline-block font-mono text-[12px] text-white/70 transition underline-offset-4 hover:text-white hover:underline"
+            >muhammadahmadbajwa811@gmail.com</a
+          >
+        </div>
+        <div>
+          <p
+            class="font-mono text-[11px] font-semibold tracking-[0.16em] text-white/55 uppercase"
+          >
+            My Profiles
+          </p>
+          <div class="mt-3 flex flex-col gap-2">
+            <a
+              href="https://www.linkedin.com/in/muhammad-ahmad-bajwa-b7594b381"
+              target="_blank"
+              rel="noreferrer"
+              class="inline-flex items-center gap-2 text-[13px] text-white/70 transition hover:text-white"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                class="h-3.5 w-3.5 fill-current"
+                aria-hidden
+              >
+                <path
+                  d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"
+                />
+              </svg>
+              LinkedIn
+            </a>
+            <a
+              href="https://github.com/muhammadahmadbajwa811-collab"
+              target="_blank"
+              rel="noreferrer"
+              class="inline-flex items-center gap-2 text-[13px] text-white/70 transition hover:text-white"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                class="h-3.5 w-3.5 fill-current"
+                aria-hidden
+              >
+                <path
+                  d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58 0-.29-.01-1.04-.02-2.05-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22 0 1.6-.01 2.89-.01 3.28 0 .32.21.7.82.58A12.01 12.01 0 0 0 24 12c0-6.63-5.37-12-12-12z"
+                />
+              </svg>
+              GitHub
+            </a>
+          </div>
+        </div>
+        <nav
+          id="footer-nav"
+          class="flex flex-wrap gap-x-6 gap-y-2 md:max-w-xs md:justify-end"
+        >
+          <a
+            href="index.html#home"
+            data-nav-id="home"
+            class="text-[13px] transition font-semibold text-[var(--color-gold)]"
+            >Home</a
+          >
+          <a
+            href="index.html#about"
+            data-nav-id="about"
+            class="text-[13px] transition text-white/70 hover:text-white"
+            >About</a
+          >
+          <a
+            href="index.html#skills"
+            data-nav-id="skills"
+            class="text-[13px] transition text-white/70 hover:text-white"
+            >Skills</a
+          >
+          <a
+            href="index.html#experience"
+            data-nav-id="experience"
+            class="text-[13px] transition text-white/70 hover:text-white"
+            >Experience</a
+          >
+          <a
+            href="projects.html"
+            data-nav-id="projects"
+            class="text-[13px] transition text-white/70 hover:text-white"
+            >Projects</a
+          >
+          <a
+            href="certificates.html"
+            data-nav-id="certificates"
+            class="text-[13px] transition text-white/70 hover:text-white"
+            >Certificates</a
+          >
+          <a
+            href="message.html"
+            data-nav-id="contact"
+            class="text-[13px] transition text-white/70 hover:text-white"
+            >Contact</a
+          >
+        </nav>
+        <p
+          class="font-mono text-[11px] text-white/45 md:basis-full md:text-center lg:basis-auto lg:text-left"
+        >
+          &copy; 2026 &mdash; All rights reserved.
+        </p>
+      </div>
+    </footer>
+    <!-- ========== BACK TO TOP BUTTON ========== -->
+    <button
+      type="button"
+      id="back-to-top"
+      aria-label="Back to top"
+      title="Back to top"
+      class="group fixed right-4 bottom-5 z-[80] hidden h-12 w-12 place-items-center rounded-full border-2 border-[var(--color-gold)] bg-[var(--color-navy)] text-white shadow-[0_8px_24px_rgba(0,26,51,0.35)] transition duration-300 hover:-translate-y-1 hover:bg-[var(--color-navy-deep)] sm:right-6 sm:bottom-7"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        class="h-5 w-5 fill-none stroke-current stroke-[2.25] transition duration-300 group-hover:-translate-y-0.5"
+        aria-hidden
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M12 19V7m0 0-5 5m5-5 5 5"
+        />
+        <path stroke-linecap="round" d="M6 5h12" />
+      </svg>
+    </button>
+    <!-- ========== LOADING SCREEN ========== -->
+    <div
+      id="preloader"
+      class="fixed inset-0 z-[100] grid place-items-center bg-[var(--color-paper)]"
+    >
+      <div class="w-64 text-center">
+        <div
+          class="font-display mx-auto grid h-20 w-20 place-items-center rounded-xl border border-[var(--color-ink)] bg-[var(--color-ink)] text-xl font-bold text-white"
+        >
+          MAB
+        </div>
+        <div
+          class="mt-8 h-[3px] w-full overflow-hidden rounded-full bg-[var(--color-line)]"
+        >
+          <div
+            id="preloader-bar"
+            class="h-full w-0 bg-[var(--color-navy)] transition-[width] duration-100"
+          ></div>
+        </div>
+        <p
+          class="mt-4 font-mono text-[11px] tracking-[0.2em] text-[var(--color-muted)] uppercase"
+        >
+          Loading portfolio
+        </p>
+      </div>
+    </div>
+    <script type="module" src="/js/site.js"></script>
+    <script type="module" src="/js/home.js"></script>
+  </body>
+</html>

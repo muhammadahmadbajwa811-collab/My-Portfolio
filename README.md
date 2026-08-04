@@ -1,130 +1,85 @@
 # Muhammad Ahmad Bajwa — Portfolio
 
-Personal portfolio for **Muhammad Ahmad Bajwa** — Computer Science student at UET Lahore, full stack developer and cybersecurity enthusiast.
+Personal portfolio website for **Muhammad Ahmad Bajwa** — Computer Science student (CS-29) at UET Lahore, full stack developer, and cybersecurity enthusiast.
 
-Live content is based on his LinkedIn profile:  
-[linkedin.com/in/muhammad-ahmad-bajwa-b7594b381](https://www.linkedin.com/in/muhammad-ahmad-bajwa-b7594b381)
+**LinkedIn:** [muhammad-ahmad-bajwa-b7594b381](https://www.linkedin.com/in/muhammad-ahmad-bajwa-b7594b381)  
+**GitHub:** [muhammadahmadbajwa811-collab](https://github.com/muhammadahmadbajwa811-collab)
 
-## Features
+---
 
-- Navy + gold theme inspired by the UET CS Department AICT site
-- Lightweight atmosphere grid (no WebGL / starfield)
-- Multi-page routing so Projects and Certificates load only when opened
-- Downloadable professional PDF CV from the hero
-- Responsive layout for desktop, tablet and mobile
-- Certificate images, issuer logos and credential links
-- Framer Motion scroll animations with `prefers-reduced-motion` support
+## How this site is built
 
-## Tech stack
+Classic multi-page site: **HTML for content**, **CSS for style**, **JavaScript only for interactivity**.
 
-| Purpose   | Library                          |
-| --------- | -------------------------------- |
-| Framework | React 19 + Vite 8                |
-| Routing   | React Router (HashRouter)        |
-| Animation | Framer Motion                    |
-| Styling   | Tailwind CSS 4                   |
-| Fonts     | Sora, Outfit, IBM Plex Mono      |
+Vite + Tailwind build the production files into `dist/` (published on Vercel).
+
+| Page | File | What it is |
+| ---- | ---- | ---------- |
+| Home | `pages/index.html` | Hero, about, education, skills, experience, contact |
+| Projects | `pages/projects.html` | List of project cards |
+| Project detail | `pages/project-*.html` | Full write-up for each project |
+| Certificates | `pages/certificates.html` | Filterable certificate gallery |
+| Message | `pages/message.html` | Contact form → Gmail |
+
+The root `index.html` only redirects visitors to `pages/index.html` (so `/` works on Vercel).
+
+---
+
+## Project layout
+
+```
+├── index.html                 # redirect → /pages/index.html
+├── pages/                     # all real HTML pages
+│   ├── index.html
+│   ├── projects.html
+│   ├── certificates.html
+│   ├── message.html
+│   ├── project.html           # old ?id= links redirect here
+│   └── project-*.html
+├── css/
+│   └── styles.css
+├── js/
+│   ├── site.js                # menu, scroll, preloader (all pages)
+│   ├── home.js                # typewriter on home
+│   ├── certificates.js        # filter buttons
+│   └── contact.js             # form checks + send
+├── public/                    # images, PDFs, resume
+├── vite.config.js
+├── vercel.json
+└── package.json
+```
+
+---
 
 ## Getting started
 
+Needs Node.js 18+.
+
 ```bash
 npm install
-npm run dev      # http://localhost:5173
-npm run build    # production bundle in dist/
-npm run preview  # preview the production bundle
+npm run dev       # opens /pages/index.html
+npm run build     # creates dist/
+npm run preview   # preview the dist build
 ```
 
-**Important:** Use the Vite URL (`http://localhost:5173` or `http://127.0.0.1:5173`) while developing. Opening `dist/index.html` directly shows a stale build until you run `npm run build` again.
-
-## Pages
-
-| Route (hash)        | Contents                                      |
-| ------------------- | --------------------------------------------- |
-| `/#/`               | Home — Hero, About, Skills, Experience, Contact |
-| `/#/projects`       | Full projects gallery (lazy-loaded)           |
-| `/#/certificates`   | Certificates gallery with filters (lazy-loaded) |
-| `/#/message`        | Contact form — sends messages to Gmail        |
+---
 
 ## Editing content
 
-All copy and data live in one file:
+Edit files inside **`pages/`**. Put new images/PDFs under `public/` and link them with a leading slash, for example `/assets/photo.png` or `/certs/file.png`.
 
-```
-src/data/profile.js
-```
+Contact form email is set in `js/contact.js` (`MY_EMAIL`).
 
-Update bio, skills, experience, projects, certifications, education and nav links there.  
-Swap the portrait by replacing `src/assets/ahmad.png`.
+---
 
-### CV
+## Deploy
 
-- HTML source: `public/resume/Muhammad-Ahmad-Bajwa-CV.html`
-- Downloadable PDF: `public/resume/Muhammad-Ahmad-Bajwa-CV.pdf`
-- Hero button uses `profile.resume` from `src/data/profile.js`
+Hosted on **Vercel**. Build: `npm run build` · output: `dist/`.
 
-To regenerate the PDF after editing the HTML (Chrome/Edge required):
+`@vercel/analytics` and `@vercel/speed-insights` load from `js/site.js`. Enable **Web Analytics** and **Speed Insights** in the Vercel dashboard if needed.
 
-```bash
-# From the project root (PowerShell example)
-$html = (Resolve-Path "public\resume\Muhammad-Ahmad-Bajwa-CV.html").Path
-$pdf  = (Join-Path (Get-Location) "public\resume\Muhammad-Ahmad-Bajwa-CV.pdf")
-$uri  = "file:///" + ($html -replace '\\','/')
-& "C:\Program Files\Google\Chrome\Application\chrome.exe" --headless=new --disable-gpu --no-pdf-header-footer --print-to-pdf="$pdf" "$uri"
-```
+---
 
-### Logos & certificates
+## License
 
-- Institution / issuer logos: `src/assets/logo-*.png`
-- Certificate images: `public/certs/*.png`
-- Helper scripts (optional): `scripts/render-certs.mjs`, `scripts/trim-certs.mjs`
-
-## Project structure
-
-```
-src/
-  App.jsx                 HashRouter + layout shell
-  main.jsx
-  index.css               Theme, glass panels, animations
-  data/profile.js         All portfolio content
-  assets/                 Portrait + logos
-  pages/
-    HomePage.jsx
-    ProjectsPage.jsx
-    CertificatesPage.jsx
-  components/
-    Hero.jsx              Intro, CTAs, CV download
-    About.jsx             Bio + education
-    Skills.jsx
-    Experience.jsx
-    Projects.jsx
-    Certifications.jsx
-    ExploreLinks.jsx      Home links to Projects / Certificates
-    Contact.jsx
-    Navbar.jsx / Footer.jsx
-    Atmosphere.jsx         daylight grid + color washes
-    Preloader.jsx
-    ui/Section.jsx
-    ui/TiltCard.jsx
-public/
-  certs/                  Certificate images
-  resume/                 CV HTML + PDF
-```
-
-## Deploying
-
-The build output is a static `dist/` folder with `base: './'`, so it works on most static hosts. Hash routing means deep links work without special server rewrite rules.
-
-- **Vercel / Netlify** — build command `npm run build`, publish directory `dist`
-- **GitHub Pages** — publish `dist/`, or use an action that builds and deploys it
-
-## Performance notes
-
-- Projects and Certificates are code-split and only load on their routes
-- Heavy 3D / WebGL scenes and cursor glow were removed to keep scrolling smooth
-- Glass blur is reduced on mobile; motion respects `prefers-reduced-motion`
-- Certificate images use lazy loading
-
-## Contact
-
-- Email: muhammadahmadbajwa811@gmail.com  
-- LinkedIn: [muhammad-ahmad-bajwa-b7594b381](https://www.linkedin.com/in/muhammad-ahmad-bajwa-b7594b381)
+Personal portfolio — all rights reserved © Muhammad Ahmad Bajwa.

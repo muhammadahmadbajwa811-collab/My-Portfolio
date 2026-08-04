@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!--
+  ============================================
+  Projects list
+  File: pages/projects.html
+  Portfolio — Muhammad Ahmad Bajwa
+  ============================================
+-->
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f0f2f5" />
+    <meta
+      name="description"
+      content="Portfolio projects by Muhammad Ahmad Bajwa: full stack apps, desktop software, games, and embedded systems."
+    />
+    <title>Projects — Muhammad Ahmad Bajwa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body data-page="projects">
+    <!-- ========== PAGE BACKGROUND ========== -->
+    <div
+      aria-hidden="true"
+      class="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+    >
+      <div class="absolute inset-0 bg-[var(--color-paper)]"></div>
+      <div class="atmosphere-veil absolute inset-0"></div>
+      <div class="atmosphere-grid opacity-80"></div>
+      <div
+        class="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[var(--color-paper)] to-transparent"
+      ></div>
+    </div>
+    <!-- ========== SCROLL PROGRESS BAR ========== -->
+    <div
+      id="scroll-progress"
+      class="fixed top-0 left-0 z-[70] h-[2px] w-full origin-left scale-x-0 bg-[var(--color-royal)]"
+    ></div>
+    <!-- ========== NAVIGATION BAR ========== -->
+    <header
+      id="site-header"
+      class="site-header fixed inset-x-0 top-0 z-[60] py-4 transition-all duration-500 sm:py-6"
+    >
+      <nav class="site-shell flex items-center justify-between gap-3">
+        <a
+          href="index.html"
+          class="group relative flex items-center gap-3"
+          id="brand-link"
+        >
+          <span
+            class="relative grid h-11 w-11 place-items-center rounded-lg bg-[var(--color-royal)] font-mono text-sm font-semibold tracking-tight text-white"
+            >MAB</span
+          >
+          <span class="hidden min-w-0 text-sm leading-tight sm:block">
+            <span
+              class="heading-sm block truncate text-sm max-[380px]:max-w-[9rem] sm:max-w-[12rem] sm:text-[15px] md:max-w-none md:whitespace-nowrap"
+              >Muhammad Ahmad Bajwa</span
+            >
+            <span
+              class="block font-mono text-[10px] tracking-[0.18em] text-[var(--color-muted)] uppercase"
+              >Portfolio</span
+            >
+          </span>
+        </a>
+        <div
+          id="desktop-nav"
+          class="hidden items-center gap-1 rounded-xl border border-transparent px-2 py-2 transition-all duration-500 lg:flex"
+        >
+          <a
+            href="index.html#home"
+            data-nav-id="home"
+            class="nav-link rounded-none px-3.5 py-2 text-[13px] font-medium xl:px-4"
+            >Home</a
+          >
+          <a
+            href="index.html#about"
+            data-nav-id="about"
+            class="nav-link rounded-none px-3.5 py-2 text-[13px] font-medium xl:px-4"
+            >About</a
+          >
+          <a
+            href="index.html#skills"
+            data-nav-id="skills"
+            class="nav-link rounded-none px-3.5 py-2 text-[13px] font-medium xl:px-4"
+            >Skills</a
+          >
+          <a
+            href="index.html#experience"
+            data-nav-id="experience"
+            class="nav-link rounded-none px-3.5 py-2 text-[13px] font-medium xl:px-4"
+            >Experience</a
+          >
+          <a
+            href="projects.html"
+            data-nav-id="projects"
+            class="nav-link rounded-none px-3.5 py-2 text-[13px] font-medium xl:px-4 is-active"
+            >Projects</a
+          >
+          <a
+            href="certificates.html"
+            data-nav-id="certificates"
+            class="nav-link rounded-none px-3.5 py-2 text-[13px] font-medium xl:px-4"
+            >Certificates</a
+          >
+          <a
+            href="message.html"
+            data-nav-id="contact"
+            class="nav-link rounded-none px-3.5 py-2 text-[13px] font-medium xl:px-4"
+            >Contact</a
+          >
+        </div>
+        <div class="flex items-center gap-3">
+          <a
+            href="https://www.linkedin.com/in/muhammad-ahmad-bajwa-b7594b381"
+            target="_blank"
+            rel="noreferrer"
+            class="btn-primary hidden !px-5 !py-2.5 sm:inline-flex"
+            >Connect</a
+          >
+          <button
+            type="button"
+            id="menu-toggle"
+            aria-label="Toggle navigation menu"
+            class="glass grid h-11 w-11 place-items-center rounded-lg lg:hidden"
+          >
+            <span class="relative block h-3.5 w-5">
+              <span
+                id="burger-1"
+                class="absolute top-0 left-0 block h-0.5 w-5 rounded bg-[var(--color-ink)] transition-all duration-300"
+              ></span>
+              <span
+                id="burger-2"
+                class="absolute top-3 left-0 block h-0.5 w-5 rounded bg-[var(--color-ink)] transition-all duration-300"
+              ></span>
+            </span>
+          </button>
+        </div>
+      </nav>
+      <div id="mobile-menu" class="mx-5 mt-3 hidden lg:hidden">
+        <div class="glass grid gap-1 rounded-xl p-3">
+          <a
+            href="index.html#home"
+            data-nav-id="home"
+            class="rounded-lg px-4 py-3 text-sm font-medium transition text-[var(--color-muted)] hover:bg-white hover:text-[var(--color-navy)]"
+            >Home</a
+          >
+          <a
+            href="index.html#about"
+            data-nav-id="about"
+            class="rounded-lg px-4 py-3 text-sm font-medium transition text-[var(--color-muted)] hover:bg-white hover:text-[var(--color-navy)]"
+            >About</a
+          >
+          <a
+            href="index.html#skills"
+            data-nav-id="skills"
+            class="rounded-lg px-4 py-3 text-sm font-medium transition text-[var(--color-muted)] hover:bg-white hover:text-[var(--color-navy)]"
+            >Skills</a
+          >
+          <a
+            href="index.html#experience"
+            data-nav-id="experience"
+            class="rounded-lg px-4 py-3 text-sm font-medium transition text-[var(--color-muted)] hover:bg-white hover:text-[var(--color-navy)]"
+            >Experience</a
+          >
+          <a
+            href="projects.html"
+            data-nav-id="projects"
+            class="rounded-lg px-4 py-3 text-sm font-medium transition bg-[var(--color-navy)]/10 text-[var(--color-navy)]"
+            >Projects</a
+          >
+          <a
+            href="certificates.html"
+            data-nav-id="certificates"
+            class="rounded-lg px-4 py-3 text-sm font-medium transition text-[var(--color-muted)] hover:bg-white hover:text-[var(--color-navy)]"
+            >Certificates</a
+          >
+          <a
+            href="message.html"
+            data-nav-id="contact"
+            class="rounded-lg px-4 py-3 text-sm font-medium transition text-[var(--color-muted)] hover:bg-white hover:text-[var(--color-navy)]"
+            >Contact</a
+          >
+          <a
+            href="https://www.linkedin.com/in/muhammad-ahmad-bajwa-b7594b381"
+            target="_blank"
+            rel="noreferrer"
+            class="btn-primary mt-1 justify-center"
+            >Connect on LinkedIn</a
+          >
+        </div>
+      </div>
+    </header>
+    <main class="relative z-10">
+      <div class="pt-20 sm:pt-24">
+        <div class="site-shell pb-2 pt-6">
+          <a
+            href="index.html"
+            class="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.18em] text-[var(--color-muted)] uppercase transition underline-offset-4 hover:underline"
+            ><span aria-hidden>&larr;</span> Back to home</a
+          >
+        </div>
+        <!-- Projects list -->
+        <section
+          id="projects"
+          class="site-shell relative z-10 scroll-mt-20 py-16 sm:scroll-mt-24 sm:py-20 md:py-28 lg:py-32"
+        >
+          <div class="mb-10 max-w-3xl sm:mb-12 md:mb-14 lg:max-w-4xl">
+            <span class="eyebrow"
+              ><span class="eyebrow-dot"></span
+              ><span class="truncate">04 · Projects</span></span
+            >
+            <h2
+              class="heading-xl mt-5 text-[2.1rem] break-words sm:mt-6 sm:text-4xl md:text-5xl lg:text-[3.55rem]"
+            >
+              Projects I have
+              <span class="text-[var(--color-ink)]">shipped</span>
+            </h2>
+            <span class="gold-rule" aria-hidden="true"></span>
+            <p
+              class="mt-4 max-w-2xl text-base leading-relaxed text-[var(--color-ink-soft)] sm:mt-5 sm:text-lg md:max-w-3xl md:text-xl"
+            >
+              Full stack platforms, desktop apps, console games, hardware
+              systems and departmental web work — click any project for the full
+              story, video and repository.
+            </p>
+          </div>
+          <div class="grid gap-5 sm:gap-7 lg:grid-cols-2">
+            <a
+              href="project-cineverdex.html"
+              class="glass group relative flex h-full flex-col overflow-hidden rounded-xl p-5 transition hover:border-[var(--color-gold-deep)] sm:p-7 md:p-8"
+            >
+              <div class="flex items-start justify-between gap-4">
+                <span
+                  class="rounded-md border border-[var(--color-line)] bg-white px-3 py-1 font-mono text-[10px] tracking-[0.14em] text-[var(--color-ink)] uppercase"
+                  >Database Systems · Team Project</span
+                >
+                <span class="font-mono text-xs text-[var(--color-muted)]"
+                  >2026</span
+                >
+              </div>
+              <h3
+                class="heading-md mt-5 break-words text-2xl sm:mt-6 sm:text-3xl md:text-[2.1rem]"
+              >
+                CineVerdex
+              </h3>
+              <p
+                class="mt-3 text-[15px] leading-relaxed text-[var(--color-ink-soft)] sm:mt-4 sm:text-base"
+              >
+                A movie recommendation platform that serves every user a
+                personalised movie pick each day based on their favourite
+                genres, wrapped in a full cinematic browsing experience.
+              </p>
+              <div class="mt-auto pt-7">
+                <div class="flex flex-wrap gap-2">
+                  <span
+                    class="rounded-md border border-[var(--color-line)] bg-white px-2.5 py-1.5 font-mono text-[11px] text-[var(--color-ink)]"
+                    >Node.js</span
+                  ><span
+                    class="rounded-md border border-[var(--color-line)] bg-white px-2.5 py-1.5 font-mono text-[11px] text-[var(--color-ink)]"
+                    >Express</span
+                  ><span
+                    class="rounded-md border border-[var(--color-line)] bg-white px-2.5 py-1.5 font-mono text-[11px] text-[var(--color-ink)]"
+                    >MySQL</span
+                  ><span
+                    class="rounded-md border border-[var(--color-line)] bg-white px-2.5 py-1.5 font-mono text-[11px] text-[var(--color-ink)]"
+                    >Vanilla JS</span
+                  >
+                  <span
+                    class="rounded-md border border-[var(--color-line)] bg-white px-2.5 py-1.5 font-mono text-[11px] text-[var(--color-muted)]"
+                    >+1</span
+                  >
+                </div>
+                <span
+                  class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-royal)] underline-offset-4 group-hover:underline"
+                  >View full details <span aria-hidden>&rarr;</span></span
+                >
+              </div>
+            </a>
+            <a
+              href="project-ambunova.html"
+              class="glass group relative flex h-full flex-col overflow-hidden rounded-xl p-5 transition hover:border-[var(--color-gold-deep)] sm:p-7 md:p-8"
+            >
+              <div class="flex items-start justify-between gap-4">
+                <span
+                  class="rounded-md border border-[var(--color-line)] bg-white px-3 py-1 font-mono text-[10px] tracking-[0.14em] text-[var(--color-ink)] uppercase"
+                  >Digital Logic Design · Team Project</span
+                >
+                <span class="font-mono text-xs text-[var(--color-muted)]"
+                  >2026</span
+                >
+              </div>
+              <h3
+                class="heading-md mt-5 break-words text-2xl sm:mt-6 sm:text-3xl md:text-[2.1rem]"
+              >
+                AmbuNova
+              </h3>
+              <p
+                class="mt-3 text-[15px] leading-relaxed text-[var(--color-ink-soft)] sm:mt-4 sm:text-base"
+              >
+                Smart Ambulance Priority Traffic Control — an Arduino-based
+                4-way intersection system that grants approaching ambulances
+                automatic green-path priority via Bluetooth or push-button
+                override.
+              </p>
+              <div class="mt-auto pt-7">
+                <div class="flex flex-wrap gap-2">
+                  <span
+                    class="rounded-md border border-[var(--color-line)] bg-white px-2.5 py-1.5 font-mono text-[11px] text-[var(--color-ink)]"
+                    >Arduino Uno</span
+                  ><span
+                    class="rounded-md border border-[var(--color-line)] bg-white px-2.5 py-1.5 font-mono text-[11px] text-[var(--color-ink)]"
+                    >HC-05 Bluetooth</span
+                  ><span
+                    class="rounded-md border border-[var(--color-line)] bg-white px-2.5 py-1.5 font-mono text-[11px] text-[var(--color-ink)]"
+                    >C++</span
+                  ><span
+                    class="rounded-md border border-[var(--color-line)] bg-white px-2.5 py-1.5 font-mono text-[11px] text-[var(--color-ink)]"
+                    >Arduino IDE</span
+                  >
+                  <span
+                    class="rounded-md border border-[var(--color-line)] bg-white px-2.5 py-1.5 font-mono text-[11px] text-[var(--color-muted)]"
+                    >+4</span
+                  >
+                </div>
+                <span
+                  class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-royal)] underline-offset-4 group-hover:underline"
+                  >View full details <span aria-hidden>&rarr;</span></span
+                >
+              </div>
+            </a>
+            <a
+              href="project-luxe-store.html"
+              class="glass group relative flex h-full flex-col overflow-hidden rounded-xl p-5 transition hover:border-[var(--color-gold-deep)] sm:p-7 md:p-8"
+            >
+              <div class="flex items-start justify-between gap-4">
+                <span
+                  class="rounded-md border border-[var(--color-line)] bg-white px-3 py-1 font-mono text-[10px] tracking-[0.14em] text-[var(--color-ink)] uppercase"
+                  >CodeAlpha Internship · Full Stack E-Commerce</span
+                >
+                <span class="font-mono text-xs text-[var(--color-muted)]"
+                  >2026</span
+                >
+              </div>
+              <h3
+                class="heading-md mt-5 break-words text-2xl sm:mt-6 sm:text-3xl md:text-[2.1rem]"
+              >
+                LUXE STORE
+              </h3>
+              <p
+                class="mt-3 text-[15px] leading-relaxed text-[var(--color-ink-soft)] sm:mt-4 sm:text-base"
+              >
+                A complete professional e-commerce platform built from scratch
+                as my CodeAlpha internship task — fully deployed and live on the
+                internet, with a custom dark luxury theme.
+              </p>
+              <div class="mt-auto pt-7">
+                <div class="flex flex-wrap gap-2">
+                  <span
+                    class="rounded-md border border-[var(--color-line)] bg-white px-2.5 py-1.5 font-mono text-[11px] text-[var(--color-ink)]"
+                    >HTML5</span
+                  ><span
+                    class="rounded-md border border-[var(--color-line)] bg-white px-2.5 py-1.5 font-mono text-[11px] text-[var(--color-ink)]"
+                    >CSS3</span
+                  ><span
+                    class="rounded-md border border-[var(--color-line)] bg-white px-2.5 py-1.5 font-mono text-[11px] text-[var(--color-ink)]"
+                    >JavaScript</span
+                  ><span
+                    class="rounded-md border border-[var(--color-line)] bg-white px-2.5 py-1.5 font-mono text-[11px] text-[var(--color-ink)]"
+                    >Node.js</span
+                  >
+                  <span
+                    class="rounded-md border border-[var(--color-line)] bg-white px-2.5 py-1.5 font-mono text-[11px] text-[var(--color-muted)]"
+                    >+4</span
+                  >
+                </div>
+                <span
+                  class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-royal)] underline-offset-4 group-hover:underline"
+                  >View full details <span aria-hidden>&rarr;</span></span
+                >
+              </div>
+            </a>
+            <a
+              href="project-mab-cricket-zone.html"
+              class="glass group relative flex h-full flex-col overflow-hidden rounded-xl p-5 transition hover:border-[var(--color-gold-deep)] sm:p-7 md:p-8"
+            >
+              <div class="flex items-start justify-between gap-4">
+                <span
+                  class="rounded-md border border-[var(--color-line)] bg-white px-3 py-1 font-mono text-[10px] tracking-[0.14em] text-[var(--color-ink)] uppercase"
+                  >Object-Oriented Programming</span
+                >
+                <span class="font-mono text-xs text-[var(--color-muted)]"
+                  >2026</span
+                >
+              </div>
+              <h3
+                class="heading-md mt-5 break-words text-2xl sm:mt-6 sm:text-3xl md:text-[2.1rem]"
+              >
+                MAB Cricket Zone
+              </h3>
+              <p
+                class="mt-3 text-[15px] leading-relaxed text-[var(--color-ink-soft)] sm:mt-4 sm:text-base"
+              >
+                A Windows Forms desktop application built in C# for my
+                Object-Oriented Programming coursework, applying core OOP design
+                to a cricket shop management experience.
+              </p>
+              <div class="mt-auto pt-7">
+                <div class="flex flex-wrap gap-2">
+                  <span
+                    class="rounded-md border border-[var(--color-line)] bg-white px-2.5 py-1.5 font-mono text-[11px] text-[var(--color-ink)]"
+                    >C#</span
+                  ><span
+                    class="rounded-md border border-[var(--color-line)] bg-white px-2.5 py-1.5 font-mono text-[11px] text-[var(--color-ink)]"
+                    >.NET</span
+                  ><span
+                    class="rounded-md border border-[var(--color-line)] bg-white px-2.5 py-1.5 font-mono text-[11px] text-[var(--color-ink)]"
+                    >Windows Forms</span
+                  ><span
+                    class="rounded-md border border-[var(--color-line)] bg-white px-2.5 py-1.5 font-mono text-[11px] text-[var(--color-ink)]"
+                    >MySQL</span
+                  >
+                  <span
+                    class="rounded-md border border-[var(--color-line)] bg-white px-2.5 py-1.5 font-mono text-[11px] text-[var(--color-muted)]"
+                    >+1</span
+                  >
+                </div>
+                <span
+                  class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-royal)] underline-offset-4 group-hover:underline"
+                  >View full details <span aria-hidden>&rarr;</span></span
+                >
+              </div>
+            </a>
+            <a
+              href="project-spaze-maze-shooter.html"
+              class="glass group relative flex h-full flex-col overflow-hidden rounded-xl p-5 transition hover:border-[var(--color-gold-deep)] sm:p-7 md:p-8"
+            >
+              <div class="flex items-start justify-between gap-4">
+                <span
+                  class="rounded-md border border-[var(--color-line)] bg-white px-3 py-1 font-mono text-[10px] tracking-[0.14em] text-[var(--color-ink)] uppercase"
+                  >Programming Fundamentals</span
+                >
+                <span class="font-mono text-xs text-[var(--color-muted)]"
+                  >2026</span
+                >
+              </div>
+              <h3
+                class="heading-md mt-5 break-words text-2xl sm:mt-6 sm:text-3xl md:text-[2.1rem]"
+              >
+                Spaze Maze Shooter
+              </h3>
+              <p
+                class="mt-3 text-[15px] leading-relaxed text-[var(--color-ink-soft)] sm:mt-4 sm:text-base"
+              >
+                A console-based 2D action maze game written in C++, combining
+                maze navigation with real-time shooting mechanics across
+                progressively harder levels.
+              </p>
+              <div class="mt-auto pt-7">
+                <div class="flex flex-wrap gap-2">
+                  <span
+                    class="rounded-md border border-[var(--color-line)] bg-white px-2.5 py-1.5 font-mono text-[11px] text-[var(--color-ink)]"
+                    >C++</span
+                  ><span
+                    class="rounded-md border border-[var(--color-line)] bg-white px-2.5 py-1.5 font-mono text-[11px] text-[var(--color-ink)]"
+                    >Console Graphics</span
+                  ><span
+                    class="rounded-md border border-[var(--color-line)] bg-white px-2.5 py-1.5 font-mono text-[11px] text-[var(--color-ink)]"
+                    >Game Logic</span
+                  ><span
+                    class="rounded-md border border-[var(--color-line)] bg-white px-2.5 py-1.5 font-mono text-[11px] text-[var(--color-ink)]"
+                    >Windows API</span
+                  >
+                </div>
+                <span
+                  class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-royal)] underline-offset-4 group-hover:underline"
+                  >View full details <span aria-hidden>&rarr;</span></span
+                >
+              </div>
+            </a>
+            <a
+              href="project-cs-department-website.html"
+              class="glass group relative flex h-full flex-col overflow-hidden rounded-xl p-5 transition hover:border-[var(--color-gold-deep)] sm:p-7 md:p-8"
+            >
+              <div class="flex items-start justify-between gap-4">
+                <span
+                  class="rounded-md border border-[var(--color-line)] bg-white px-3 py-1 font-mono text-[10px] tracking-[0.14em] text-[var(--color-ink)] uppercase"
+                  >AICT Lab Project</span
+                >
+                <span class="font-mono text-xs text-[var(--color-muted)]"
+                  >2026</span
+                >
+              </div>
+              <h3
+                class="heading-md mt-5 break-words text-2xl sm:mt-6 sm:text-3xl md:text-[2.1rem]"
+              >
+                CS Department Website — UET Lahore
+              </h3>
+              <p
+                class="mt-3 text-[15px] leading-relaxed text-[var(--color-ink-soft)] sm:mt-4 sm:text-base"
+              >
+                An introductory website for the Department of Computer Science
+                at UET Lahore, designed to highlight the vision, scope and
+                impact of Computer Science.
+              </p>
+              <div class="mt-auto pt-7">
+                <div class="flex flex-wrap gap-2">
+                  <span
+                    class="rounded-md border border-[var(--color-line)] bg-white px-2.5 py-1.5 font-mono text-[11px] text-[var(--color-ink)]"
+                    >HTML5</span
+                  ><span
+                    class="rounded-md border border-[var(--color-line)] bg-white px-2.5 py-1.5 font-mono text-[11px] text-[var(--color-ink)]"
+                    >CSS3</span
+                  ><span
+                    class="rounded-md border border-[var(--color-line)] bg-white px-2.5 py-1.5 font-mono text-[11px] text-[var(--color-ink)]"
+                    >Responsive Layout</span
+                  >
+                </div>
+                <span
+                  class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-royal)] underline-offset-4 group-hover:underline"
+                  >View full details <span aria-hidden>&rarr;</span></span
+                >
+              </div>
+            </a>
+          </div>
+        </section>
+      </div>
+    </main>
+    <!-- Footer -->
+    <footer class="site-footer relative z-10">
+      <div
+        class="site-shell flex flex-col gap-8 py-8 sm:py-10 md:flex-row md:items-start md:justify-between md:gap-10"
+      >
+        <div>
+          <p class="heading-sm text-base !text-white">Muhammad Ahmad Bajwa</p>
+          <p
+            class="mt-1 font-mono text-[11px] tracking-[0.14em] text-white/55 uppercase"
+          >
+            CS 29 at UET · Computer Scientist · Cybersecurity Enthusiast
+          </p>
+          <a
+            href="mailto:muhammadahmadbajwa811@gmail.com"
+            class="mt-1.5 inline-block font-mono text-[12px] text-white/70 transition underline-offset-4 hover:text-white hover:underline"
+            >muhammadahmadbajwa811@gmail.com</a
+          >
+        </div>
+        <div>
+          <p
+            class="font-mono text-[11px] font-semibold tracking-[0.16em] text-white/55 uppercase"
+          >
+            My Profiles
+          </p>
+          <div class="mt-3 flex flex-col gap-2">
+            <a
+              href="https://www.linkedin.com/in/muhammad-ahmad-bajwa-b7594b381"
+              target="_blank"
+              rel="noreferrer"
+              class="inline-flex items-center gap-2 text-[13px] text-white/70 transition hover:text-white"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                class="h-3.5 w-3.5 fill-current"
+                aria-hidden
+              >
+                <path
+                  d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"
+                />
+              </svg>
+              LinkedIn
+            </a>
+            <a
+              href="https://github.com/muhammadahmadbajwa811-collab"
+              target="_blank"
+              rel="noreferrer"
+              class="inline-flex items-center gap-2 text-[13px] text-white/70 transition hover:text-white"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                class="h-3.5 w-3.5 fill-current"
+                aria-hidden
+              >
+                <path
+                  d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58 0-.29-.01-1.04-.02-2.05-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22 0 1.6-.01 2.89-.01 3.28 0 .32.21.7.82.58A12.01 12.01 0 0 0 24 12c0-6.63-5.37-12-12-12z"
+                />
+              </svg>
+              GitHub
+            </a>
+          </div>
+        </div>
+        <nav
+          id="footer-nav"
+          class="flex flex-wrap gap-x-6 gap-y-2 md:max-w-xs md:justify-end"
+        >
+          <a
+            href="index.html#home"
+            data-nav-id="home"
+            class="text-[13px] transition text-white/70 hover:text-white"
+            >Home</a
+          >
+          <a
+            href="index.html#about"
+            data-nav-id="about"
+            class="text-[13px] transition text-white/70 hover:text-white"
+            >About</a
+          >
+          <a
+            href="index.html#skills"
+            data-nav-id="skills"
+            class="text-[13px] transition text-white/70 hover:text-white"
+            >Skills</a
+          >
+          <a
+            href="index.html#experience"
+            data-nav-id="experience"
+            class="text-[13px] transition text-white/70 hover:text-white"
+            >Experience</a
+          >
+          <a
+            href="projects.html"
+            data-nav-id="projects"
+            class="text-[13px] transition font-semibold text-[var(--color-gold)]"
+            >Projects</a
+          >
+          <a
+            href="certificates.html"
+            data-nav-id="certificates"
+            class="text-[13px] transition text-white/70 hover:text-white"
+            >Certificates</a
+          >
+          <a
+            href="message.html"
+            data-nav-id="contact"
+            class="text-[13px] transition text-white/70 hover:text-white"
+            >Contact</a
+          >
+        </nav>
+        <p
+          class="font-mono text-[11px] text-white/45 md:basis-full md:text-center lg:basis-auto lg:text-left"
+        >
+          &copy; 2026 &mdash; All rights reserved.
+        </p>
+      </div>
+    </footer>
+    <!-- ========== BACK TO TOP BUTTON ========== -->
+    <button
+      type="button"
+      id="back-to-top"
+      aria-label="Back to top"
+      title="Back to top"
+      class="group fixed right-4 bottom-5 z-[80] hidden h-12 w-12 place-items-center rounded-full border-2 border-[var(--color-gold)] bg-[var(--color-navy)] text-white shadow-[0_8px_24px_rgba(0,26,51,0.35)] transition duration-300 hover:-translate-y-1 hover:bg-[var(--color-navy-deep)] sm:right-6 sm:bottom-7"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        class="h-5 w-5 fill-none stroke-current stroke-[2.25] transition duration-300 group-hover:-translate-y-0.5"
+        aria-hidden
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M12 19V7m0 0-5 5m5-5 5 5"
+        />
+        <path stroke-linecap="round" d="M6 5h12" />
+      </svg>
+    </button>
+    <!-- ========== LOADING SCREEN ========== -->
+    <div
+      id="preloader"
+      class="fixed inset-0 z-[100] grid place-items-center bg-[var(--color-paper)]"
+    >
+      <div class="w-64 text-center">
+        <div
+          class="font-display mx-auto grid h-20 w-20 place-items-center rounded-xl border border-[var(--color-ink)] bg-[var(--color-ink)] text-xl font-bold text-white"
+        >
+          MAB
+        </div>
+        <div
+          class="mt-8 h-[3px] w-full overflow-hidden rounded-full bg-[var(--color-line)]"
+        >
+          <div
+            id="preloader-bar"
+            class="h-full w-0 bg-[var(--color-navy)] transition-[width] duration-100"
+          ></div>
+        </div>
+        <p
+          class="mt-4 font-mono text-[11px] tracking-[0.2em] text-[var(--color-muted)] uppercase"
+        >
+          Loading portfolio
+        </p>
+      </div>
+    </div>
+    <script type="module" src="/js/site.js"></script>
+  </body>
+</html>
