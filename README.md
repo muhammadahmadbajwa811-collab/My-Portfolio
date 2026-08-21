@@ -111,6 +111,11 @@ Set an expiry you're comfortable with; when the token expires, just generate a n
 one and paste it again. After publishing from another device, run `git pull` on the
 PC before editing files locally, so the local copy has the new content.
 
+If `git pull` ever reports a **merge conflict**, do not commit until the conflict is
+resolved (no `<<<<<<<` markers left in any file). Every build runs
+`npm run validate` first — invalid JSON or leftover conflict markers fail the build
+on purpose, so a broken `data/*.json` cannot go live on Vercel again.
+
 ### Manual fallback (no token needed)
 
 1. **Export** — *Download hero.json* (per section) or *Export JSON* for all files.

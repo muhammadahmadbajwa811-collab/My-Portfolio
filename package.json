@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "validate": "node scripts/validate-data.mjs",
+    "prebuild": "node scripts/validate-data.mjs",
     "build": "vite build",
     "preview": "vite preview"
   },
