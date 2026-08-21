@@ -1,5 +1,15 @@
 {
+<<<<<<< HEAD
   "categories": ["Coursera", "LinkedIn", "DigiSkills", "Internships", "Events"],
+=======
+  "categories": [
+    "Coursera",
+    "LinkedIn",
+    "DigiSkills",
+    "Internships",
+    "Events"
+  ],
+>>>>>>> fae2007eafa2235fd8a4a5fb90b44593af50fea7
   "items": [
     {
       "category": "Coursera",
@@ -7,7 +17,11 @@
       "issuer": "Google · Coursera",
       "issuerSub": "",
       "issued": "Issued Jul 14, 2026",
+<<<<<<< HEAD
       "description": "Course 1 of 8 in the Google Cybersecurity Professional Certificate. Covers the CISSP eight security domains, the CIA triad, and common security frameworks and controls.",
+=======
+      "description": "Course 1 of 9 in the Google Cybersecurity Professional Certificate. Covers the CISSP eight security domains, the CIA triad, and common security frameworks and controls.",
+>>>>>>> fae2007eafa2235fd8a4a5fb90b44593af50fea7
       "image": "/certs/google-01.png",
       "imgAlt": "Foundations of Cybersecurity certificate",
       "logo": "/assets/logo-google.png",
@@ -21,7 +35,11 @@
       "issuer": "Google · Coursera",
       "issuerSub": "",
       "issued": "Issued Jul 24, 2026",
+<<<<<<< HEAD
       "description": "Course 2 of 8 in the Google Cybersecurity Professional Certificate. Focuses on security frameworks, risk management, SIEM tools and incident response playbooks.",
+=======
+      "description": "Course 2 of 9 in the Google Cybersecurity Professional Certificate. Focuses on security frameworks, risk management, SIEM tools and incident response playbooks.",
+>>>>>>> fae2007eafa2235fd8a4a5fb90b44593af50fea7
       "image": "/certs/google-02.png",
       "imgAlt": "Play It Safe: Manage Security Risks certificate",
       "logo": "/assets/logo-google.png",
