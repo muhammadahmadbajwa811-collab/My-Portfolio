@@ -49,6 +49,7 @@ export default defineConfig({
         projectRedirect: resolve(__dirname, 'pages/project.html'),
         certificates: resolve(__dirname, 'pages/certificates.html'),
         message: resolve(__dirname, 'pages/message.html'),
+        admin: resolve(__dirname, 'pages/admin.html'),
         ...projectInputs,
       },
     },

@@ -1,0 +1,72 @@
+{
+  "groups": [
+    {
+      "title": "Languages & Markup",
+      "items": [
+        "C++",
+        "C#",
+        "JavaScript",
+        "ECMAScript 6+ (ES6+)",
+        "HTML5",
+        "CSS3"
+      ]
+    },
+    {
+      "title": "Frontend",
+      "items": [
+        "React.js",
+        "Responsive Web Design",
+        "DOM Manipulation",
+        "UI Layout Design",
+        "Vanilla JavaScript"
+      ]
+    },
+    {
+      "title": "Backend & Databases",
+      "items": [
+        "Node.js",
+        "Express.js",
+        "REST APIs",
+        "MySQL",
+        "SQL",
+        "NoSQL",
+        "Database Design (ERD & Normalization)"
+      ]
+    },
+    {
+      "title": "Engineering & Tooling",
+      "items": [
+        "Full-Stack Web Development",
+        "Git",
+        "GitHub",
+        "DevOps Foundations",
+        "Web Search Techniques"
+      ]
+    },
+    {
+      "title": "Cybersecurity",
+      "items": [
+        "Cybersecurity Foundations",
+        "Security Risk Management",
+        "Security Frameworks & Controls"
+      ]
+    },
+    {
+      "title": "Computer Science Fundamentals",
+      "items": [
+        "Object-Oriented Programming",
+        "Data Structures",
+        "Digital Logic Design",
+        "Problem Solving"
+      ]
+    },
+    {
+      "title": "Business & Professional",
+      "items": [
+        "Digital Marketing",
+        "E-Commerce Management",
+        "Public Relations"
+      ]
+    }
+  ]
+}

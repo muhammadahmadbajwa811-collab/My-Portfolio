@@ -1,0 +1,56 @@
+{
+  "items": [
+    {
+      "role": "Public Relation Lead",
+      "company": "Cyber Security Society, UET Lahore",
+      "type": "Leadership · On-site",
+      "period": "Jun 2026 — Present",
+      "logo": "/assets/logo-css-uet.png",
+      "logoAlt": "Cyber Security Society, UET Lahore logo",
+      "bullets": [
+        "Lead public relations for a society established in collaboration with the National Centre for Cyber Security (NCCS) and KICS.",
+        "Drive outreach, communications and community engagement for cybersecurity awareness events on campus.",
+        "Coordinate with the technical team to promote hands-on security workshops for students."
+      ]
+    },
+    {
+      "role": "Member — Public Relations Team",
+      "company": "UET Science Society",
+      "type": "Society · On-site",
+      "period": "Mar 2026 — Present",
+      "logo": "/assets/logo-uet-science.png",
+      "logoAlt": "UET Science Society logo",
+      "bullets": [
+        "Serve on the PR team of one of the largest student science societies at UET Lahore.",
+        "Support outreach and promotion for science events, competitions and student activities.",
+        "Collaborate with fellow members to grow engagement across the student community."
+      ]
+    },
+    {
+      "role": "Full Stack Engineer — Virtual Internship",
+      "company": "Decodelabs",
+      "type": "Internship · Remote",
+      "period": "May 2026 — Jun 2026",
+      "logo": "/assets/logo-decodelabs.png",
+      "logoAlt": "Decodelabs logo",
+      "bullets": [
+        "Completed the one-month DecodeLabs Virtual Internship Program in Full Stack Development (May 28 — Jun 28, 2026).",
+        "Worked on practical projects solving real-world problems across the frontend and backend.",
+        "Recognised for dedication, consistency and hands-on problem-solving across collaborative tasks."
+      ]
+    },
+    {
+      "role": "Full Stack Engineer — Internship",
+      "company": "CodeAlpha",
+      "type": "Internship · Remote",
+      "period": "Apr 2026",
+      "logo": "/assets/logo-codealpha.png",
+      "logoAlt": "CodeAlpha logo",
+      "bullets": [
+        "Completed the CodeAlpha Virtual Internship Program in Full Stack Development (Apr 1 — Apr 30, 2026).",
+        "Built LUXE STORE, a fully deployed e-commerce platform, as the flagship internship task.",
+        "Earned a Letter of Recommendation from the CEO for analytical skills and productivity."
+      ]
+    }
+  ]
+}

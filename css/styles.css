@@ -1,9 +1,9 @@
-@import 'tailwindcss';
+@import "tailwindcss";
 
 @theme {
-  --font-sans: 'Outfit', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Sora', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 
   /* CS Department AICT theme — navy + gold */
   --color-paper: #f0f2f5;
@@ -196,8 +196,16 @@
 
   .atmosphere-veil {
     background:
-      radial-gradient(ellipse 50% 40% at 10% 0%, rgba(0, 51, 102, 0.1), transparent 70%),
-      radial-gradient(ellipse 40% 35% at 90% 10%, rgba(255, 204, 0, 0.08), transparent 68%);
+      radial-gradient(
+        ellipse 50% 40% at 10% 0%,
+        rgba(0, 51, 102, 0.1),
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse 40% 35% at 90% 10%,
+        rgba(255, 204, 0, 0.08),
+        transparent 68%
+      );
   }
 
   .btn-primary {
@@ -297,7 +305,7 @@
     transition: color 0.2s ease;
   }
   .nav-link::after {
-    content: '';
+    content: "";
     position: absolute;
     left: 0.85rem;
     right: 0.85rem;
@@ -409,7 +417,8 @@
     background: #fff;
     padding: 0.8rem 0.95rem;
     font-family: var(--font-sans);
-    font-size: 0.95rem;
+    /* 16px minimum stops iOS Safari from auto-zooming into inputs */
+    font-size: 1rem;
     color: var(--color-ink);
     outline: none;
     transition:
@@ -465,7 +474,11 @@
     linear-gradient(rgba(0, 51, 102, 0.05) 1px, transparent 1px),
     linear-gradient(90deg, rgba(0, 51, 102, 0.05) 1px, transparent 1px);
   background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, black, transparent 85%);
+  mask-image: radial-gradient(
+    ellipse 70% 60% at 50% 30%,
+    black,
+    transparent 85%
+  );
   animation: grid-drift 28s linear infinite;
 }
 
@@ -479,7 +492,7 @@
 }
 
 .portrait-frame::before {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0;
   z-index: 1;

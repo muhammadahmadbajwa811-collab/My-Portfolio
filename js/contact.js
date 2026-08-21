@@ -10,8 +10,9 @@
 */
 
 import './site.js'
+import contactInfo from '../data/contact.json'
 
-const MY_EMAIL = 'muhammadahmadbajwa811@gmail.com'
+const MY_EMAIL = contactInfo.email
 const FORMSUBMIT_URL = 'https://formsubmit.co/ajax/' + MY_EMAIL
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/i

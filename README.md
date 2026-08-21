@@ -20,8 +20,14 @@ Vite + Tailwind build the production files into `dist/` (published on Vercel).
 | Project detail | `pages/project-*.html` | Full write-up for each project |
 | Certificates | `pages/certificates.html` | Filterable certificate gallery |
 | Message | `pages/message.html` | Contact form → Gmail |
+| Admin Studio | `pages/admin.html` | Private content editor (not linked anywhere) |
 
 The root `index.html` only redirects visitors to `pages/index.html` (so `/` works on Vercel).
+
+**Content lives in `data/*.json`.** The page layouts stay in HTML, but the text-heavy
+parts (hero, about, education, skills, experience, project cards, certificates,
+contact links, page titles) are rendered from the JSON files by `js/render.js` at load
+time, and bundled by Vite at build time — the deployed site is still fully static.
 
 ---
 
@@ -34,15 +40,29 @@ The root `index.html` only redirects visitors to `pages/index.html` (so `/` work
 │   ├── projects.html
 │   ├── certificates.html
 │   ├── message.html
+│   ├── admin.html             # Admin Studio (private editor)
 │   ├── project.html           # old ?id= links redirect here
 │   └── project-*.html
+├── data/                      # editable site content (JSON)
+│   ├── hero.json              # headline, roles, buttons, stats, portrait
+│   ├── about.json             # about paragraphs + education cards
+│   ├── skills.json            # skill groups
+│   ├── experience.json        # internships + society roles
+│   ├── projects.json          # project cards on the gallery page
+│   ├── certificates.json      # certificate gallery + filter categories
+│   ├── contact.json           # email, LinkedIn, GitHub, location
+│   └── meta.json              # identity, footer, page titles/descriptions
 ├── css/
-│   └── styles.css
+│   ├── styles.css
+│   └── admin.css              # Admin Studio layout chrome
 ├── js/
-│   ├── site.js                # menu, scroll, preloader (all pages)
-│   ├── home.js                # typewriter on home
-│   ├── certificates.js        # filter buttons
-│   └── contact.js             # form checks + send
+│   ├── site.js                # menu, scroll, preloader, identity binding (all pages)
+│   ├── render.js              # builds sections from data/*.json
+│   ├── home.js                # home sections + typewriter
+│   ├── projects.js            # project cards
+│   ├── certificates.js        # certificate cards + filter buttons
+│   ├── contact.js             # form checks + send
+│   └── admin.js               # Admin Studio (forms, drafts, export)
 ├── public/                    # images, PDFs, resume
 ├── vite.config.js
 ├── vercel.json
@@ -64,11 +84,53 @@ npm run preview   # preview the dist build
 
 ---
 
-## Editing content
+## Editing content — the Admin Studio
 
-Edit files inside **`pages/`**. Put new images/PDFs under `public/` and link them with a leading slash, for example `/assets/photo.png` or `/certs/file.png`.
+Open **`/pages/admin.html`** (it is not linked from the public site). The first time,
+it asks you to create a password for that browser; afterwards it unlocks with it.
 
-Contact form email is set in `js/contact.js` (`MY_EMAIL`).
+The workflow:
+
+1. **Edit** any section (Hero, About & Education, Skills, Experience, Projects,
+   Certificates, Contact, Site meta). Drafts autosave to the browser as you type,
+   so a refresh never loses work. Projects and certificates show a **live preview**
+   of the real card while you type.
+2. **Publish changes** — commits the edited `data/*.json` straight to GitHub and
+   Vercel redeploys automatically. Live in about a minute, works from a phone too.
+
+### One-time publish setup (per device)
+
+1. GitHub → **Settings → Developer settings → Personal access tokens →
+   Fine-grained tokens → Generate new token**
+2. Repository access: **Only select repositories** → `My-Portfolio`
+3. Permissions: **Contents → Read and write** (nothing else)
+4. In the Admin Studio press **⚙** (or the Publish button the first time) and paste
+   the token. It is stored only in that browser's localStorage — never in the repo.
+
+Set an expiry you're comfortable with; when the token expires, just generate a new
+one and paste it again. After publishing from another device, run `git pull` on the
+PC before editing files locally, so the local copy has the new content.
+
+### Manual fallback (no token needed)
+
+1. **Export** — *Download hero.json* (per section) or *Export JSON* for all files.
+2. **Replace** the downloaded files inside the **`data/`** folder of this project.
+3. **Commit & push** — Vercel rebuilds and the live site updates.
+
+Notes:
+
+- New images/PDFs still go under `public/` — link them with a leading slash,
+  e.g. `/assets/photo.png` or `/certs/file.png`.
+- A brand-new project card still needs its own `pages/project-<id>.html` detail page
+  (and an entry in `vite.config.js`'s `projectIds`).
+- The password gate is a convenience lock, not bank security: the editor only ever
+  changes JSON in *your* browser, and nothing goes live until you publish (or push).
+- Keep the GitHub token private — anyone with it can change this repo's contents.
+  If a device is lost, revoke the token on GitHub (Settings → Developer settings).
+- *Discard draft* (per section) or *Discard all drafts* returns to the published content.
+
+You can also edit `data/*.json` directly in a code editor — the admin panel is just a
+friendlier way to do the same thing.
 
 ---
 

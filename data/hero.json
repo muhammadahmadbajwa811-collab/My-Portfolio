@@ -1,0 +1,58 @@
+{
+  "eyebrow": "Open to opportunities",
+  "greeting": "Hi, I’m",
+  "nameLines": ["Muhammad", "Ahmad Bajwa"],
+  "roles": [
+    "Computer Science Student @ UET Lahore",
+    "Full Stack Engineer",
+    "Cybersecurity Enthusiast",
+    "C++ / C# / Node.js Developer"
+  ],
+  "intro": {
+    "before": "Building full stack products on solid fundamentals — from ERD to secure API — while leading public relations at the ",
+    "highlight": "Cyber Security Society, UET Lahore",
+    "after": "."
+  },
+  "ctas": {
+    "primary": { "label": "Explore my work", "href": "projects.html" },
+    "linkedin": {
+      "label": "LinkedIn Profile",
+      "href": "https://www.linkedin.com/in/muhammad-ahmad-bajwa-b7594b381"
+    },
+    "resume": {
+      "label": "Download CV",
+      "href": "/resume/Muhammad-Ahmad-Bajwa-CV.pdf"
+    }
+  },
+  "stats": [
+    { "value": "6", "label": "Shipped Projects" },
+    { "value": "27", "label": "Certificates & Awards" },
+    { "value": "2", "label": "Dev Internships" },
+    { "value": "2", "label": "Society Roles" }
+  ],
+  "portrait": {
+    "image": "/assets/ahmad.png",
+    "alt": "Muhammad Ahmad Bajwa portrait",
+    "location": "Lahore, Punjab, Pakistan",
+    "name": "Muhammad Ahmad Bajwa",
+    "caption": "CS-29 · UET Lahore"
+  },
+  "marquee": [
+    "C++",
+    "C#",
+    "Node.js",
+    "React",
+    "MySQL",
+    "JavaScript",
+    "Express",
+    "REST APIs",
+    "HTML5",
+    "CSS3",
+    "NoSQL",
+    "Git",
+    "DevOps",
+    "OOP",
+    "Cybersecurity",
+    "Digital Logic Design"
+  ]
+}

@@ -1,39 +1,40 @@
 ﻿/*
   ============================================
-  certificates.js — filter the certificate cards
+  certificates.js — certificate gallery
   ============================================
+  Renders cards from /data/certificates.json,
+  then wires the category filter buttons.
   Buttons have data-filter="All" / "Coursera" / etc.
   Cards have data-category="Coursera" / etc.
   ============================================
 */
 
-import './site.js'
+import "./site.js";
+import { renderCertificates, FILTER_ACTIVE, FILTER_IDLE } from "./render.js";
+import certs from "../data/certificates.json";
 
-const filterButtons = document.querySelectorAll('#cert-filters [data-filter]')
-const cards = document.querySelectorAll('.cert-card')
+renderCertificates(certs);
 
-const activeClasses =
-  'relative shrink-0 rounded-md px-3 py-2 text-[11px] font-medium transition sm:px-5 sm:py-2.5 sm:text-[13px] bg-[var(--color-royal)]/8 text-[var(--color-ink)] ring-1 ring-[var(--color-royal)]/25'
-
-const idleClasses =
-  'relative shrink-0 rounded-md px-3 py-2 text-[11px] font-medium transition sm:px-5 sm:py-2.5 sm:text-[13px] border border-[var(--color-line)] bg-white text-[var(--color-muted)]'
+const filterButtons = document.querySelectorAll("#cert-filters [data-filter]");
+const cards = document.querySelectorAll(".cert-card");
 
 function setFilter(filter) {
   // Update which button looks selected
   filterButtons.forEach(function (btn) {
-    const isActive = btn.getAttribute('data-filter') === filter
-    btn.className = isActive ? activeClasses : idleClasses
-  })
+    const isActive = btn.getAttribute("data-filter") === filter;
+    btn.className = isActive ? FILTER_ACTIVE : FILTER_IDLE;
+  });
 
   // Show or hide each card
   cards.forEach(function (card) {
-    const match = filter === 'All' || card.getAttribute('data-category') === filter
-    card.classList.toggle('hidden', !match)
-  })
+    const match =
+      filter === "All" || card.getAttribute("data-category") === filter;
+    card.classList.toggle("hidden", !match);
+  });
 }
 
 filterButtons.forEach(function (btn) {
-  btn.addEventListener('click', function () {
-    setFilter(btn.getAttribute('data-filter'))
-  })
-})
+  btn.addEventListener("click", function () {
+    setFilter(btn.getAttribute("data-filter"));
+  });
+});

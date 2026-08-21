@@ -1,0 +1,432 @@
+/*
+  ============================================
+  admin.css — layout chrome for the Admin Studio
+  ============================================
+  Reuses the portfolio design tokens defined in
+  styles.css (navy, gold, paper, glass, fonts).
+  Only admin-specific layout lives here.
+  ============================================
+*/
+
+/* ----- Top bar (deep navy, gold accent — same family as site footer) ----- */
+.admin-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1.25rem;
+  background: linear-gradient(
+    135deg,
+    var(--color-navy-deep),
+    var(--color-navy)
+  );
+  border-bottom: 2px solid var(--color-gold);
+}
+
+.admin-export-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 0.5rem;
+  background: var(--color-gold);
+  padding: 0.55rem 1rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-navy);
+  transition: background 0.2s ease;
+  cursor: pointer;
+}
+
+.admin-export-btn:hover {
+  background: var(--color-gold-deep);
+}
+
+/* ----- Shell: sidebar + editor ----- */
+.admin-shell {
+  display: grid;
+  gap: 1.25rem;
+  padding: 1.25rem;
+  max-width: 80rem;
+  margin: 0 auto;
+}
+
+@media (min-width: 1024px) {
+  .admin-shell {
+    grid-template-columns: 250px minmax(0, 1fr);
+    gap: 1.75rem;
+    padding: 1.75rem 2rem;
+  }
+
+  .admin-sidebar {
+    position: sticky;
+    top: 5.25rem;
+    align-self: start;
+  }
+}
+
+/* ----- Sidebar nav ----- */
+.admin-nav-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  border-radius: 0.5rem;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--color-muted);
+  text-align: left;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.admin-nav-btn:hover {
+  background: #ffffff;
+  color: var(--color-navy);
+}
+
+.admin-nav-btn.is-active {
+  background: color-mix(in srgb, var(--color-royal) 8%, transparent);
+  color: var(--color-navy);
+  border-color: color-mix(in srgb, var(--color-royal) 25%, transparent);
+  font-weight: 600;
+}
+
+.admin-nav-badge {
+  font-family: var(--font-mono, "IBM Plex Mono", monospace);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-gold-deep);
+}
+
+/* ----- Editor panel ----- */
+.admin-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.admin-field {
+  display: grid;
+  gap: 0.45rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  min-width: 0;
+}
+
+.admin-field > .admin-hint {
+  margin-top: -0.15rem;
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: var(--color-muted);
+}
+
+.admin-grid-2 {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .admin-grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Repeatable item cards */
+.admin-item {
+  position: relative;
+  border: 1px solid var(--color-line);
+  border-radius: 0.75rem;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 1.1rem;
+}
+
+.admin-item + .admin-item {
+  margin-top: 0.9rem;
+}
+
+.admin-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+.admin-item-title {
+  font-family: var(--font-mono, "IBM Plex Mono", monospace);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-navy);
+}
+
+.admin-icon-btn {
+  display: grid;
+  place-items: center;
+  height: 1.9rem;
+  min-width: 1.9rem;
+  padding: 0 0.4rem;
+  border-radius: 0.4rem;
+  border: 1px solid var(--color-line);
+  background: #ffffff;
+  color: var(--color-muted);
+  font-size: 0.8rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.admin-icon-btn:hover {
+  border-color: var(--color-navy);
+  color: var(--color-navy);
+}
+
+.admin-icon-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.admin-icon-btn.danger:hover {
+  border-color: #b91c1c;
+  color: #b91c1c;
+}
+
+.admin-add-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  border-radius: 0.5rem;
+  border: 1px dashed color-mix(in srgb, var(--color-navy) 40%, transparent);
+  background: rgba(255, 255, 255, 0.6);
+  padding: 0.6rem 1.1rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-navy);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.admin-add-btn:hover {
+  background: #ffffff;
+  border-style: solid;
+}
+
+/* Small helper buttons (copy / download / discard) */
+.admin-chip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-line);
+  background: #ffffff;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.admin-chip-btn:hover {
+  border-color: var(--color-navy);
+  color: var(--color-navy);
+}
+
+.admin-danger-link {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #b91c1c;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  opacity: 0.85;
+}
+
+.admin-danger-link:hover {
+  opacity: 1;
+}
+
+.admin-code {
+  font-family: var(--font-mono, "IBM Plex Mono", monospace);
+  font-size: 0.72rem;
+  background: var(--color-paper);
+  border: 1px solid var(--color-line);
+  border-radius: 0.3rem;
+  padding: 0.05rem 0.3rem;
+}
+
+/* Validation */
+.admin-error {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #b91c1c;
+}
+
+/* Live preview */
+.admin-preview {
+  border: 1px dashed color-mix(in srgb, var(--color-navy) 30%, transparent);
+  border-radius: 0.9rem;
+  padding: 1rem;
+  background: color-mix(in srgb, var(--color-paper) 60%, #ffffff);
+  margin-bottom: 1.25rem;
+}
+
+.admin-preview-label {
+  font-family: var(--font-mono, "IBM Plex Mono", monospace);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  margin-bottom: 0.75rem;
+}
+
+/* Publish setup modal */
+.admin-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  background: color-mix(in srgb, var(--color-navy-deep) 55%, transparent);
+  backdrop-filter: blur(4px);
+  overflow-y: auto;
+}
+
+.admin-modal.hidden {
+  display: none;
+}
+
+.admin-modal-card {
+  width: 100%;
+  max-width: 34rem;
+  max-height: calc(100svh - 2.5rem);
+  overflow-y: auto;
+}
+
+/* Toast */
+.admin-toast {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  z-index: 90;
+  transform: translate(-50%, 1rem);
+  border-radius: 0.6rem;
+  background: var(--color-navy);
+  border-bottom: 2px solid var(--color-gold);
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 0.7rem 1.2rem;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+  max-width: min(92vw, 30rem);
+  text-align: center;
+}
+
+.admin-toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ============================================
+   Mobile overrides — keep these LAST so they
+   win over the base rules above
+   ============================================ */
+
+/* ----- Phone / tablet layout ----- */
+@media (max-width: 1023px) {
+  .admin-topbar {
+    padding: 0.7rem 1rem;
+  }
+
+  .admin-shell {
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  /* Flatten the sidebar so its pieces can be reordered:
+     section chips first, editor next, help card last */
+  .admin-sidebar {
+    display: contents;
+  }
+
+  .admin-main {
+    order: 1;
+  }
+
+  .admin-sidebar > div {
+    order: 2;
+  }
+
+  /* Section nav becomes one swipeable row of chips */
+  #admin-nav {
+    display: flex;
+    gap: 0.4rem;
+    overflow-x: auto;
+    padding-bottom: 0.45rem;
+    margin: 0 -1rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  #admin-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .admin-nav-btn {
+    width: auto;
+    flex: 0 0 auto;
+    white-space: nowrap;
+    border: 1px solid var(--color-line);
+    background: rgba(255, 255, 255, 0.75);
+    border-radius: 9999px;
+    padding: 0.55rem 0.95rem;
+  }
+
+  .admin-nav-badge:empty {
+    display: none;
+  }
+}
+
+/* Bigger touch targets on touch screens */
+@media (pointer: coarse) {
+  .admin-icon-btn {
+    height: 2.5rem;
+    min-width: 2.5rem;
+    font-size: 0.95rem;
+  }
+
+  .admin-chip-btn {
+    padding: 0.6rem 0.95rem;
+  }
+
+  .admin-nav-btn {
+    padding-top: 0.65rem;
+    padding-bottom: 0.65rem;
+  }
+}

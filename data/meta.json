@@ -1,0 +1,24 @@
+{
+  "name": "Muhammad Ahmad Bajwa",
+  "brand": "MAB",
+  "footerTagline": "CS 29 at UET · Computer Scientist · Cybersecurity Enthusiast",
+  "copyright": "© 2026 — All rights reserved.",
+  "pages": {
+    "home": {
+      "title": "Muhammad Ahmad Bajwa — Computer Scientist & Full Stack Engineer",
+      "description": "Muhammad Ahmad Bajwa — Computer Science student at UET Lahore, Full Stack Engineer and Cybersecurity enthusiast. C++, C#, Node.js, MySQL."
+    },
+    "projects": {
+      "title": "Projects — Muhammad Ahmad Bajwa",
+      "description": "Portfolio projects by Muhammad Ahmad Bajwa: full stack apps, desktop software, games, and embedded systems."
+    },
+    "certificates": {
+      "title": "Certificates — Muhammad Ahmad Bajwa",
+      "description": "Licenses, certifications, internships and awards earned by Muhammad Ahmad Bajwa."
+    },
+    "contact": {
+      "title": "Message Me — Muhammad Ahmad Bajwa",
+      "description": "Send a message to Muhammad Ahmad Bajwa — reach out for internships, collaborations or full stack and security work."
+    }
+  }
+}

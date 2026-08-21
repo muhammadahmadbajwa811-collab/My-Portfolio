@@ -1,0 +1,64 @@
+{
+  "items": [
+    {
+      "id": "cineverdex",
+      "href": "project-cineverdex.html",
+      "title": "CineVerdex",
+      "tag": "Database Systems · Team Project",
+      "year": "2026",
+      "summary": "A movie recommendation platform that serves every user a personalised movie pick each day based on their favourite genres, wrapped in a full cinematic browsing experience.",
+      "stack": ["Node.js", "Express", "MySQL", "Vanilla JS"],
+      "more": 1
+    },
+    {
+      "id": "ambunova",
+      "href": "project-ambunova.html",
+      "title": "AmbuNova",
+      "tag": "Digital Logic Design · Team Project",
+      "year": "2026",
+      "summary": "Smart Ambulance Priority Traffic Control — an Arduino-based 4-way intersection system that grants approaching ambulances automatic green-path priority via Bluetooth or push-button override.",
+      "stack": ["Arduino Uno", "HC-05 Bluetooth", "C++", "Arduino IDE"],
+      "more": 4
+    },
+    {
+      "id": "luxe-store",
+      "href": "project-luxe-store.html",
+      "title": "LUXE STORE",
+      "tag": "CodeAlpha Internship · Full Stack E-Commerce",
+      "year": "2026",
+      "summary": "A complete professional e-commerce platform built from scratch as my CodeAlpha internship task — fully deployed and live on the internet, with a custom dark luxury theme.",
+      "stack": ["HTML5", "CSS3", "JavaScript", "Node.js"],
+      "more": 4
+    },
+    {
+      "id": "mab-cricket-zone",
+      "href": "project-mab-cricket-zone.html",
+      "title": "MAB Cricket Zone",
+      "tag": "Object-Oriented Programming",
+      "year": "2026",
+      "summary": "A Windows Forms desktop application built in C# for my Object-Oriented Programming coursework, applying core OOP design to a cricket shop management experience.",
+      "stack": ["C#", ".NET", "Windows Forms", "MySQL"],
+      "more": 1
+    },
+    {
+      "id": "spaze-maze-shooter",
+      "href": "project-spaze-maze-shooter.html",
+      "title": "Spaze Maze Shooter",
+      "tag": "Programming Fundamentals",
+      "year": "2026",
+      "summary": "A console-based 2D action maze game written in C++, combining maze navigation with real-time shooting mechanics across progressively harder levels.",
+      "stack": ["C++", "Console Graphics", "Game Logic", "Windows API"],
+      "more": 0
+    },
+    {
+      "id": "cs-department-website",
+      "href": "project-cs-department-website.html",
+      "title": "CS Department Website — UET Lahore",
+      "tag": "AICT Lab Project",
+      "year": "2026",
+      "summary": "An introductory website for the Department of Computer Science at UET Lahore, designed to highlight the vision, scope and impact of Computer Science.",
+      "stack": ["HTML5", "CSS3", "Responsive Layout"],
+      "more": 0
+    }
+  ]
+}

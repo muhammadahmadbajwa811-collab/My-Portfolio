@@ -1,0 +1,1545 @@
+/*
+  ============================================
+  admin.js — Admin Studio (private content editor)
+  ============================================
+  Loads the same /data JSON that the public site
+  renders from, lets you edit it with friendly
+  forms, autosaves drafts to localStorage, and
+  exports fresh JSON files to drop into /data.
+
+  Publishing flow:
+    edit → export JSON → replace files in /data
+    → commit & push → Vercel redeploys
+  ============================================
+*/
+
+import "../css/styles.css";
+import "../css/admin.css";
+import { buildProjectCard, buildCertCard } from "./render.js";
+
+import heroData from "../data/hero.json";
+import aboutData from "../data/about.json";
+import skillsData from "../data/skills.json";
+import experienceData from "../data/experience.json";
+import projectsData from "../data/projects.json";
+import certificatesData from "../data/certificates.json";
+import contactData from "../data/contact.json";
+import metaData from "../data/meta.json";
+
+/* ============================================
+   State
+   ============================================ */
+
+const PUBLISHED = {
+  hero: heroData,
+  about: aboutData,
+  skills: skillsData,
+  experience: experienceData,
+  projects: projectsData,
+  certificates: certificatesData,
+  contact: contactData,
+  meta: metaData,
+};
+
+const DRAFT_KEY = "mabAdmin.draft.v1";
+const PASS_KEY = "mabAdmin.passHash.v1";
+const UNLOCK_KEY = "mabAdmin.unlocked";
+
+const state = structuredClone(PUBLISHED);
+
+/* merge saved draft over published values */
+try {
+  const raw = localStorage.getItem(DRAFT_KEY);
+  if (raw) {
+    const draft = JSON.parse(raw);
+    Object.keys(PUBLISHED).forEach(function (key) {
+      if (draft && typeof draft[key] === "object" && draft[key] !== null) {
+        state[key] = draft[key];
+      }
+    });
+  }
+} catch (e) {
+  /* corrupted draft — ignore */
+}
+
+let activeSection = "hero";
+let saveTimer = null;
+
+/* ============================================
+   Small helpers
+   ============================================ */
+
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function getPath(obj, path) {
+  return path.split(".").reduce(function (o, k) {
+    return o == null ? undefined : o[k];
+  }, obj);
+}
+
+function setPath(obj, path, value) {
+  const keys = path.split(".");
+  const last = keys.pop();
+  const target = keys.reduce(function (o, k) {
+    return o[k];
+  }, obj);
+  target[last] = value;
+}
+
+function toast(message) {
+  const node = document.getElementById("admin-toast");
+  node.textContent = message;
+  node.classList.add("show");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(function () {
+    node.classList.remove("show");
+  }, 2600);
+}
+
+function saveDraft() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(function () {
+    try {
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(state));
+      const status = document.getElementById("save-status");
+      status.textContent =
+        "Draft saved · " +
+        new Date().toLocaleTimeString([], {
+          hour: "numeric",
+          minute: "2-digit",
+        });
+      status.classList.remove("hidden");
+    } catch (e) {
+      toast("Could not save the draft (storage blocked or full).");
+    }
+    refreshNavBadges();
+  }, 350);
+}
+
+function isDirty(sectionId) {
+  return (
+    JSON.stringify(state[sectionId]) !== JSON.stringify(PUBLISHED[sectionId])
+  );
+}
+
+/* ============================================
+   Section schemas
+   ============================================ */
+
+const SECTIONS = [
+  {
+    id: "hero",
+    label: "Hero",
+    file: "hero.json",
+    description:
+      "The first screen of the home page — headline, typewriter roles, intro, buttons, stats and portrait.",
+    fields: [
+      { type: "heading", label: "Badge & headline" },
+      { type: "text", path: "eyebrow", label: "Eyebrow badge", required: true },
+      {
+        type: "text",
+        path: "greeting",
+        label: "Greeting line",
+        required: true,
+      },
+      {
+        type: "lines",
+        path: "nameLines",
+        label: "Name (each row becomes one stacked line)",
+        required: true,
+      },
+      {
+        type: "lines",
+        path: "roles",
+        label: "Typewriter roles (one per row)",
+        required: true,
+      },
+      { type: "heading", label: "Intro sentence" },
+      {
+        type: "textarea",
+        path: "intro.before",
+        label: "Intro — first part",
+        required: true,
+      },
+      {
+        type: "text",
+        path: "intro.highlight",
+        label: "Intro — bold highlight",
+      },
+      {
+        type: "text",
+        path: "intro.after",
+        label: "Intro — ending (usually just a full stop)",
+      },
+      { type: "heading", label: "Hero buttons" },
+      {
+        type: "text",
+        path: "ctas.primary.label",
+        label: "Primary button label",
+        required: true,
+      },
+      {
+        type: "url",
+        path: "ctas.primary.href",
+        label: "Primary button link",
+        required: true,
+      },
+      {
+        type: "text",
+        path: "ctas.linkedin.label",
+        label: "LinkedIn button label",
+        required: true,
+      },
+      {
+        type: "url",
+        path: "ctas.linkedin.href",
+        label: "LinkedIn button link",
+        required: true,
+      },
+      {
+        type: "text",
+        path: "ctas.resume.label",
+        label: "CV button label",
+        required: true,
+      },
+      {
+        type: "url",
+        path: "ctas.resume.href",
+        label: "CV file path",
+        hint: "Put the PDF in public/resume/ and reference it like /resume/My-CV.pdf",
+        required: true,
+      },
+      {
+        type: "array",
+        path: "stats",
+        label: "Quick stats",
+        itemName: "Stat",
+        itemTitle: function (item) {
+          return item.value + " — " + item.label;
+        },
+        template: function () {
+          return { value: "0", label: "New stat" };
+        },
+        fields: [
+          { type: "text", path: "value", label: "Number", required: true },
+          { type: "text", path: "label", label: "Label", required: true },
+        ],
+        twoCol: true,
+      },
+      { type: "heading", label: "Portrait card" },
+      {
+        type: "url",
+        path: "portrait.image",
+        label: "Portrait image path",
+        hint: "Image lives in public/assets/",
+        required: true,
+      },
+      {
+        type: "text",
+        path: "portrait.alt",
+        label: "Portrait alt text",
+        required: true,
+      },
+      {
+        type: "text",
+        path: "portrait.location",
+        label: "Location line",
+        required: true,
+      },
+      {
+        type: "text",
+        path: "portrait.name",
+        label: "Name on portrait",
+        required: true,
+      },
+      {
+        type: "text",
+        path: "portrait.caption",
+        label: "Caption line",
+        required: true,
+      },
+      {
+        type: "lines",
+        path: "marquee",
+        label: "Scrolling skill ticker (one per row)",
+        required: true,
+      },
+    ],
+  },
+  {
+    id: "about",
+    label: "About & Education",
+    file: "about.json",
+    description:
+      "The “Fundamentals first” paragraphs and your education cards.",
+    fields: [
+      {
+        type: "textList",
+        path: "paragraphs",
+        label: "About paragraphs",
+        itemName: "Paragraph",
+        required: true,
+      },
+      {
+        type: "array",
+        path: "education",
+        label: "Education cards",
+        itemName: "Education",
+        itemTitle: function (item) {
+          return item.degree || "New entry";
+        },
+        template: function () {
+          return {
+            degree: "",
+            school: "",
+            score: "",
+            period: "",
+            logo: "/assets/",
+            logoAlt: "",
+            details: "",
+          };
+        },
+        fields: [
+          {
+            type: "text",
+            path: "degree",
+            label: "Degree / level",
+            required: true,
+          },
+          { type: "text", path: "school", label: "Institute", required: true },
+          {
+            type: "text",
+            path: "score",
+            label: "Score (e.g. GPA 3.78 or A+)",
+            required: true,
+          },
+          {
+            type: "text",
+            path: "period",
+            label: "Period (e.g. 2025 — Present)",
+            required: true,
+          },
+          {
+            type: "url",
+            path: "logo",
+            label: "Logo path",
+            hint: "Image in public/assets/",
+            required: true,
+          },
+          { type: "text", path: "logoAlt", label: "Logo alt text" },
+          {
+            type: "textarea",
+            path: "details",
+            label: "Details",
+            required: true,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "skills",
+    label: "Skills",
+    file: "skills.json",
+    description:
+      "Skill groups on the home page. Group counters update automatically from the number of rows.",
+    fields: [
+      {
+        type: "array",
+        path: "groups",
+        label: "Skill groups",
+        itemName: "Group",
+        itemTitle: function (item) {
+          return item.title + " (" + item.items.length + ")";
+        },
+        template: function () {
+          return { title: "New group", items: [] };
+        },
+        fields: [
+          { type: "text", path: "title", label: "Group title", required: true },
+          {
+            type: "lines",
+            path: "items",
+            label: "Skills (one per row)",
+            required: true,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "experience",
+    label: "Experience",
+    file: "experience.json",
+    description:
+      "Internships and society roles shown on the home page timeline.",
+    fields: [
+      {
+        type: "array",
+        path: "items",
+        label: "Experience entries",
+        itemName: "Entry",
+        itemTitle: function (item) {
+          return item.role + " · " + item.company;
+        },
+        template: function () {
+          return {
+            role: "",
+            company: "",
+            type: "Internship · Remote",
+            period: "",
+            logo: "/assets/",
+            logoAlt: "",
+            bullets: [],
+          };
+        },
+        fields: [
+          { type: "text", path: "role", label: "Role", required: true },
+          {
+            type: "text",
+            path: "company",
+            label: "Company / society",
+            required: true,
+          },
+          {
+            type: "text",
+            path: "type",
+            label: "Type line (e.g. Internship · Remote)",
+            required: true,
+          },
+          {
+            type: "text",
+            path: "period",
+            label: "Period (e.g. Apr 2026)",
+            required: true,
+          },
+          {
+            type: "url",
+            path: "logo",
+            label: "Logo path",
+            hint: "Image in public/assets/",
+            required: true,
+          },
+          { type: "text", path: "logoAlt", label: "Logo alt text" },
+          {
+            type: "lines",
+            path: "bullets",
+            label: "Bullet points (one per row)",
+            required: true,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "projects",
+    label: "Projects",
+    file: "projects.json",
+    description:
+      "Cards on the projects page. A new detail page still needs its own HTML file — this list controls the gallery.",
+    preview: "project",
+    fields: [
+      {
+        type: "array",
+        path: "items",
+        label: "Project cards",
+        itemName: "Project",
+        itemTitle: function (item) {
+          return item.title || "New project";
+        },
+        template: function () {
+          return {
+            id: "new-project",
+            href: "project-new-project.html",
+            title: "",
+            tag: "",
+            year: String(new Date().getFullYear()),
+            summary: "",
+            stack: [],
+            more: 0,
+          };
+        },
+        fields: [
+          { type: "text", path: "title", label: "Title", required: true },
+          {
+            type: "text",
+            path: "tag",
+            label: "Top tag (e.g. Database Systems · Team Project)",
+            required: true,
+          },
+          { type: "text", path: "year", label: "Year", required: true },
+          {
+            type: "url",
+            path: "href",
+            label: "Detail page",
+            hint: "e.g. project-cineverdex.html",
+            required: true,
+          },
+          {
+            type: "textarea",
+            path: "summary",
+            label: "Summary",
+            required: true,
+          },
+          {
+            type: "lines",
+            path: "stack",
+            label: "Tech chips (one per row)",
+            required: true,
+          },
+          {
+            type: "number",
+            path: "more",
+            label: "Extra “+N” chip",
+            hint: "Shows “+N” after the chips. Use 0 to hide it.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "certificates",
+    label: "Certificates",
+    file: "certificates.json",
+    description:
+      "The full certificate gallery. Filter counts update automatically from the categories.",
+    preview: "cert",
+    fields: [
+      {
+        type: "lines",
+        path: "categories",
+        label: "Filter categories (one per row, order = button order)",
+        required: true,
+      },
+      {
+        type: "array",
+        path: "items",
+        label: "Certificates",
+        itemName: "Certificate",
+        itemTitle: function (item) {
+          return item.title || "New certificate";
+        },
+        template: function () {
+          return {
+            category: state.certificates.categories[0] || "",
+            title: "",
+            issuer: "",
+            issuerSub: "",
+            issued: "Issued " + new Date().getFullYear(),
+            description: "",
+            image: "/certs/",
+            imgAlt: "",
+            logo: "",
+            logoAlt: "",
+            credentialId: "",
+            credentialUrl: "",
+          };
+        },
+        fields: [
+          {
+            type: "select",
+            path: "category",
+            label: "Category",
+            options: function () {
+              return state.certificates.categories;
+            },
+            required: true,
+          },
+          { type: "text", path: "title", label: "Title", required: true },
+          { type: "text", path: "issuer", label: "Issuer", required: true },
+          {
+            type: "text",
+            path: "issuerSub",
+            label: "Issuer detail (shown after a ·)",
+          },
+          {
+            type: "text",
+            path: "issued",
+            label: "Issued line (e.g. Issued Jul 14, 2026)",
+            required: true,
+          },
+          {
+            type: "textarea",
+            path: "description",
+            label: "Description",
+            required: true,
+          },
+          {
+            type: "url",
+            path: "image",
+            label: "Certificate image path",
+            hint: "Image in public/certs/",
+            required: true,
+          },
+          { type: "text", path: "imgAlt", label: "Image alt text" },
+          {
+            type: "url",
+            path: "logo",
+            label: "Issuer logo path",
+            hint: "Leave empty to show the gold award badge instead",
+          },
+          { type: "text", path: "logoAlt", label: "Logo alt text" },
+          {
+            type: "text",
+            path: "credentialId",
+            label: "Credential ID (optional)",
+          },
+          {
+            type: "url",
+            path: "credentialUrl",
+            label: "Credential link",
+            hint: "Point it at the certificate image to show “View certificate”",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "contact",
+    label: "Contact",
+    file: "contact.json",
+    description:
+      "Email, profile links and location used across the site — header, footer, contact CTA and the message form.",
+    fields: [
+      { type: "text", path: "email", label: "Email address", required: true },
+      {
+        type: "url",
+        path: "linkedin",
+        label: "LinkedIn profile URL",
+        required: true,
+      },
+      {
+        type: "url",
+        path: "github",
+        label: "GitHub profile URL",
+        required: true,
+      },
+      { type: "text", path: "location", label: "Location", required: true },
+    ],
+  },
+  {
+    id: "meta",
+    label: "Site meta",
+    file: "meta.json",
+    description:
+      "Identity, footer text, and browser-tab titles and descriptions.",
+    fields: [
+      { type: "text", path: "name", label: "Full name", required: true },
+      { type: "text", path: "brand", label: "Brand initials", required: true },
+      {
+        type: "text",
+        path: "footerTagline",
+        label: "Footer tagline",
+        required: true,
+      },
+      {
+        type: "text",
+        path: "copyright",
+        label: "Copyright line",
+        required: true,
+      },
+      { type: "heading", label: "Home page" },
+      {
+        type: "text",
+        path: "pages.home.title",
+        label: "Browser title",
+        required: true,
+      },
+      {
+        type: "textarea",
+        path: "pages.home.description",
+        label: "Search description",
+        required: true,
+      },
+      { type: "heading", label: "Projects page" },
+      {
+        type: "text",
+        path: "pages.projects.title",
+        label: "Browser title",
+        required: true,
+      },
+      {
+        type: "textarea",
+        path: "pages.projects.description",
+        label: "Search description",
+        required: true,
+      },
+      { type: "heading", label: "Certificates page" },
+      {
+        type: "text",
+        path: "pages.certificates.title",
+        label: "Browser title",
+        required: true,
+      },
+      {
+        type: "textarea",
+        path: "pages.certificates.description",
+        label: "Search description",
+        required: true,
+      },
+      { type: "heading", label: "Contact page" },
+      {
+        type: "text",
+        path: "pages.contact.title",
+        label: "Browser title",
+        required: true,
+      },
+      {
+        type: "textarea",
+        path: "pages.contact.description",
+        label: "Search description",
+        required: true,
+      },
+    ],
+  },
+];
+
+/* ============================================
+   Field builders
+   ============================================ */
+
+function fieldLabelNode(field) {
+  const wrap = el("label", "admin-field");
+  wrap.appendChild(el("span", null, field.label));
+  if (field.hint) wrap.appendChild(el("span", "admin-hint", field.hint));
+  return wrap;
+}
+
+function attachError(wrap) {
+  const err = el("p", "admin-error hidden");
+  wrap.appendChild(err);
+  return err;
+}
+
+/*
+  Builds one input/textarea/select bound to root[basePath + field.path].
+  Registers a validator on the element for export-time checks.
+*/
+function buildInput(field, root, basePath, onChange) {
+  const fullPath = basePath ? basePath + "." + field.path : field.path;
+  const wrap = fieldLabelNode(field);
+  let input;
+
+  if (field.type === "textarea") {
+    input = el("textarea", "field-input min-h-24");
+  } else if (field.type === "select") {
+    input = el("select", "field-input");
+    field.options().forEach(function (option) {
+      const opt = el("option", null, option);
+      opt.value = option;
+      input.appendChild(opt);
+    });
+  } else if (field.type === "lines" || field.type === "textList") {
+    /* handled elsewhere */
+  } else {
+    input = el("input", "field-input");
+    input.type = field.type === "number" ? "number" : "text";
+    if (field.type === "number") input.min = "0";
+  }
+
+  if (field.type === "lines") {
+    input = el("textarea", "field-input min-h-24 font-mono !text-[13px]");
+    const value = getPath(root, fullPath) || [];
+    input.value = value.join("\n");
+    input.addEventListener("input", function () {
+      const list = input.value
+        .split("\n")
+        .map(function (line) {
+          return line.trim();
+        })
+        .filter(Boolean);
+      setPath(root, fullPath, list);
+      if (onChange) onChange();
+      clearFieldError(input);
+      saveDraft();
+    });
+  } else {
+    const current = getPath(root, fullPath);
+    input.value = current === undefined || current === null ? "" : current;
+    input.addEventListener("input", function () {
+      let value = input.value;
+      if (field.type === "number") value = Math.max(0, Number(value) || 0);
+      setPath(root, fullPath, value);
+      if (onChange) onChange();
+      clearFieldError(input);
+      saveDraft();
+    });
+    if (field.type === "select") {
+      input.addEventListener("change", function () {
+        setPath(root, fullPath, input.value);
+        if (onChange) onChange();
+        saveDraft();
+      });
+    }
+  }
+
+  wrap.appendChild(input);
+  const err = attachError(wrap);
+
+  input._validate = function () {
+    const value = getPath(root, fullPath);
+    let message = "";
+    if (field.required) {
+      const empty = Array.isArray(value)
+        ? value.length === 0
+        : String(value == null ? "" : value).trim() === "";
+      if (empty) message = "This field is required.";
+    }
+    if (!message && field.type === "url") {
+      const text = String(value || "").trim();
+      if (text && !/^(https?:\/\/|\/|[a-z0-9-]+\.html)/i.test(text)) {
+        message =
+          "Use a full URL (https://…), a /path, or a page like project-x.html";
+      }
+    }
+    err.textContent = message;
+    err.classList.toggle("hidden", !message);
+    input.classList.toggle("field-input-error", Boolean(message));
+    return !message;
+  };
+  input._focusable = input;
+
+  return { wrap: wrap, input: input };
+}
+
+function clearFieldError(input) {
+  input.classList.remove("field-input-error");
+  const err = input.parentElement.querySelector(".admin-error");
+  if (err) {
+    err.textContent = "";
+    err.classList.add("hidden");
+  }
+}
+
+/* ============================================
+   Section rendering
+   ============================================ */
+
+const validators = [];
+
+function renderSection(sectionId) {
+  activeSection = sectionId;
+  const section = SECTIONS.find(function (s) {
+    return s.id === sectionId;
+  });
+  const panel = document.getElementById("admin-panel");
+  panel.replaceChildren();
+  validators.length = 0;
+
+  /* nav highlight */
+  document
+    .querySelectorAll("#admin-nav .admin-nav-btn")
+    .forEach(function (btn) {
+      btn.classList.toggle("is-active", btn.dataset.section === sectionId);
+    });
+
+  /* header */
+  const head = el("div", "admin-section-head");
+  const headText = el("div");
+  const eyebrow = el("span", "eyebrow");
+  eyebrow.appendChild(el("span", "eyebrow-dot"));
+  eyebrow.appendChild(document.createTextNode(section.file));
+  headText.appendChild(eyebrow);
+  headText.appendChild(
+    el("h1", "heading-xl mt-4 text-3xl sm:text-4xl", section.label),
+  );
+  const rule = el("span", "gold-rule");
+  rule.setAttribute("aria-hidden", "true");
+  headText.appendChild(rule);
+  headText.appendChild(
+    el(
+      "p",
+      "mt-3 max-w-2xl text-sm text-[var(--color-ink-soft)] sm:text-base",
+      section.description,
+    ),
+  );
+  head.appendChild(headText);
+
+  const actions = el("div", "admin-actions");
+  const download = el(
+    "button",
+    "btn-primary !px-5 !py-2.5 text-sm",
+    "Download " + section.file,
+  );
+  download.type = "button";
+  download.addEventListener("click", function () {
+    exportSection(section);
+  });
+  const copy = el("button", "admin-chip-btn", "Copy JSON");
+  copy.type = "button";
+  copy.addEventListener("click", function () {
+    navigator.clipboard
+      .writeText(JSON.stringify(state[section.id], null, 2))
+      .then(function () {
+        toast(section.file + " copied to clipboard");
+      })
+      .catch(function () {
+        toast("Clipboard is blocked in this browser");
+      });
+  });
+  const discard = el("button", "admin-chip-btn", "Discard draft");
+  discard.type = "button";
+  discard.addEventListener("click", function () {
+    if (!isDirty(section.id)) {
+      toast("No draft changes in this section");
+      return;
+    }
+    state[section.id] = structuredClone(PUBLISHED[section.id]);
+    saveDraft();
+    renderSection(section.id);
+    toast("Draft discarded — back to the published " + section.file);
+  });
+  actions.appendChild(download);
+  actions.appendChild(copy);
+  actions.appendChild(discard);
+  head.appendChild(actions);
+  panel.appendChild(head);
+
+  /* live preview slot */
+  let previewBody = null;
+  if (section.preview) {
+    const preview = el("div", "admin-preview");
+    preview.appendChild(
+      el(
+        "p",
+        "admin-preview-label",
+        "Live preview — click into a card below to see it here",
+      ),
+    );
+    previewBody = el("div", "mx-auto max-w-md");
+    preview.appendChild(previewBody);
+    panel.appendChild(preview);
+  }
+
+  function showPreview(item) {
+    if (!previewBody) return;
+    previewBody.replaceChildren();
+    try {
+      previewBody.appendChild(
+        section.preview === "project"
+          ? buildProjectCard(item)
+          : buildCertCard(item),
+      );
+    } catch (e) {
+      previewBody.appendChild(
+        el("p", "admin-hint", "Preview unavailable for this item."),
+      );
+    }
+  }
+
+  /* form */
+  const form = el("div", "glass rounded-xl p-5 sm:p-7");
+  const grid = el("div", "grid gap-5");
+  form.appendChild(grid);
+
+  section.fields.forEach(function (field) {
+    if (field.type === "heading") {
+      const sub = el("div", "mt-2");
+      sub.appendChild(el("p", "admin-item-title", field.label));
+      const smallRule = el("span", "gold-rule gold-rule-sm");
+      smallRule.setAttribute("aria-hidden", "true");
+      sub.appendChild(smallRule);
+      grid.appendChild(sub);
+      return;
+    }
+
+    if (field.type === "array" || field.type === "textList") {
+      grid.appendChild(buildArrayEditor(field, section, showPreview));
+      return;
+    }
+
+    const built = buildInput(field, state[section.id], "", null);
+    validators.push(built.input);
+    grid.appendChild(built.wrap);
+  });
+
+  panel.appendChild(form);
+
+  /* initial preview: first item */
+  if (previewBody) {
+    const listField = section.fields.find(function (f) {
+      return f.type === "array";
+    });
+    const items = getPath(state[section.id], listField.path);
+    if (items && items.length) showPreview(items[0]);
+  }
+}
+
+/*
+  Repeatable editor for arrays of objects (array) and
+  arrays of paragraph strings (textList).
+*/
+function buildArrayEditor(field, section, showPreview) {
+  const container = el("div");
+  container.appendChild(el("p", "admin-item-title", field.label));
+  const listWrap = el("div", "mt-3");
+  container.appendChild(listWrap);
+
+  const root = state[section.id];
+
+  function items() {
+    return getPath(root, field.path);
+  }
+
+  function rebuild() {
+    listWrap.replaceChildren();
+    /* drop stale validators that belonged to this list */
+    for (let i = validators.length - 1; i >= 0; i--) {
+      if (validators[i]._listOwner === field) validators.splice(i, 1);
+    }
+
+    items().forEach(function (item, index) {
+      const card = el("div", "admin-item");
+
+      const headRow = el("div", "admin-item-head");
+      const title = el(
+        "span",
+        "admin-item-title",
+        field.type === "textList"
+          ? field.itemName + " " + (index + 1)
+          : field.itemTitle(item) || field.itemName + " " + (index + 1),
+      );
+      headRow.appendChild(title);
+
+      const controls = el("div", "flex items-center gap-1.5");
+      const up = el("button", "admin-icon-btn", "↑");
+      up.type = "button";
+      up.title = "Move up";
+      up.disabled = index === 0;
+      up.addEventListener("click", function () {
+        const list = items();
+        [list[index - 1], list[index]] = [list[index], list[index - 1]];
+        saveDraft();
+        rebuild();
+      });
+      const down = el("button", "admin-icon-btn", "↓");
+      down.type = "button";
+      down.title = "Move down";
+      down.disabled = index === items().length - 1;
+      down.addEventListener("click", function () {
+        const list = items();
+        [list[index], list[index + 1]] = [list[index + 1], list[index]];
+        saveDraft();
+        rebuild();
+      });
+      const dupe = el("button", "admin-icon-btn", "⧉");
+      dupe.type = "button";
+      dupe.title = "Duplicate";
+      dupe.addEventListener("click", function () {
+        items().splice(index + 1, 0, structuredClone(item));
+        saveDraft();
+        rebuild();
+      });
+      const remove = el("button", "admin-icon-btn danger", "✕");
+      remove.type = "button";
+      remove.title = "Delete";
+      remove.addEventListener("click", function () {
+        if (
+          !confirm(
+            "Delete this " +
+              field.itemName.toLowerCase() +
+              "? You can rebuild it, but the text will be gone.",
+          )
+        ) {
+          return;
+        }
+        items().splice(index, 1);
+        saveDraft();
+        rebuild();
+      });
+      controls.appendChild(up);
+      controls.appendChild(down);
+      controls.appendChild(dupe);
+      controls.appendChild(remove);
+      headRow.appendChild(controls);
+      card.appendChild(headRow);
+
+      if (field.type === "textList") {
+        /* one textarea bound to a string in the array */
+        const input = el("textarea", "field-input min-h-28");
+        input.value = item;
+        input.addEventListener("input", function () {
+          items()[index] = input.value;
+          clearFieldError(input);
+          saveDraft();
+        });
+        card.appendChild(input);
+        const err = attachError(card);
+        input._validate = function () {
+          const bad = field.required && !items()[index].trim();
+          err.textContent = bad
+            ? "This paragraph is empty — write something or delete it."
+            : "";
+          err.classList.toggle("hidden", !bad);
+          input.classList.toggle("field-input-error", bad);
+          return !bad;
+        };
+        input._listOwner = field;
+        validators.push(input);
+      } else {
+        const inner = el("div", field.twoCol ? "admin-grid-2" : "grid gap-4");
+        field.fields.forEach(function (sub) {
+          const built = buildInput(
+            sub,
+            items()[index],
+            sub.path ? "" : "",
+            function () {
+              title.textContent =
+                field.itemTitle(items()[index]) ||
+                field.itemName + " " + (index + 1);
+              if (showPreview) showPreview(items()[index]);
+            },
+          );
+          built.input._listOwner = field;
+          validators.push(built.input);
+          inner.appendChild(built.wrap);
+        });
+        card.appendChild(inner);
+        if (showPreview) {
+          card.addEventListener("focusin", function () {
+            showPreview(items()[index]);
+          });
+        }
+      }
+
+      listWrap.appendChild(card);
+    });
+
+    const add = el(
+      "button",
+      "admin-add-btn",
+      "+ Add " + field.itemName.toLowerCase(),
+    );
+    add.type = "button";
+    add.addEventListener("click", function () {
+      items().push(field.type === "textList" ? "" : field.template());
+      saveDraft();
+      rebuild();
+    });
+    listWrap.appendChild(add);
+  }
+
+  rebuild();
+  return container;
+}
+
+/* ============================================
+   Export
+   ============================================ */
+
+function validateSection() {
+  let firstBad = null;
+  let ok = true;
+  validators.forEach(function (input) {
+    if (!input._validate()) {
+      ok = false;
+      if (!firstBad) firstBad = input;
+    }
+  });
+  if (firstBad) {
+    firstBad.scrollIntoView({ behavior: "smooth", block: "center" });
+    firstBad.focus({ preventScroll: true });
+  }
+  return ok;
+}
+
+function downloadJson(filename, data) {
+  const blob = new Blob([JSON.stringify(data, null, 2) + "\n"], {
+    type: "application/json",
+  });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(function () {
+    URL.revokeObjectURL(url);
+  }, 4000);
+}
+
+function exportSection(section) {
+  if (!validateSection()) {
+    toast("Fix the highlighted fields first");
+    return;
+  }
+  downloadJson(section.file, state[section.id]);
+  toast(section.file + " downloaded — replace it inside data/ and push");
+}
+
+function exportAll() {
+  if (!validateSection()) {
+    toast("Fix the highlighted fields in this section first");
+    return;
+  }
+  SECTIONS.forEach(function (section, index) {
+    setTimeout(function () {
+      downloadJson(section.file, state[section.id]);
+    }, index * 350);
+  });
+  toast("Downloading all 8 JSON files — replace the data/ folder and push");
+}
+
+/* ============================================
+   Publish straight to GitHub
+   ============================================
+   Uses the GitHub Git Data API with a fine-grained
+   personal access token (Contents: read & write on
+   this repo only). The token lives in localStorage
+   of this browser — it is never part of the site.
+   One publish = one commit → Vercel redeploys.
+   ============================================ */
+
+const PUBLISH_KEY = "mabAdmin.publish.v1";
+
+const PUBLISH_DEFAULTS = {
+  owner: "muhammadahmadbajwa811-collab",
+  repo: "My-Portfolio",
+  branch: "main",
+};
+
+function getPublishConfig() {
+  try {
+    const raw = localStorage.getItem(PUBLISH_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+function openPublishModal(message) {
+  const cfg = getPublishConfig() || PUBLISH_DEFAULTS;
+  document.getElementById("publish-token").value = (cfg && cfg.token) || "";
+  document.getElementById("publish-owner").value =
+    cfg.owner || PUBLISH_DEFAULTS.owner;
+  document.getElementById("publish-repo").value =
+    cfg.repo || PUBLISH_DEFAULTS.repo;
+  document.getElementById("publish-branch").value =
+    cfg.branch || PUBLISH_DEFAULTS.branch;
+  const error = document.getElementById("publish-error");
+  error.textContent = message || "";
+  error.classList.toggle("hidden", !message);
+  document.getElementById("publish-modal").classList.remove("hidden");
+}
+
+function closePublishModal() {
+  document.getElementById("publish-modal").classList.add("hidden");
+}
+
+async function githubRequest(cfg, method, path, body) {
+  const response = await fetch("https://api.github.com" + path, {
+    method: method,
+    headers: {
+      Authorization: "Bearer " + cfg.token,
+      Accept: "application/vnd.github+json",
+      "X-GitHub-Api-Version": "2022-11-28",
+      "Content-Type": "application/json",
+    },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  if (!response.ok) {
+    const detail = await response.json().catch(function () {
+      return {};
+    });
+    const err = new Error(detail.message || "GitHub error " + response.status);
+    err.status = response.status;
+    throw err;
+  }
+  return response.json();
+}
+
+async function publishToGitHub() {
+  const cfg = getPublishConfig();
+  if (!cfg || !cfg.token) {
+    openPublishModal();
+    return;
+  }
+
+  const dirty = SECTIONS.filter(function (section) {
+    return isDirty(section.id);
+  });
+  if (dirty.length === 0) {
+    toast("Nothing to publish — no changes since the last publish");
+    return;
+  }
+  if (!validateSection()) {
+    toast("Fix the highlighted fields first");
+    return;
+  }
+
+  const files = dirty
+    .map(function (section) {
+      return section.file;
+    })
+    .join(", ");
+  if (
+    !confirm(
+      "Publish " +
+        files +
+        " to GitHub (" +
+        cfg.owner +
+        "/" +
+        cfg.repo +
+        " on " +
+        cfg.branch +
+        ")?\n\nVercel will redeploy the live site automatically.",
+    )
+  ) {
+    return;
+  }
+
+  const btn = document.getElementById("publish-btn");
+  btn.disabled = true;
+  btn.textContent = "Publishing…";
+
+  const base = "/repos/" + cfg.owner + "/" + cfg.repo;
+  try {
+    /* one clean commit via the Git Data API */
+    const ref = await githubRequest(
+      cfg,
+      "GET",
+      base + "/git/ref/heads/" + cfg.branch,
+    );
+    const parentSha = ref.object.sha;
+    const parent = await githubRequest(
+      cfg,
+      "GET",
+      base + "/git/commits/" + parentSha,
+    );
+
+    const tree = await githubRequest(cfg, "POST", base + "/git/trees", {
+      base_tree: parent.tree.sha,
+      tree: dirty.map(function (section) {
+        return {
+          path: "data/" + section.file,
+          mode: "100644",
+          type: "blob",
+          content: JSON.stringify(state[section.id], null, 2) + "\n",
+        };
+      }),
+    });
+
+    const commit = await githubRequest(cfg, "POST", base + "/git/commits", {
+      message:
+        "Update site content via Admin Studio (" +
+        dirty
+          .map(function (section) {
+            return section.id;
+          })
+          .join(", ") +
+        ")",
+      tree: tree.sha,
+      parents: [parentSha],
+    });
+
+    await githubRequest(cfg, "PATCH", base + "/git/refs/heads/" + cfg.branch, {
+      sha: commit.sha,
+    });
+
+    /* the edited content is now the published content */
+    dirty.forEach(function (section) {
+      PUBLISHED[section.id] = structuredClone(state[section.id]);
+    });
+    refreshNavBadges();
+    toast(
+      "Published! Vercel is deploying — the live site updates in about a minute.",
+    );
+  } catch (err) {
+    if (err.status === 401) {
+      openPublishModal(
+        "GitHub rejected the token (expired or wrong). Create a new one and save again.",
+      );
+    } else if (err.status === 404) {
+      openPublishModal(
+        "Repo or branch not found — check owner, repo and branch, and that the token can access this repo.",
+      );
+    } else {
+      toast("Publish failed: " + err.message);
+    }
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Publish changes";
+  }
+}
+
+function initPublish() {
+  document
+    .getElementById("publish-btn")
+    .addEventListener("click", publishToGitHub);
+  document
+    .getElementById("publish-settings")
+    .addEventListener("click", function () {
+      openPublishModal();
+    });
+  document
+    .getElementById("publish-modal-close")
+    .addEventListener("click", closePublishModal);
+  document
+    .getElementById("publish-modal")
+    .addEventListener("click", function (event) {
+      if (event.target === event.currentTarget) closePublishModal();
+    });
+
+  document
+    .getElementById("publish-form")
+    .addEventListener("submit", function (event) {
+      event.preventDefault();
+      const error = document.getElementById("publish-error");
+      const cfg = {
+        token: document.getElementById("publish-token").value.trim(),
+        owner: document.getElementById("publish-owner").value.trim(),
+        repo: document.getElementById("publish-repo").value.trim(),
+        branch:
+          document.getElementById("publish-branch").value.trim() || "main",
+      };
+      if (!cfg.token || !cfg.owner || !cfg.repo) {
+        error.textContent = "Token, owner and repo are all required.";
+        error.classList.remove("hidden");
+        return;
+      }
+      localStorage.setItem(PUBLISH_KEY, JSON.stringify(cfg));
+      closePublishModal();
+      toast("Publish settings saved — press “Publish changes” when ready");
+    });
+
+  document
+    .getElementById("publish-forget")
+    .addEventListener("click", function () {
+      localStorage.removeItem(PUBLISH_KEY);
+      document.getElementById("publish-token").value = "";
+      toast("Token removed from this device");
+    });
+}
+
+/* ============================================
+   Sidebar
+   ============================================ */
+
+function refreshNavBadges() {
+  document
+    .querySelectorAll("#admin-nav .admin-nav-btn")
+    .forEach(function (btn) {
+      const badge = btn.querySelector(".admin-nav-badge");
+      badge.textContent = isDirty(btn.dataset.section) ? "edited" : "";
+    });
+}
+
+function buildNav() {
+  const nav = document.getElementById("admin-nav");
+  nav.replaceChildren();
+  SECTIONS.forEach(function (section) {
+    const btn = el("button", "admin-nav-btn");
+    btn.type = "button";
+    btn.dataset.section = section.id;
+    btn.appendChild(el("span", null, section.label));
+    btn.appendChild(el("span", "admin-nav-badge"));
+    btn.addEventListener("click", function () {
+      renderSection(section.id);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    nav.appendChild(btn);
+  });
+  refreshNavBadges();
+}
+
+/* ============================================
+   Password gate
+   ============================================ */
+
+async function sha256(text) {
+  const bytes = new TextEncoder().encode(text);
+  const digest = await crypto.subtle.digest("SHA-256", bytes);
+  return Array.from(new Uint8Array(digest))
+    .map(function (b) {
+      return b.toString(16).padStart(2, "0");
+    })
+    .join("");
+}
+
+function openStudio() {
+  document.getElementById("admin-lock").classList.add("hidden");
+  document.getElementById("admin-app").classList.remove("hidden");
+  buildNav();
+  renderSection(activeSection);
+}
+
+function initGate() {
+  const stored = localStorage.getItem(PASS_KEY);
+  const form = document.getElementById("lock-form");
+  const password = document.getElementById("lock-password");
+  const error = document.getElementById("lock-error");
+
+  if (sessionStorage.getItem(UNLOCK_KEY) === "1") {
+    openStudio();
+    return;
+  }
+
+  if (!stored) {
+    document.getElementById("lock-title").textContent = "Set up your studio";
+    document.getElementById("lock-copy").textContent =
+      "First time here on this browser — create an admin password (at least 6 characters). It is stored only on this device.";
+    document.getElementById("lock-label").textContent = "Create a password";
+    document.getElementById("lock-submit-label").textContent =
+      "Create & open studio";
+    password.autocomplete = "new-password";
+  }
+
+  form.addEventListener("submit", async function (event) {
+    event.preventDefault();
+    error.classList.add("hidden");
+    const value = password.value;
+
+    if (!localStorage.getItem(PASS_KEY)) {
+      if (value.length < 6) {
+        error.textContent = "Use at least 6 characters.";
+        error.classList.remove("hidden");
+        return;
+      }
+      localStorage.setItem(PASS_KEY, await sha256(value));
+      sessionStorage.setItem(UNLOCK_KEY, "1");
+      openStudio();
+      return;
+    }
+
+    if ((await sha256(value)) === localStorage.getItem(PASS_KEY)) {
+      sessionStorage.setItem(UNLOCK_KEY, "1");
+      openStudio();
+    } else {
+      error.textContent = "Wrong password — try again.";
+      error.classList.remove("hidden");
+      password.select();
+    }
+  });
+}
+
+/* ============================================
+   Boot
+   ============================================ */
+
+document.getElementById("export-all").addEventListener("click", exportAll);
+
+initPublish();
+
+document.getElementById("discard-all").addEventListener("click", function () {
+  if (
+    !confirm(
+      "Throw away ALL draft changes and go back to the published content?",
+    )
+  )
+    return;
+  Object.keys(PUBLISHED).forEach(function (key) {
+    state[key] = structuredClone(PUBLISHED[key]);
+  });
+  localStorage.removeItem(DRAFT_KEY);
+  renderSection(activeSection);
+  refreshNavBadges();
+  toast("All drafts discarded");
+});
+
+initGate();
