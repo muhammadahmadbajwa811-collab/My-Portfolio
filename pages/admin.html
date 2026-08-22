@@ -8,7 +8,8 @@
   Portfolio — Muhammad Ahmad Bajwa
 
   Not linked from the public site. Edit content,
-  then export the JSON files into /data and push.
+  then press Publish changes — it commits the
+  data/*.json files and Vercel redeploys.
   ============================================
 -->
 
@@ -173,13 +174,14 @@
                 files inside <code class="admin-code">data/</code>, then push
               </li>
             </ol>
-            <button
-              type="button"
-              id="discard-all"
-              class="admin-danger-link mt-3"
-            >
-              Discard all drafts
-            </button>
+            <div class="mt-3 grid justify-items-start gap-2">
+              <button type="button" id="refresh-remote" class="admin-chip-btn">
+                Refresh from GitHub
+              </button>
+              <button type="button" id="discard-all" class="admin-danger-link">
+                Discard all drafts
+              </button>
+            </div>
           </div>
         </aside>
 
@@ -279,6 +281,58 @@
             </button>
           </div>
         </form>
+      </div>
+    </div>
+
+    <!-- ========== PUBLISH CONFLICT MODAL ========== -->
+    <div id="conflict-modal" class="admin-modal hidden">
+      <div class="admin-modal-card glass rounded-xl p-6 sm:p-8">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <h2 class="heading-md text-xl sm:text-2xl">
+              GitHub has newer content
+            </h2>
+            <span class="gold-rule gold-rule-sm" aria-hidden="true"></span>
+          </div>
+          <button
+            type="button"
+            id="conflict-close"
+            class="admin-icon-btn"
+            aria-label="Close"
+          >
+            &#10005;
+          </button>
+        </div>
+        <p class="mt-3 text-sm leading-relaxed text-[var(--color-ink-soft)]">
+          These files changed in the repo after this editor loaded them — most
+          likely you published from another device. Publishing your draft now
+          would silently overwrite that newer content.
+        </p>
+        <ul
+          id="conflict-list"
+          class="mt-4 grid gap-1.5 rounded-xl border border-[var(--color-line)] bg-white/70 p-4 font-mono text-xs text-[var(--color-ink-soft)]"
+        ></ul>
+        <div class="mt-5 flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            id="conflict-reload"
+            class="btn-primary !px-5 !py-2.5 text-sm"
+          >
+            Load GitHub&rsquo;s version
+          </button>
+          <button type="button" id="conflict-overwrite" class="admin-chip-btn">
+            Publish mine anyway
+          </button>
+          <button type="button" id="conflict-cancel" class="admin-danger-link">
+            Cancel
+          </button>
+        </div>
+        <p class="mt-4 text-xs leading-relaxed text-[var(--color-ink-soft)]">
+          <strong>Load GitHub&rsquo;s version</strong> throws away your draft
+          for the files above and keeps the newer content.
+          <strong>Publish mine anyway</strong> replaces the newer content with
+          your draft.
+        </p>
       </div>
     </div>
 

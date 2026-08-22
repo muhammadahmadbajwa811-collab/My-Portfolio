@@ -8,8 +8,16 @@
   exports fresh JSON files to drop into /data.
 
   Publishing flow:
-    edit → export JSON → replace files in /data
-    → commit & push → Vercel redeploys
+    edit → Publish changes → one commit to GitHub
+    → Vercel redeploys automatically
+
+  Before writing, publish re-reads each data file
+  from GitHub. If a file moved since this editor
+  loaded it (published from another device), it
+  asks instead of silently overwriting.
+
+  Manual fallback: export JSON → replace files in
+  /data → commit & push.
   ============================================
 */
 
@@ -122,9 +130,43 @@ function saveDraft() {
 }
 
 function isDirty(sectionId) {
-  return (
-    JSON.stringify(state[sectionId]) !== JSON.stringify(PUBLISHED[sectionId])
-  );
+  return !sameJson(state[sectionId], PUBLISHED[sectionId]);
+}
+
+/* ============================================
+   JSON comparison
+   ============================================
+   canonical() sorts object keys so that pure
+   re-formatting or a reordered key never counts
+   as a change. Array order still matters — it is
+   the display order on the site.
+   ============================================ */
+
+function canonical(value) {
+  if (Array.isArray(value)) {
+    return value.map(function (item) {
+      return canonical(item);
+    });
+  }
+  if (value && typeof value === "object") {
+    const sorted = {};
+    Object.keys(value)
+      .sort()
+      .forEach(function (key) {
+        sorted[key] = canonical(value[key]);
+      });
+    return sorted;
+  }
+  return value;
+}
+
+function sameJson(a, b) {
+  return JSON.stringify(canonical(a)) === JSON.stringify(canonical(b));
+}
+
+/* exactly how a data file is written to the repo */
+function serialize(value) {
+  return JSON.stringify(value, null, 2) + "\n";
 }
 
 /* ============================================
@@ -1148,6 +1190,58 @@ function validateSection() {
   return ok;
 }
 
+/* ============================================
+   Pre-publish checks
+   ============================================
+   validateSection() can only see the section on
+   screen, so walk every edited section before a
+   publish and stop on the first problem. The JSON
+   check mirrors scripts/validate-data.mjs so a
+   broken file is refused here instead of failing
+   the Vercel build a minute later.
+   ============================================ */
+
+const CONFLICT_RE = /^(<<<<<<<|=======|>>>>>>>)/m;
+
+function findDataProblem(section) {
+  let text;
+  try {
+    text = serialize(state[section.id]);
+  } catch (err) {
+    return section.file + " could not be turned into JSON — " + err.message;
+  }
+  if (CONFLICT_RE.test(text)) {
+    return (
+      section.file + " still contains git conflict markers — clean that field."
+    );
+  }
+  try {
+    JSON.parse(text);
+  } catch (err) {
+    return section.file + " is not valid JSON — " + err.message;
+  }
+  return null;
+}
+
+function validateDirtySections(dirty) {
+  const wasActive = activeSection;
+  for (let i = 0; i < dirty.length; i++) {
+    const section = dirty[i];
+    renderSection(section.id);
+    if (!validateSection()) {
+      toast("Fix the highlighted field in " + section.label + " first");
+      return false;
+    }
+    const problem = findDataProblem(section);
+    if (problem) {
+      toast(problem);
+      return false;
+    }
+  }
+  renderSection(wasActive);
+  return true;
+}
+
 function downloadJson(filename, data) {
   const blob = new Blob([JSON.stringify(data, null, 2) + "\n"], {
     type: "application/json",
@@ -1254,6 +1348,160 @@ async function githubRequest(cfg, method, path, body) {
   return response.json();
 }
 
+function decodeBase64Utf8(value) {
+  const binary = atob(String(value).replace(/\s/g, ""));
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) {
+    bytes[i] = binary.charCodeAt(i);
+  }
+  return new TextDecoder("utf-8").decode(bytes);
+}
+
+/* what one data file looks like on the branch right now.
+   null = the file does not exist there yet. */
+async function fetchRemoteSection(cfg, section) {
+  const path =
+    "/repos/" +
+    cfg.owner +
+    "/" +
+    cfg.repo +
+    "/contents/data/" +
+    section.file +
+    "?ref=" +
+    encodeURIComponent(cfg.branch);
+  let res;
+  try {
+    res = await githubRequest(cfg, "GET", path);
+  } catch (err) {
+    if (err.status === 404) return null;
+    throw err;
+  }
+  if (res.encoding !== "base64" || typeof res.content !== "string") {
+    throw new Error("GitHub returned no readable content for " + section.file);
+  }
+  return JSON.parse(decodeBase64Utf8(res.content));
+}
+
+/* take GitHub's version as both the baseline and the draft */
+function adoptRemote(sectionId, remote) {
+  PUBLISHED[sectionId] = structuredClone(remote);
+  state[sectionId] = structuredClone(remote);
+}
+
+/* ============================================
+   Conflict prompt
+   ============================================ */
+
+let conflictResolver = null;
+
+function settleConflict(choice) {
+  document.getElementById("conflict-modal").classList.add("hidden");
+  const resolve = conflictResolver;
+  conflictResolver = null;
+  if (resolve) resolve(choice);
+}
+
+function askAboutConflicts(sections) {
+  const list = document.getElementById("conflict-list");
+  list.replaceChildren();
+  sections.forEach(function (section) {
+    list.appendChild(el("li", null, "data/" + section.file));
+  });
+  document.getElementById("conflict-modal").classList.remove("hidden");
+  return new Promise(function (resolve) {
+    conflictResolver = resolve;
+  });
+}
+
+function initConflictModal() {
+  document
+    .getElementById("conflict-reload")
+    .addEventListener("click", function () {
+      settleConflict("reload");
+    });
+  document
+    .getElementById("conflict-overwrite")
+    .addEventListener("click", function () {
+      settleConflict("overwrite");
+    });
+  document
+    .getElementById("conflict-cancel")
+    .addEventListener("click", function () {
+      settleConflict("cancel");
+    });
+  document
+    .getElementById("conflict-close")
+    .addEventListener("click", function () {
+      settleConflict("cancel");
+    });
+  document
+    .getElementById("conflict-modal")
+    .addEventListener("click", function (event) {
+      if (event.target === event.currentTarget) settleConflict("cancel");
+    });
+}
+
+/* ============================================
+   Pull the latest content into the studio
+   ============================================ */
+
+async function refreshFromGitHub() {
+  const cfg = getPublishConfig();
+  if (!cfg || !cfg.token) {
+    openPublishModal(
+      "Add your GitHub token first — the studio needs it to read the latest content.",
+    );
+    return;
+  }
+
+  const btn = document.getElementById("refresh-remote");
+  const label = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = "Refreshing…";
+
+  try {
+    let updated = 0;
+    let kept = 0;
+    for (let i = 0; i < SECTIONS.length; i++) {
+      const section = SECTIONS[i];
+      const remote = await fetchRemoteSection(cfg, section);
+      if (remote === null || sameJson(remote, PUBLISHED[section.id])) continue;
+      if (isDirty(section.id)) {
+        /* keep the draft, but measure it against reality from now on */
+        PUBLISHED[section.id] = structuredClone(remote);
+        kept++;
+      } else {
+        adoptRemote(section.id, remote);
+        updated++;
+      }
+    }
+    renderSection(activeSection);
+    refreshNavBadges();
+    saveDraft();
+    if (!updated && !kept) {
+      toast("Already up to date with GitHub");
+    } else {
+      toast(
+        "Refreshed — " +
+          updated +
+          " section(s) updated" +
+          (kept ? ", " + kept + " kept as your draft" : ""),
+      );
+    }
+  } catch (err) {
+    if (err.status === 401) {
+      openPublishModal(
+        "GitHub rejected the token (expired or wrong). Create a new one and save again.",
+      );
+    } else {
+      toast("Refresh failed: " + err.message);
+    }
+  } finally {
+    btn.disabled = false;
+    btn.textContent = label;
+  }
+}
+
 async function publishToGitHub() {
   const cfg = getPublishConfig();
   if (!cfg || !cfg.token) {
@@ -1268,8 +1516,7 @@ async function publishToGitHub() {
     toast("Nothing to publish — no changes since the last publish");
     return;
   }
-  if (!validateSection()) {
-    toast("Fix the highlighted fields first");
+  if (!validateDirtySections(dirty)) {
     return;
   }
 
@@ -1296,17 +1543,83 @@ async function publishToGitHub() {
 
   const btn = document.getElementById("publish-btn");
   btn.disabled = true;
-  btn.textContent = "Publishing…";
+  btn.textContent = "Checking…";
 
   const base = "/repos/" + cfg.owner + "/" + cfg.repo;
   try {
-    /* one clean commit via the Git Data API */
+    /* proves the repo and branch exist, so a 404 below
+       really means "that file is missing", nothing else */
     const ref = await githubRequest(
       cfg,
       "GET",
       base + "/git/ref/heads/" + cfg.branch,
     );
-    const parentSha = ref.object.sha;
+
+    /* preflight — did any of these files move since the
+       editor loaded its baseline? */
+    const write = [];
+    const conflicts = [];
+    for (let i = 0; i < dirty.length; i++) {
+      const section = dirty[i];
+      const remote = await fetchRemoteSection(cfg, section);
+      if (remote === null || sameJson(remote, PUBLISHED[section.id])) {
+        write.push(section);
+      } else if (sameJson(remote, state[section.id])) {
+        /* already published from somewhere else, same content */
+        adoptRemote(section.id, remote);
+      } else {
+        conflicts.push({ section: section, remote: remote });
+      }
+    }
+
+    let parentSha = ref.object.sha;
+
+    if (conflicts.length > 0) {
+      /* button stays disabled so a second publish cannot
+         start while this prompt is open */
+      btn.textContent = "Waiting…";
+      const choice = await askAboutConflicts(
+        conflicts.map(function (item) {
+          return item.section;
+        }),
+      );
+
+      if (choice === "reload") {
+        conflicts.forEach(function (item) {
+          adoptRemote(item.section.id, item.remote);
+        });
+        renderSection(activeSection);
+        refreshNavBadges();
+        saveDraft();
+        toast("Loaded GitHub's version — nothing was published");
+        return;
+      }
+      if (choice !== "overwrite") {
+        refreshNavBadges();
+        toast("Publish cancelled — GitHub is unchanged");
+        return;
+      }
+
+      conflicts.forEach(function (item) {
+        write.push(item.section);
+      });
+
+      /* the branch may have moved while the prompt was open */
+      const fresh = await githubRequest(
+        cfg,
+        "GET",
+        base + "/git/ref/heads/" + cfg.branch,
+      );
+      parentSha = fresh.object.sha;
+    }
+
+    if (write.length === 0) {
+      refreshNavBadges();
+      toast("GitHub already has this content — nothing to publish");
+      return;
+    }
+
+    btn.textContent = "Publishing…";
     const parent = await githubRequest(
       cfg,
       "GET",
@@ -1315,12 +1628,12 @@ async function publishToGitHub() {
 
     const tree = await githubRequest(cfg, "POST", base + "/git/trees", {
       base_tree: parent.tree.sha,
-      tree: dirty.map(function (section) {
+      tree: write.map(function (section) {
         return {
           path: "data/" + section.file,
           mode: "100644",
           type: "blob",
-          content: JSON.stringify(state[section.id], null, 2) + "\n",
+          content: serialize(state[section.id]),
         };
       }),
     });
@@ -1328,7 +1641,7 @@ async function publishToGitHub() {
     const commit = await githubRequest(cfg, "POST", base + "/git/commits", {
       message:
         "Update site content via Admin Studio (" +
-        dirty
+        write
           .map(function (section) {
             return section.id;
           })
@@ -1343,7 +1656,7 @@ async function publishToGitHub() {
     });
 
     /* the edited content is now the published content */
-    dirty.forEach(function (section) {
+    write.forEach(function (section) {
       PUBLISHED[section.id] = structuredClone(state[section.id]);
     });
     refreshNavBadges();
@@ -1355,10 +1668,16 @@ async function publishToGitHub() {
       openPublishModal(
         "GitHub rejected the token (expired or wrong). Create a new one and save again.",
       );
+    } else if (err.status === 403) {
+      openPublishModal(
+        "The token is not allowed to write here — it needs Contents: Read and write on this repo.",
+      );
     } else if (err.status === 404) {
       openPublishModal(
         "Repo or branch not found — check owner, repo and branch, and that the token can access this repo.",
       );
+    } else if (err.status === 409 || err.status === 422) {
+      toast("GitHub moved while publishing — press Publish changes again.");
     } else {
       toast("Publish failed: " + err.message);
     }
@@ -1369,6 +1688,10 @@ async function publishToGitHub() {
 }
 
 function initPublish() {
+  initConflictModal();
+  document
+    .getElementById("refresh-remote")
+    .addEventListener("click", refreshFromGitHub);
   document
     .getElementById("publish-btn")
     .addEventListener("click", publishToGitHub);

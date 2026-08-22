@@ -13,14 +13,14 @@ Classic multi-page site: **HTML for content**, **CSS for style**, **JavaScript o
 
 Vite + Tailwind build the production files into `dist/` (published on Vercel).
 
-| Page | File | What it is |
-| ---- | ---- | ---------- |
-| Home | `pages/index.html` | Hero, about, education, skills, experience, contact |
-| Projects | `pages/projects.html` | List of project cards |
-| Project detail | `pages/project-*.html` | Full write-up for each project |
-| Certificates | `pages/certificates.html` | Filterable certificate gallery |
-| Message | `pages/message.html` | Contact form → Gmail |
-| Admin Studio | `pages/admin.html` | Private content editor (not linked anywhere) |
+| Page           | File                      | What it is                                          |
+| -------------- | ------------------------- | --------------------------------------------------- |
+| Home           | `pages/index.html`        | Hero, about, education, skills, experience, contact |
+| Projects       | `pages/projects.html`     | List of project cards                               |
+| Project detail | `pages/project-*.html`    | Full write-up for each project                      |
+| Certificates   | `pages/certificates.html` | Filterable certificate gallery                      |
+| Message        | `pages/message.html`      | Contact form → Gmail                                |
+| Admin Studio   | `pages/admin.html`        | Private content editor (not linked anywhere)        |
 
 The root `index.html` only redirects visitors to `pages/index.html` (so `/` works on Vercel).
 
@@ -111,6 +111,25 @@ Set an expiry you're comfortable with; when the token expires, just generate a n
 one and paste it again. After publishing from another device, run `git pull` on the
 PC before editing files locally, so the local copy has the new content.
 
+### Editing from more than one device
+
+Publishing re-reads each `data/*.json` from GitHub first and compares it with the
+copy the editor started from. Three outcomes:
+
+- **Unchanged** — it publishes normally.
+- **Already the same content** — nothing to commit; the studio just catches up.
+- **Changed elsewhere** — it stops and asks, instead of overwriting the newer
+  content. Choose _Load GitHub's version_ (drop your draft for those files) or
+  _Publish mine anyway_ (deliberately replace it).
+
+**Refresh from GitHub** (in the sidebar) pulls the latest content into the studio at
+any time — use it before editing on a second device and the prompt never appears.
+Sections you have unpublished drafts in keep their drafts.
+
+Every edited section is validated before a publish, not just the one on screen, and
+the JSON is checked against the same rules as `npm run validate` — so a broken file
+is refused in the studio rather than failing the Vercel build a minute later.
+
 If `git pull` ever reports a **merge conflict**, do not commit until the conflict is
 resolved (no `<<<<<<<` markers left in any file). Every build runs
 `npm run validate` first — invalid JSON or leftover conflict markers fail the build
@@ -118,7 +137,7 @@ on purpose, so a broken `data/*.json` cannot go live on Vercel again.
 
 ### Manual fallback (no token needed)
 
-1. **Export** — *Download hero.json* (per section) or *Export JSON* for all files.
+1. **Export** — _Download hero.json_ (per section) or _Export JSON_ for all files.
 2. **Replace** the downloaded files inside the **`data/`** folder of this project.
 3. **Commit & push** — Vercel rebuilds and the live site updates.
 
@@ -129,10 +148,10 @@ Notes:
 - A brand-new project card still needs its own `pages/project-<id>.html` detail page
   (and an entry in `vite.config.js`'s `projectIds`).
 - The password gate is a convenience lock, not bank security: the editor only ever
-  changes JSON in *your* browser, and nothing goes live until you publish (or push).
+  changes JSON in _your_ browser, and nothing goes live until you publish (or push).
 - Keep the GitHub token private — anyone with it can change this repo's contents.
   If a device is lost, revoke the token on GitHub (Settings → Developer settings).
-- *Discard draft* (per section) or *Discard all drafts* returns to the published content.
+- _Discard draft_ (per section) or _Discard all drafts_ returns to the published content.
 
 You can also edit `data/*.json` directly in a code editor — the admin panel is just a
 friendlier way to do the same thing.
@@ -151,13 +170,13 @@ Hosted on **Vercel**. Build: `npm run build` · output: `dist/`.
 
 This is a static site, so there is no login database to “hack,” but these protections are in place:
 
-| Protection | Where |
-| ---------- | ----- |
-| HTTPS + HSTS, clickjacking block, MIME sniffing block | `vercel.json` headers |
-| Content Security Policy (limits scripts, frames, form posts) | `vercel.json` |
-| Contact form validation, honeypot, rate limit, safe DOM updates | `js/contact.js` |
-| Safe project redirects (whitelist only) | `js/project-redirect.js` |
-| External links use `rel="noreferrer"` | HTML pages |
+| Protection                                                      | Where                    |
+| --------------------------------------------------------------- | ------------------------ |
+| HTTPS + HSTS, clickjacking block, MIME sniffing block           | `vercel.json` headers    |
+| Content Security Policy (limits scripts, frames, form posts)    | `vercel.json`            |
+| Contact form validation, honeypot, rate limit, safe DOM updates | `js/contact.js`          |
+| Safe project redirects (whitelist only)                         | `js/project-redirect.js` |
+| External links use `rel="noreferrer"`                           | HTML pages               |
 
 After deploy, confirm the contact form still sends and LinkedIn project videos still load. If a CSP rule is too strict, adjust `Content-Security-Policy` in `vercel.json`.
 
