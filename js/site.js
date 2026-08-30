@@ -61,6 +61,11 @@ let menuOpen = false;
 function setMenu(open) {
   menuOpen = open;
   if (mobileMenu) mobileMenu.classList.toggle("hidden", !open);
+  document.body.classList.toggle("nav-open", open);
+  if (menuBtn) {
+    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  }
 
   if (burger1 && burger2) {
     if (open) {
@@ -100,6 +105,12 @@ if (menuBtn && mobileMenu) {
 
   document.addEventListener("keydown", function (event) {
     if (event.key === "Escape" && menuOpen) setMenu(false);
+  });
+
+  window.addEventListener("resize", function () {
+    if (menuOpen && window.matchMedia("(min-width: 1024px)").matches) {
+      setMenu(false);
+    }
   });
 }
 

@@ -38,6 +38,11 @@
     max-width: 100%;
   }
 
+  a[href],
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
   body {
     margin: 0;
     width: 100%;
@@ -83,30 +88,35 @@
     width: 100%;
     max-width: 100%;
     margin-inline: auto;
-    padding-inline: 1rem;
+    padding-inline: max(1rem, env(safe-area-inset-left, 0px))
+      max(1rem, env(safe-area-inset-right, 0px));
   }
 
   @media (min-width: 640px) {
     .site-shell {
-      padding-inline: 1.5rem;
+      padding-inline: max(1.5rem, env(safe-area-inset-left, 0px))
+        max(1.5rem, env(safe-area-inset-right, 0px));
     }
   }
 
   @media (min-width: 1024px) {
     .site-shell {
-      padding-inline: 2.5rem;
+      padding-inline: max(2.5rem, env(safe-area-inset-left, 0px))
+        max(2.5rem, env(safe-area-inset-right, 0px));
     }
   }
 
   @media (min-width: 1280px) {
     .site-shell {
-      padding-inline: 3.5rem;
+      padding-inline: max(3.5rem, env(safe-area-inset-left, 0px))
+        max(3.5rem, env(safe-area-inset-right, 0px));
     }
   }
 
   @media (min-width: 1536px) {
     .site-shell {
-      padding-inline: 4.5rem;
+      padding-inline: max(4.5rem, env(safe-area-inset-left, 0px))
+        max(4.5rem, env(safe-area-inset-right, 0px));
     }
   }
 
@@ -212,6 +222,7 @@
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
+    cursor: pointer;
     border-radius: 0.5rem;
     background: var(--color-navy);
     color: #fff;
@@ -219,16 +230,21 @@
     font-size: 0.875rem;
     font-weight: 500;
     letter-spacing: 0.01em;
-    transition: background 0.2s ease;
+    box-shadow: 0 0 0 0 transparent;
+    transition:
+      background 0.2s ease,
+      box-shadow 0.2s ease;
   }
   .btn-primary:hover {
     background: var(--color-navy-deep);
+    box-shadow: 0 0 0 2px var(--color-gold);
   }
 
   .btn-ghost {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
+    cursor: pointer;
     border-radius: 0.5rem;
     border: 1px solid rgba(0, 51, 102, 0.2);
     background: rgba(255, 255, 255, 0.85);
@@ -236,19 +252,23 @@
     padding: 0.85rem 1.45rem;
     font-size: 0.875rem;
     font-weight: 500;
+    box-shadow: 0 0 0 0 transparent;
     transition:
       border-color 0.2s ease,
-      background 0.2s ease;
+      background 0.2s ease,
+      box-shadow 0.2s ease;
   }
   .btn-ghost:hover {
     border-color: var(--color-gold-deep);
     background: #fff;
+    box-shadow: 0 0 0 2px var(--color-gold);
   }
 
   .btn-ghost-light {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
+    cursor: pointer;
     border-radius: 0.5rem;
     border: 1px solid rgba(255, 255, 255, 0.35);
     background: transparent;
@@ -256,13 +276,16 @@
     padding: 0.85rem 1.45rem;
     font-size: 0.875rem;
     font-weight: 500;
+    box-shadow: 0 0 0 0 transparent;
     transition:
       border-color 0.2s ease,
-      background 0.2s ease;
+      background 0.2s ease,
+      box-shadow 0.2s ease;
   }
   .btn-ghost-light:hover {
-    border-color: rgba(255, 255, 255, 0.7);
+    border-color: var(--color-gold);
     background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 0 0 2px var(--color-gold);
   }
 
   .eyebrow {
@@ -610,6 +633,38 @@
   max-width: 100%;
 }
 
+.cert-card .cert-thumb {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.cert-card .cert-thumb img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: contain;
+  object-position: center;
+}
+
+.cert-card .cert-thumb-portrait img {
+  object-position: top center;
+}
+
+.cert-card a,
+.cert-card button {
+  cursor: pointer;
+}
+
+#cert-filters button:hover {
+  box-shadow: 0 0 0 2px var(--color-gold);
+}
+
 .cert-card-foot {
   display: flex;
   flex-wrap: wrap;
@@ -685,5 +740,134 @@
 
   .project-video-shell {
     width: min(100%, 22rem);
+  }
+}
+
+/* Mobile: keep the existing look, fix overflow and tap size */
+body.nav-open {
+  overflow: hidden;
+}
+
+#mobile-menu:not(.hidden) {
+  max-height: min(70svh, calc(100svh - 5.5rem));
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+.hp-field {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+#contact-form {
+  position: relative;
+}
+
+.site-footer a[href^="mailto:"] {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+#cert-filters {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x;
+}
+
+#cert-filters button {
+  min-height: 2.75rem;
+}
+
+.btn-primary,
+.btn-ghost,
+.btn-ghost-light {
+  min-height: 2.75rem;
+}
+
+@supports (padding: env(safe-area-inset-top)) {
+  #site-header {
+    padding-top: calc(1rem + env(safe-area-inset-top, 0px));
+  }
+  @media (min-width: 640px) {
+    #site-header {
+      padding-top: calc(1.5rem + env(safe-area-inset-top, 0px));
+    }
+  }
+  #site-header.site-header--scrolled {
+    padding-top: calc(0.75rem + env(safe-area-inset-top, 0px));
+  }
+  .site-footer {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  #back-to-top {
+    bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+    right: calc(1rem + env(safe-area-inset-right, 0px));
+  }
+  @media (min-width: 640px) {
+    #back-to-top {
+      bottom: calc(1.75rem + env(safe-area-inset-bottom, 0px));
+      right: calc(1.5rem + env(safe-area-inset-right, 0px));
+    }
+  }
+}
+
+@media (max-width: 639px) {
+  .edu-corner {
+    position: static;
+    text-align: left;
+    margin-bottom: 0.75rem;
+  }
+
+  .edu-corner .gold-rule {
+    margin-left: 0;
+  }
+
+  .edu-row {
+    padding-right: 0;
+  }
+
+  #home {
+    padding-top: calc(6rem + env(safe-area-inset-top, 0px));
+  }
+
+  main > .pt-20 {
+    padding-top: calc(5rem + env(safe-area-inset-top, 0px));
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 1rem !important;
+  }
+}
+
+#brand-link {
+  min-width: 0;
+  overflow: hidden;
+}
+
+#site-header .site-shell > div:last-child {
+  flex-shrink: 0;
+}
+
+@media (max-width: 639px) {
+  #home .btn-primary,
+  #home .btn-ghost {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (hover: none) {
+  .cert-card .cert-thumb span {
+    opacity: 0.95;
   }
 }

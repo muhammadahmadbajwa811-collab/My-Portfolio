@@ -23,6 +23,7 @@ function setFilter(filter) {
   filterButtons.forEach(function (btn) {
     const isActive = btn.getAttribute("data-filter") === filter;
     btn.className = isActive ? FILTER_ACTIVE : FILTER_IDLE;
+    btn.setAttribute("aria-pressed", isActive ? "true" : "false");
   });
 
   // Show or hide each card

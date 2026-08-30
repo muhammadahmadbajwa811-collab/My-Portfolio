@@ -136,6 +136,35 @@
   color: var(--color-muted);
 }
 
+/* Checkbox field — label sits beside the box, not above it */
+.admin-toggle-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  cursor: pointer;
+}
+
+.admin-toggle {
+  margin-top: 0.15rem;
+  height: 1.05rem;
+  width: 1.05rem;
+  flex: none;
+  accent-color: var(--color-navy);
+  cursor: pointer;
+}
+
+.admin-toggle-copy {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.admin-toggle-copy > .admin-hint {
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: var(--color-muted);
+}
+
 .admin-grid-2 {
   display: grid;
   gap: 1rem;
@@ -229,6 +258,29 @@
   border-style: solid;
 }
 
+/* A divider inside an item card, grouping its fields */
+.admin-sub-head {
+  grid-column: 1 / -1;
+  margin-top: 0.4rem;
+}
+
+/* A list nested inside an item card (project media, documents) */
+.admin-nest {
+  grid-column: 1 / -1;
+  border-left: 2px solid var(--color-line);
+  padding-left: 0.9rem;
+}
+
+.admin-nest .admin-item {
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.admin-nest .admin-add-btn {
+  margin-top: 0.7rem;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.76rem;
+}
+
 /* Small helper buttons (copy / download / discard) */
 .admin-chip-btn {
   display: inline-flex;
@@ -289,6 +341,14 @@
   margin-bottom: 1.25rem;
 }
 
+.admin-preview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
 .admin-preview-label {
   font-family: var(--font-mono, "IBM Plex Mono", monospace);
   font-size: 10px;
@@ -297,6 +357,22 @@
   text-transform: uppercase;
   color: var(--color-muted);
   margin-bottom: 0.75rem;
+}
+
+/* the caption in the header row sits beside the toggle, not above content */
+.admin-preview-head .admin-preview-label {
+  margin-bottom: 0;
+}
+
+/*
+  Whole-section previews (the hero, the timeline, all four page
+  titles) can run taller than the screen. Cap them and scroll
+  inside, so the form fields never get pushed out of reach.
+*/
+.admin-preview-body {
+  max-height: 68vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 /* Publish setup modal */

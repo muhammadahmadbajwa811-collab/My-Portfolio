@@ -8,7 +8,58 @@
       "year": "2026",
       "summary": "A movie recommendation platform that serves every user a personalised movie pick each day based on their favourite genres, wrapped in a full cinematic browsing experience.",
       "stack": ["Node.js", "Express", "MySQL", "Vanilla JS"],
-      "more": 1
+      "more": 1,
+      "detail": {
+        "links": {
+          "github": "https://github.com/muhammadahmadbajwa811-collab/CineVerdex",
+          "linkedin": "https://www.linkedin.com/posts/muhammad-ahmad-bajwa-b7594b381_databasesystems-fullstackdevelopment-nodejs-activity-7481725571434196992-JbcM",
+          "demo": ""
+        },
+        "video": {
+          "url": "https://www.linkedin.com/posts/muhammad-ahmad-bajwa-b7594b381_databasesystems-fullstackdevelopment-nodejs-activity-7481725571434196992-JbcM",
+          "title": "CineVerdex LinkedIn video"
+        },
+        "overview": "For my Database Systems project, my team and I built CineVerdex — a movie recommendation platform where you get a personalised movie pick every single day based on your favourite genres, plus a full cinematic browsing experience around it. The recommendation engine runs on a daily cron job that matches users to movies by genre interest. We designed the database from scratch (ERDs, normalisation, relational integrity) and built secure REST APIs with Express — no frontend frameworks, just fundamentals done right.",
+        "built": [
+          "Daily personalised movie recommendations driven by a cron job matching users to titles by genre interest.",
+          "Sign-up with genre preference selection, plus browse with search, filters and sorting.",
+          "Watchlist statuses: Planning, Watching, Completed and Dropped.",
+          "Star ratings and reviews with spoiler tags, plus notifications for each daily pick.",
+          "Badge rewards for engagement and a full admin panel to manage the platform.",
+          "Database designed from scratch — ERDs, normalisation and relational integrity.",
+          "Secure REST APIs with Node.js and Express; vanilla JavaScript on the frontend."
+        ],
+        "learned": [
+          "Designing a real relational schema end to end.",
+          "Building secure APIs and wiring a recommendation workflow.",
+          "Seeing how cron jobs, user preferences and content catalogues fit together."
+        ],
+        "future": [],
+        "futureNote": "",
+        "techStack": ["Node.js", "Express", "MySQL", "Vanilla JS", "Cron"],
+        "credits": {
+          "developer": "Muhammad Ahmad Bajwa",
+          "organization": "Department of Computer Science · UET Lahore",
+          "supervisor": "Mam Maimoona",
+          "teammates": "Tayyab Amin, Hafiza Sana Shoukat",
+          "specialThanks": ""
+        },
+        "media": [],
+        "documents": [
+          {
+            "title": "Database Normalization Report",
+            "description": "Full write-up of the CineVerdex schema design and normalisation process.",
+            "file": "/projects/cineverdex/CineVerdex-Database-Normalization-Report.pdf",
+            "embed": true
+          },
+          {
+            "title": "Full Final ERD",
+            "description": "Complete entity-relationship diagram for the CineVerdex database.",
+            "file": "/projects/cineverdex/Full-Final-ERD.pdf",
+            "embed": true
+          }
+        ]
+      }
     },
     {
       "id": "ambunova",
@@ -18,7 +69,88 @@
       "year": "2026",
       "summary": "Smart Ambulance Priority Traffic Control — an Arduino-based 4-way intersection system that grants approaching ambulances automatic green-path priority via Bluetooth or push-button override.",
       "stack": ["Arduino Uno", "HC-05 Bluetooth", "C++", "Arduino IDE"],
-      "more": 4
+      "more": 4,
+      "detail": {
+        "links": {
+          "github": "https://github.com/muhammadahmadbajwa811-collab/AmbuNova",
+          "linkedin": "https://www.linkedin.com/posts/muhammad-ahmad-bajwa-b7594b381_ambunova-smarttrafficsystem-arduino-activity-7468748903484579840-MDiu",
+          "demo": ""
+        },
+        "video": {
+          "url": "https://www.linkedin.com/posts/muhammad-ahmad-bajwa-b7594b381_ambunova-smarttrafficsystem-arduino-activity-7468748903484579840-MDiu",
+          "title": "AmbuNova LinkedIn video"
+        },
+        "overview": "AmbuNova is an embedded, Arduino-based smart traffic control system that gives approaching ambulances automatic priority at a 4-way road intersection. An HC-05 Bluetooth module or a physical push button reports which road the emergency vehicle is approaching from; the Arduino Uno immediately interrupts the normal traffic cycle, brings all roads to red, and switches the reporting road to green. Multiple simultaneous emergencies are handled safely through a FIFO queue, so no request is lost and no two conflicting greens are ever shown. Built for Digital Logic Design at UET Lahore and showcased at the CS Project Exhibition 2026.",
+        "built": [
+          "Three-layer architecture: input (Bluetooth + buttons), Arduino control unit, and four identical road signal modules.",
+          "Normal round-robin cycle: each road gets ~10s green with yellow transitions, continuously interruptible by emergencies.",
+          "HC-05 Bluetooth receives wireless road codes (R1–R4) from an approaching ambulance unit.",
+          "Four physical push buttons (A2–A5) provide manual per-road emergency override for traffic-police use.",
+          "On emergency: force all-red safety buffer, then grant green to the reporting road with no yellow delay.",
+          "FIFO emergency queue (up to 10 pending roads) with duplicate suppression so requests are never dropped or flooded.",
+          "Clear signal (‘N’) marks ambulance clearance; system processes the next queued road or resumes normal cycling.",
+          "Non-blocking waits sliced into 100ms checks so a new emergency can interrupt mid-cycle, not only between roads.",
+          "Fail-safe defaults: startup and recovery always begin all-red — never a false green.",
+          "Hardware: Arduino Uno R3, HC-05, 12 LEDs (R/Y/G × 4 roads), 12× 220Ω resistors, 4 buttons, breadboard/PCB.",
+          "Pin map: Road1 D2–D4, Road2 D5–D7, Road3 D8/D9/D12, Road4 D13/A0/A1; HC-05 on SoftwareSerial D10/D11.",
+          "Presented at the Department of Computer Science Project Exhibition 2026, UET Lahore."
+        ],
+        "learned": [
+          "Designing interruptible traffic-state machines with all-red safety buffers.",
+          "FIFO queueing and debounce for wireless + physical emergency inputs.",
+          "Mapping a full 4-way LED junction and Bluetooth module onto Arduino Uno pins.",
+          "Turning Digital Logic Design theory into a working, exhibition-ready prototype."
+        ],
+        "future": [
+          "AmbuNova 2.0 roadmap builds on this priority-control core as the foundation.",
+          "Real-time GPS tracking of ambulances for smarter dispatch and junction approach.",
+          "Continuous patient vital monitoring (heart rate, SpO2, temperature) inside the ambulance.",
+          "Vibration-based automatic accident detection as an optional trigger.",
+          "GSM / 4G hospital pre-alerts with patient data before arrival.",
+          "Two-way communication between driver and control centre.",
+          "Cloud / web dashboard for hospitals, ambulance services and emergency centres.",
+          "User-friendly mobile app for emergency request and live tracking.",
+          "Scalable IoT integration toward smarter, safer city emergency response."
+        ],
+        "futureNote": "Roadmap concepts beyond the working priority-control prototype (AmbuNova 2.0).",
+        "techStack": [
+          "Arduino Uno",
+          "HC-05 Bluetooth",
+          "C++",
+          "Arduino IDE",
+          "SoftwareSerial",
+          "LEDs & 220Ω Resistors",
+          "Push Buttons",
+          "Digital Logic Design"
+        ],
+        "credits": {
+          "developer": "Muhammad Ahmad Bajwa",
+          "organization": "Department of Computer Science · UET Lahore",
+          "supervisor": "Sir Muzaffar Ali Khan",
+          "teammates": "Faizan Rashid, Syed Ahmad, Adil Mushtaq, Dur E Nayab, Minhaj Usman",
+          "specialThanks": ""
+        },
+        "media": [
+          {
+            "image": "/projects/ambunova/AmbuNova-Wiring-Diagram.webp",
+            "title": "Traffic wiring diagram",
+            "caption": "Corrected Arduino Uno pin map for the 4-road LED signals and HC-05 Bluetooth module."
+          },
+          {
+            "image": "/projects/ambunova/AmbuNova-Pamphlet.webp",
+            "title": "AmbuNova pamphlet — future vision",
+            "caption": "Concept pamphlet outlining AmbuNova 2.0 ideas: tracking, patient monitoring, smart alerts and hospital readiness."
+          }
+        ],
+        "documents": [
+          {
+            "title": "AmbuNova Blueprint",
+            "description": "Full project blueprint and system design document — architecture, components, pin map, algorithm and safety guarantees.",
+            "file": "/projects/ambunova/AmbuNova_Blueprint.docx",
+            "embed": false
+          }
+        ]
+      }
     },
     {
       "id": "luxe-store",
@@ -28,7 +160,57 @@
       "year": "2026",
       "summary": "A complete professional e-commerce platform built from scratch as my CodeAlpha internship task — fully deployed and live on the internet, with a custom dark luxury theme.",
       "stack": ["HTML5", "CSS3", "JavaScript", "Node.js"],
-      "more": 4
+      "more": 4,
+      "detail": {
+        "links": {
+          "github": "https://github.com/muhammadahmadbajwa811-collab/ecommerce",
+          "linkedin": "https://www.linkedin.com/posts/muhammad-ahmad-bajwa-b7594b381_webdevelopment-fullstack-nodejs-activity-7455312153248587777-W1ZD",
+          "demo": "https://fanciful-crostata-aca859.netlify.app/"
+        },
+        "video": {
+          "url": "https://www.linkedin.com/posts/muhammad-ahmad-bajwa-b7594b381_webdevelopment-fullstack-nodejs-activity-7455312153248587777-W1ZD",
+          "title": "LUXE STORE LinkedIn video"
+        },
+        "overview": "LUXE STORE is a complete professional e-commerce platform built from scratch as my CodeAlpha internship task. It is fully deployed and publicly accessible, with a custom dark luxury theme, JWT-secured authentication, a six-table MySQL schema, and a live REST API connecting frontend and backend across Netlify, Render and cloud MySQL hosting.",
+        "built": [
+          "User registration and login secured with JWT authentication and Bcrypt password hashing.",
+          "User dashboard with order history.",
+          "Full shopping cart: add, remove and update quantity.",
+          "Complete order processing and checkout flow.",
+          "Product listings with search, filter and sort.",
+          "Fully responsive layout for mobile and desktop.",
+          "Six-table MySQL schema: users, products, categories, cart, orders, order_items.",
+          "Frontend hosted on Netlify; Express REST API on Render; cloud-hosted MySQL database."
+        ],
+        "learned": [
+          "Building a complete REST API from scratch.",
+          "Database design with foreign keys and transactions.",
+          "Secure authentication with JWT tokens.",
+          "Connecting a frontend to a live backend.",
+          "Deploying a full stack app and debugging real-world CORS, MySQL and hosting issues."
+        ],
+        "future": [],
+        "futureNote": "",
+        "techStack": [
+          "HTML5",
+          "CSS3",
+          "JavaScript",
+          "Node.js",
+          "Express",
+          "MySQL",
+          "JWT",
+          "Bcrypt"
+        ],
+        "credits": {
+          "developer": "Muhammad Ahmad Bajwa",
+          "organization": "CodeAlpha · Full Stack Development Internship",
+          "supervisor": "",
+          "teammates": "",
+          "specialThanks": ""
+        },
+        "media": [],
+        "documents": []
+      }
     },
     {
       "id": "mab-cricket-zone",
@@ -38,7 +220,45 @@
       "year": "2026",
       "summary": "A Windows Forms desktop application built in C# for my Object-Oriented Programming coursework, applying core OOP design to a cricket shop management experience.",
       "stack": ["C#", ".NET", "Windows Forms", "MySQL"],
-      "more": 1
+      "more": 1,
+      "detail": {
+        "links": {
+          "github": "https://github.com/muhammadahmadbajwa811-collab/OOP-Project-MABCricketZone",
+          "linkedin": "https://www.linkedin.com/posts/muhammad-ahmad-bajwa-b7594b381_mabcricketzone-oop-csharp-activity-7475877292989280256-HQLk",
+          "demo": ""
+        },
+        "video": {
+          "url": "https://www.linkedin.com/posts/muhammad-ahmad-bajwa-b7594b381_mabcricketzone-oop-csharp-activity-7475877292989280256-HQLk",
+          "title": "MAB Cricket Zone LinkedIn video"
+        },
+        "overview": "MAB Cricket Zone is a Windows Forms desktop application developed in C# for my Object-Oriented Programming course. It is an enhanced version of my earlier Programming Fundamentals console-based Cricket Shop Management System, redesigned into a complete graphical desktop application using Windows Forms and OOP principles, with MySQL database integration.",
+        "built": [
+          "User authentication and role management.",
+          "Product management for a cricket shop catalogue.",
+          "Shopping cart functionality and order processing.",
+          "User management module for administrative workflows.",
+          "Database integration with MySQL.",
+          "Secure, structured Windows Forms interface.",
+          "Applied encapsulation, abstraction, inheritance and polymorphism throughout the design."
+        ],
+        "learned": [
+          "How OOP principles turn a console project into a real desktop solution.",
+          "Event-driven UI architecture with Windows Forms.",
+          "Connecting a .NET desktop app to MySQL."
+        ],
+        "future": [],
+        "futureNote": "",
+        "techStack": ["C#", ".NET", "Windows Forms", "MySQL", "OOP"],
+        "credits": {
+          "developer": "Muhammad Ahmad Bajwa",
+          "organization": "Department of Computer Science · UET Lahore",
+          "supervisor": "Ma'am Nimra Akram",
+          "teammates": "",
+          "specialThanks": ""
+        },
+        "media": [],
+        "documents": []
+      }
     },
     {
       "id": "spaze-maze-shooter",
@@ -48,7 +268,43 @@
       "year": "2026",
       "summary": "A console-based 2D action maze game written in C++, combining maze navigation with real-time shooting mechanics across progressively harder levels.",
       "stack": ["C++", "Console Graphics", "Game Logic", "Windows API"],
-      "more": 0
+      "more": 0,
+      "detail": {
+        "links": {
+          "github": "https://github.com/muhammadahmadbajwa811-collab/Space-Maze-Shooter",
+          "linkedin": "https://www.linkedin.com/posts/muhammad-ahmad-bajwa-b7594b381_cplusplus-programmingfundamentals-gamedevelopment-activity-7421539803185426432-33ge",
+          "demo": ""
+        },
+        "video": {
+          "url": "https://www.linkedin.com/posts/muhammad-ahmad-bajwa-b7594b381_cplusplus-programmingfundamentals-gamedevelopment-activity-7421539803185426432-33ge",
+          "title": "Spaze Maze Shooter LinkedIn video"
+        },
+        "overview": "Spaze Maze Shooter is a console-based 2D action maze game developed in C++ as part of my Programming Fundamentals coursework. The project integrates maze navigation with shooting mechanics, requiring the player to move through levels, engage enemies and progress through increasingly challenging stages — all inside a clean interactive console interface.",
+        "built": [
+          "Real-time keyboard input handling using Windows console functions.",
+          "Enemy movement and shooting behaviour.",
+          "Health and scoring systems with level-based progression.",
+          "Implements functions, arrays, loops, conditionals and structured game logic.",
+          "Strategic maze navigation combined with combat mechanics."
+        ],
+        "learned": [
+          "Strengthened problem-solving and logic building.",
+          "Hands-on application of programming fundamentals to a complete game loop.",
+          "Experience structuring a non-trivial console application."
+        ],
+        "future": [],
+        "futureNote": "",
+        "techStack": ["C++", "Console Graphics", "Game Logic", "Windows API"],
+        "credits": {
+          "developer": "Muhammad Ahmad Bajwa",
+          "organization": "Department of Computer Science · UET Lahore",
+          "supervisor": "Muhammad Waseem",
+          "teammates": "",
+          "specialThanks": "TA iLsa Javaid"
+        },
+        "media": [],
+        "documents": []
+      }
     },
     {
       "id": "cs-department-website",
@@ -58,7 +314,42 @@
       "year": "2026",
       "summary": "An introductory website for the Department of Computer Science at UET Lahore, designed to highlight the vision, scope and impact of Computer Science.",
       "stack": ["HTML5", "CSS3", "Responsive Layout"],
-      "more": 0
+      "more": 0,
+      "detail": {
+        "links": {
+          "github": "https://github.com/muhammadahmadbajwa811-collab/CS-Department-Website",
+          "linkedin": "https://www.linkedin.com/posts/muhammad-ahmad-bajwa-b7594b381_aictlab-uetlahore-computerscience-activity-7423240214719967232-3-sb",
+          "demo": ""
+        },
+        "video": {
+          "url": "https://www.linkedin.com/posts/muhammad-ahmad-bajwa-b7594b381_aictlab-uetlahore-computerscience-activity-7423240214719967232-3-sb",
+          "title": "CS Department Website — UET Lahore LinkedIn video"
+        },
+        "overview": "An introductory website for the Department of Computer Science at UET Lahore, built for AICT Lab. The site highlights the vision, scope and impact of Computer Science while presenting departmental information in a clear, engaging layout — from AI and cybersecurity to the broader role of computing in society.",
+        "built": [
+          "Presents departmental information in a clear, engaging and structured layout.",
+          "Hand-written semantic HTML and CSS with a focus on readability and hierarchy.",
+          "Communicates the vision and real-world impact of Computer Science.",
+          "Built as a collaborative group project in the first year of the programme."
+        ],
+        "learned": [
+          "Structuring multi-section academic content for the web.",
+          "Collaboration on a frontend group project.",
+          "Presenting departmental messaging with clean HTML and CSS."
+        ],
+        "future": [],
+        "futureNote": "",
+        "techStack": ["HTML5", "CSS3", "Responsive Layout"],
+        "credits": {
+          "developer": "Muhammad Ahmad Bajwa",
+          "organization": "Department of Computer Science · UET Lahore",
+          "supervisor": "Ashir Kamal",
+          "teammates": "Syed Fahad, Dur E Nayab",
+          "specialThanks": ""
+        },
+        "media": [],
+        "documents": []
+      }
     }
   ]
 }

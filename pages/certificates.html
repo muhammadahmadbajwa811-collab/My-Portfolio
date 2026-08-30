@@ -10,8 +10,9 @@
 -->
 
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#f0f2f5" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta
       name="description"
       content="Licenses, certifications, internships and awards earned by Muhammad Ahmad Bajwa."
@@ -58,7 +59,7 @@
             class="relative grid h-11 w-11 place-items-center rounded-lg bg-[var(--color-royal)] font-mono text-sm font-semibold tracking-tight text-white"
             >MAB</span
           >
-          <span class="hidden min-w-0 text-sm leading-tight sm:block">
+          <span class="min-w-0 text-sm leading-tight">
             <span
               class="heading-sm block truncate text-sm max-[380px]:max-w-[9rem] sm:max-w-[12rem] sm:text-[15px] md:max-w-none md:whitespace-nowrap"
               >Muhammad Ahmad Bajwa</span
@@ -120,14 +121,16 @@
           <a
             href="https://www.linkedin.com/in/muhammad-ahmad-bajwa-b7594b381"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             class="btn-primary hidden !px-5 !py-2.5 sm:inline-flex"
             >Connect</a
           >
           <button
             type="button"
             id="menu-toggle"
-            aria-label="Toggle navigation menu"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
             class="glass grid h-11 w-11 place-items-center rounded-lg lg:hidden"
           >
             <span class="relative block h-3.5 w-5">
@@ -143,7 +146,7 @@
           </button>
         </div>
       </nav>
-      <div id="mobile-menu" class="mx-5 mt-3 hidden lg:hidden">
+      <div id="mobile-menu" class="site-shell mt-3 hidden lg:hidden">
         <div class="glass grid gap-1 rounded-xl p-3">
           <a
             href="index.html#home"
@@ -190,7 +193,7 @@
           <a
             href="https://www.linkedin.com/in/muhammad-ahmad-bajwa-b7594b381"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             class="btn-primary mt-1 justify-center"
             >Connect on LinkedIn</a
           >
@@ -226,7 +229,7 @@
             <p
               class="mt-4 max-w-2xl text-base leading-relaxed text-[var(--color-ink-soft)] sm:mt-5 sm:text-lg md:max-w-3xl md:text-xl"
             >
-              Credentials from Google, Coursera, LinkedIn Learning and
+              Credentials from Google, Coursera, LinkedIn Learning, DataCamp and
               DigiSkills.pk, plus internships, bootcamps and competitions — each
               shown with its original certificate. Tap any card to open the full
               image.
@@ -274,7 +277,7 @@
             <a
               href="https://www.linkedin.com/in/muhammad-ahmad-bajwa-b7594b381"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               class="inline-flex items-center gap-2 text-[13px] text-white/70 transition hover:text-white"
             >
               <svg
@@ -291,7 +294,7 @@
             <a
               href="https://github.com/muhammadahmadbajwa811-collab"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               class="inline-flex items-center gap-2 text-[13px] text-white/70 transition hover:text-white"
             >
               <svg

@@ -1,0 +1,201 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --color-void: #000000;
+  --color-abyss: #0a0a12;
+  --color-starlight: #7dd3fc;
+  --color-nebula: #c084fc;
+  --color-plasma: #f0abfc;
+  --color-stardust: #fcd34d;
+}
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scrollbar-color: #3b2d6b transparent;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-void);
+    color: #eceef5;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: rgba(232, 121, 249, 0.35);
+    color: #fff;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #000000;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #60a5fa, #c084fc, #f0abfc);
+    border-radius: 99px;
+    border: 3px solid #000000;
+  }
+}
+
+@layer components {
+  .glass {
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.07),
+      rgba(255, 255, 255, 0.015)
+    );
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .text-gradient {
+    background: linear-gradient(100deg, #93c5fd 0%, #c084fc 42%, #f0abfc 72%, #fde68a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Faint nebula clouds for section backdrops — kept subtle over pure black */
+  .nebula-veil {
+    background:
+      radial-gradient(ellipse 42% 34% at 22% 18%, rgba(110, 70, 200, 0.1), transparent 70%),
+      radial-gradient(ellipse 36% 30% at 78% 12%, rgba(56, 120, 220, 0.08), transparent 70%),
+      radial-gradient(ellipse 30% 26% at 55% 45%, rgba(219, 80, 200, 0.05), transparent 70%);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% center;
+  }
+  to {
+    background-position: -200% center;
+  }
+}
+
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: var(--star-min, 0.25);
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.35);
+  }
+}
+
+@keyframes shoot {
+  0% {
+    transform: rotate(var(--shoot-angle, -35deg)) translateX(0);
+    opacity: 0;
+  }
+  2% {
+    opacity: 0.95;
+  }
+  11% {
+    transform: rotate(var(--shoot-angle, -35deg)) translateX(-92vw);
+    opacity: 0;
+  }
+  100% {
+    transform: rotate(var(--shoot-angle, -35deg)) translateX(-92vw);
+    opacity: 0;
+  }
+}
+
+.animate-marquee {
+  animation: marquee 32s linear infinite;
+}
+
+.animate-float-soft {
+  animation: float-soft 6s ease-in-out infinite;
+}
+
+.shimmer-text {
+  background: linear-gradient(90deg, #7d76a8 0%, #ffffff 20%, #e9a8ff 40%, #7d76a8 60%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 5s linear infinite;
+}
+
+.star-dot {
+  position: absolute;
+  border-radius: 9999px;
+  background: #fff;
+  box-shadow: 0 0 6px 1px rgba(255, 255, 255, 0.55);
+  animation: twinkle var(--star-duration, 3.5s) ease-in-out infinite;
+  animation-delay: var(--star-delay, 0s);
+}
+
+.shooting-star {
+  position: absolute;
+  height: 2px;
+  width: 130px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #fff 0%, rgba(196, 181, 253, 0.7) 35%, transparent 100%);
+  box-shadow: 0 0 8px 1px rgba(255, 255, 255, 0.35);
+  opacity: 0;
+  animation: shoot var(--shoot-duration, 9s) linear infinite;
+  animation-delay: var(--shoot-delay, 0s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee,
+  .animate-float-soft,
+  .shimmer-text,
+  .star-dot,
+  .shooting-star {
+    animation: none;
+  }
+  .star-dot {
+    opacity: 0.6;
+  }
+}

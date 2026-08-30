@@ -23,7 +23,16 @@
 
 import "../css/styles.css";
 import "../css/admin.css";
-import { buildProjectCard, buildCertCard } from "./render.js";
+import {
+  previewHero,
+  previewAbout,
+  previewSkills,
+  previewExperience,
+  previewProject,
+  previewCertificate,
+  previewContact,
+  previewMeta,
+} from "./admin-preview.js";
 
 import heroData from "../data/hero.json";
 import aboutData from "../data/about.json";
@@ -52,6 +61,7 @@ const PUBLISHED = {
 const DRAFT_KEY = "mabAdmin.draft.v1";
 const PASS_KEY = "mabAdmin.passHash.v1";
 const UNLOCK_KEY = "mabAdmin.unlocked";
+const PREVIEW_KEY = "mabAdmin.previewHidden.v1";
 
 const state = structuredClone(PUBLISHED);
 
@@ -72,6 +82,14 @@ try {
 
 let activeSection = "hero";
 let saveTimer = null;
+
+/* preview folded away? remembered per browser */
+let previewHidden = false;
+try {
+  previewHidden = localStorage.getItem(PREVIEW_KEY) === "1";
+} catch (e) {
+  /* storage blocked — start with the preview open */
+}
 
 /* ============================================
    Small helpers
@@ -94,6 +112,9 @@ function setPath(obj, path, value) {
   const keys = path.split(".");
   const last = keys.pop();
   const target = keys.reduce(function (o, k) {
+    /* A draft saved before this field existed has no parent object
+       to write into — create it rather than throwing. */
+    if (o[k] === null || typeof o[k] !== "object") o[k] = {};
     return o[k];
   }, obj);
   target[last] = value;
@@ -180,6 +201,13 @@ const SECTIONS = [
     file: "hero.json",
     description:
       "The first screen of the home page — headline, typewriter roles, intro, buttons, stats and portrait.",
+    preview: {
+      mode: "section",
+      label: "Live preview — the home page hero",
+      build: function (hero, all) {
+        return previewHero(hero, all.contact);
+      },
+    },
     fields: [
       { type: "heading", label: "Badge & headline" },
       { type: "text", path: "eyebrow", label: "Eyebrow badge", required: true },
@@ -211,7 +239,17 @@ const SECTIONS = [
       {
         type: "text",
         path: "intro.highlight",
-        label: "Intro — bold highlight",
+        label: "Intro — first bold phrase",
+      },
+      {
+        type: "text",
+        path: "intro.mid",
+        label: "Intro — middle (optional)",
+      },
+      {
+        type: "text",
+        path: "intro.highlight2",
+        label: "Intro — second bold phrase (optional)",
       },
       {
         type: "text",
@@ -246,14 +284,14 @@ const SECTIONS = [
       {
         type: "text",
         path: "ctas.resume.label",
-        label: "CV button label",
+        label: "Resume button label",
         required: true,
       },
       {
         type: "url",
         path: "ctas.resume.href",
-        label: "CV file path",
-        hint: "Put the PDF in public/resume/ and reference it like /resume/My-CV.pdf",
+        label: "Resume file path",
+        hint: "Put the PDF in public/resume/ and reference it like /resume/My-Resume.pdf",
         required: true,
       },
       {
@@ -319,6 +357,13 @@ const SECTIONS = [
     file: "about.json",
     description:
       "The “Fundamentals first” paragraphs and your education cards.",
+    preview: {
+      mode: "section",
+      label: "Live preview — the about section and education cards",
+      build: function (about) {
+        return previewAbout(about);
+      },
+    },
     fields: [
       {
         type: "textList",
@@ -390,6 +435,13 @@ const SECTIONS = [
     file: "skills.json",
     description:
       "Skill groups on the home page. Group counters update automatically from the number of rows.",
+    preview: {
+      mode: "section",
+      label: "Live preview — the skills grid",
+      build: function (skills) {
+        return previewSkills(skills);
+      },
+    },
     fields: [
       {
         type: "array",
@@ -420,6 +472,13 @@ const SECTIONS = [
     file: "experience.json",
     description:
       "Internships and society roles shown on the home page timeline.",
+    preview: {
+      mode: "section",
+      label: "Live preview — the experience timeline",
+      build: function (experience) {
+        return previewExperience(experience);
+      },
+    },
     fields: [
       {
         type: "array",
@@ -438,6 +497,7 @@ const SECTIONS = [
             logo: "/assets/",
             logoAlt: "",
             bullets: [],
+            documents: [],
           };
         },
         fields: [
@@ -474,6 +534,43 @@ const SECTIONS = [
             label: "Bullet points (one per row)",
             required: true,
           },
+          {
+            type: "array",
+            path: "documents",
+            label: "Attached documents (LinkedIn-style)",
+            itemName: "Document",
+            itemTitle: function (item) {
+              return item.title || "Untitled document";
+            },
+            template: function () {
+              return {
+                title: "",
+                href: "/docs/",
+                thumb: "",
+              };
+            },
+            fields: [
+              {
+                type: "text",
+                path: "title",
+                label: "Document title",
+                required: true,
+              },
+              {
+                type: "url",
+                path: "href",
+                label: "File path / URL",
+                hint: "e.g. /docs/agreement.docx or /certs/file.webp",
+                required: true,
+              },
+              {
+                type: "url",
+                path: "thumb",
+                label: "Thumbnail image (optional)",
+                hint: "e.g. /docs/agreement-thumb.webp",
+              },
+            ],
+          },
         ],
       },
     ],
@@ -483,30 +580,57 @@ const SECTIONS = [
     label: "Projects",
     file: "projects.json",
     description:
-      "Cards on the projects page. A new detail page still needs its own HTML file — this list controls the gallery.",
-    preview: "project",
+      "The gallery cards and the whole detail page behind each one — video, write-up, tech stack, credits, diagrams and documents. Leave “Detail page” blank on a new project and it is served at project.html?id=<id>, so nothing else has to be created.",
+    preview: {
+      mode: "item",
+      label: "Live preview — click into a project below to see it here",
+      width: "w-full",
+      build: function (project) {
+        return previewProject(project);
+      },
+    },
     fields: [
       {
         type: "array",
         path: "items",
-        label: "Project cards",
+        label: "Projects",
         itemName: "Project",
         itemTitle: function (item) {
           return item.title || "New project";
         },
         template: function () {
           return {
-            id: "new-project",
-            href: "project-new-project.html",
+            id: "",
+            href: "",
             title: "",
             tag: "",
             year: String(new Date().getFullYear()),
             summary: "",
             stack: [],
             more: 0,
+            detail: {
+              links: { github: "", linkedin: "", demo: "" },
+              video: { url: "", title: "" },
+              overview: "",
+              built: [],
+              learned: [],
+              future: [],
+              futureNote: "",
+              techStack: [],
+              credits: {
+                developer: "Muhammad Ahmad Bajwa",
+                organization: "",
+                supervisor: "",
+                teammates: "",
+                specialThanks: "",
+              },
+              media: [],
+              documents: [],
+            },
           };
         },
         fields: [
+          { type: "heading", label: "Gallery card" },
           { type: "text", path: "title", label: "Title", required: true },
           {
             type: "text",
@@ -516,11 +640,19 @@ const SECTIONS = [
           },
           { type: "text", path: "year", label: "Year", required: true },
           {
+            type: "text",
+            path: "id",
+            label: "Id",
+            hint: "Lowercase, hyphens only — becomes project.html?id=…",
+            required: true,
+            pattern: /^[a-z0-9-]+$/,
+            patternMessage: "Lowercase letters, numbers and hyphens only.",
+          },
+          {
             type: "url",
             path: "href",
-            label: "Detail page",
-            hint: "e.g. project-cineverdex.html",
-            required: true,
+            label: "Detail page (optional)",
+            hint: "Only the six original projects have one. Leave blank to use project.html?id=<id>.",
           },
           {
             type: "textarea",
@@ -540,6 +672,165 @@ const SECTIONS = [
             label: "Extra “+N” chip",
             hint: "Shows “+N” after the chips. Use 0 to hide it.",
           },
+
+          { type: "heading", label: "Detail page — links" },
+          {
+            type: "url",
+            path: "detail.links.github",
+            label: "GitHub repository",
+          },
+          { type: "url", path: "detail.links.linkedin", label: "LinkedIn post" },
+          {
+            type: "url",
+            path: "detail.links.demo",
+            label: "Live site",
+            hint: "Adds the “Live site →” button. Leave blank if there is none.",
+          },
+
+          {
+            type: "heading",
+            label: "Detail page — video",
+            hint: "Paste the ordinary LinkedIn post URL or a YouTube link — the embed is worked out for you.",
+          },
+          {
+            type: "url",
+            path: "detail.video.url",
+            label: "Video URL",
+            hint: "Blank hides the video section.",
+          },
+          {
+            type: "text",
+            path: "detail.video.title",
+            label: "Video frame title",
+            hint: "Screen-reader label, e.g. “AmbuNova LinkedIn video”.",
+          },
+
+          { type: "heading", label: "Detail page — write-up" },
+          {
+            type: "textarea",
+            path: "detail.overview",
+            label: "Overview paragraph",
+          },
+          {
+            type: "lines",
+            path: "detail.built",
+            label: "What I built (one bullet per row)",
+          },
+          {
+            type: "lines",
+            path: "detail.learned",
+            label: "What I learned (one bullet per row)",
+          },
+          {
+            type: "lines",
+            path: "detail.future",
+            label: "Future ideas (one bullet per row)",
+            hint: "Empty hides the whole card.",
+          },
+          {
+            type: "text",
+            path: "detail.futureNote",
+            label: "Future ideas — intro line",
+          },
+
+          { type: "heading", label: "Detail page — sidebar" },
+          {
+            type: "lines",
+            path: "detail.techStack",
+            label: "Tech stack chips (one per row)",
+            hint: "Usually longer than the card chips above. Empty falls back to those.",
+          },
+          {
+            type: "text",
+            path: "detail.credits.developer",
+            label: "Developer",
+          },
+          {
+            type: "text",
+            path: "detail.credits.organization",
+            label: "Organization",
+          },
+          {
+            type: "text",
+            path: "detail.credits.supervisor",
+            label: "Supervisor",
+          },
+          {
+            type: "text",
+            path: "detail.credits.teammates",
+            label: "Teammates",
+            hint: "One line, comma separated.",
+          },
+          {
+            type: "text",
+            path: "detail.credits.specialThanks",
+            label: "Special thanks",
+          },
+
+          {
+            type: "array",
+            path: "detail.media",
+            label: "Detail page — diagrams & media",
+            hint: "Empty hides the section.",
+            itemName: "Figure",
+            itemTitle: function (item) {
+              return item.title || "New figure";
+            },
+            template: function () {
+              return { image: "/projects/", title: "", caption: "" };
+            },
+            fields: [
+              {
+                type: "url",
+                path: "image",
+                label: "Image path",
+                hint: "e.g. /projects/ambunova/diagram.png",
+                required: true,
+              },
+              { type: "text", path: "title", label: "Figure heading" },
+              { type: "textarea", path: "caption", label: "Caption" },
+            ],
+          },
+
+          {
+            type: "array",
+            path: "detail.documents",
+            label: "Detail page — project documents",
+            hint: "Empty hides the section.",
+            itemName: "Document",
+            itemTitle: function (item) {
+              return item.title || "New document";
+            },
+            template: function () {
+              return {
+                title: "",
+                description: "",
+                file: "/projects/",
+                embed: false,
+              };
+            },
+            fields: [
+              { type: "text", path: "title", label: "Title", required: true },
+              {
+                type: "textarea",
+                path: "description",
+                label: "Description",
+              },
+              {
+                type: "url",
+                path: "file",
+                label: "File path",
+                hint: "e.g. /projects/cineverdex/report.pdf",
+                required: true,
+              },
+              {
+                type: "toggle",
+                path: "embed",
+                label: "Show the PDF inline on the page",
+                hint: "PDFs only. Otherwise it is just a link plus a download button.",
+              },
+            ],
+          },
         ],
       },
     ],
@@ -550,7 +841,14 @@ const SECTIONS = [
     file: "certificates.json",
     description:
       "The full certificate gallery. Filter counts update automatically from the categories.",
-    preview: "cert",
+    preview: {
+      mode: "item",
+      label: "Live preview — click into a card below to see it here",
+      width: "mx-auto max-w-md",
+      build: function (cert) {
+        return previewCertificate(cert);
+      },
+    },
     fields: [
       {
         type: "lines",
@@ -647,8 +945,23 @@ const SECTIONS = [
     file: "contact.json",
     description:
       "Email, profile links and location used across the site — header, footer, contact CTA and the message form.",
+    preview: {
+      mode: "section",
+      label: "Live preview — the contact call-to-action",
+      width: "mx-auto max-w-xl",
+      build: function (contact) {
+        return previewContact(contact);
+      },
+    },
     fields: [
       { type: "text", path: "email", label: "Email address", required: true },
+      { type: "text", path: "phone", label: "Phone (with country code)" },
+      { type: "text", path: "phoneDisplay", label: "Phone — display format" },
+      {
+        type: "url",
+        path: "whatsapp",
+        label: "WhatsApp chat URL (wa.me)",
+      },
       {
         type: "url",
         path: "linkedin",
@@ -670,6 +983,14 @@ const SECTIONS = [
     file: "meta.json",
     description:
       "Identity, footer text, and browser-tab titles and descriptions.",
+    preview: {
+      mode: "section",
+      label: "Live preview — browser tab, search result and footer",
+      width: "mx-auto max-w-2xl",
+      build: function (meta, all) {
+        return previewMeta(meta, all.contact);
+      },
+    },
     fields: [
       { type: "text", path: "name", label: "Full name", required: true },
       { type: "text", path: "brand", label: "Brand initials", required: true },
@@ -764,6 +1085,32 @@ function attachError(wrap) {
 */
 function buildInput(field, root, basePath, onChange) {
   const fullPath = basePath ? basePath + "." + field.path : field.path;
+
+  /* A checkbox reads better with its label beside the box, so it
+     builds its own wrapper instead of the stacked one below. */
+  if (field.type === "toggle") {
+    const row = el("label", "admin-field admin-toggle-row");
+    const box = el("input", "admin-toggle");
+    box.type = "checkbox";
+    box.checked = getPath(root, fullPath) === true;
+    box.addEventListener("change", function () {
+      setPath(root, fullPath, box.checked);
+      if (onChange) onChange();
+      saveDraft();
+    });
+    const copy = el("span", "admin-toggle-copy");
+    copy.appendChild(el("span", null, field.label));
+    if (field.hint) copy.appendChild(el("span", "admin-hint", field.hint));
+    row.appendChild(box);
+    row.appendChild(copy);
+    /* a checkbox always holds a valid value */
+    box._validate = function () {
+      return true;
+    };
+    box._focusable = box;
+    return { wrap: row, input: box };
+  }
+
   const wrap = fieldLabelNode(field);
   let input;
 
@@ -831,6 +1178,10 @@ function buildInput(field, root, basePath, onChange) {
         ? value.length === 0
         : String(value == null ? "" : value).trim() === "";
       if (empty) message = "This field is required.";
+    }
+    if (!message && field.pattern) {
+      const text = String(value == null ? "" : value).trim();
+      if (text && !field.pattern.test(text)) message = field.patternMessage;
     }
     if (!message && field.type === "url") {
       const text = String(value || "").trim();
@@ -942,36 +1293,111 @@ function renderSection(sectionId) {
   head.appendChild(actions);
   panel.appendChild(head);
 
-  /* live preview slot */
+  /* ----- live preview slot -----
+     Two shapes, both re-rendered from `state` on every keystroke:
+       mode "section" — the whole section, as the page shows it
+       mode "item"    — one card from the section's list, the one
+                        you last typed in or clicked into
+     Links inside a preview are inert, so a stray click on a
+     rendered button cannot navigate away from the editor. */
+  const previewCfg = section.preview;
   let previewBody = null;
-  if (section.preview) {
+  let previewItem = null;
+
+  if (previewCfg) {
     const preview = el("div", "admin-preview");
-    preview.appendChild(
-      el(
-        "p",
-        "admin-preview-label",
-        "Live preview — click into a card below to see it here",
-      ),
+
+    const previewHead = el("div", "admin-preview-head");
+    previewHead.appendChild(el("p", "admin-preview-label", previewCfg.label));
+    const toggle = el(
+      "button",
+      "admin-chip-btn",
+      previewHidden ? "Show preview" : "Hide preview",
     );
-    previewBody = el("div", "mx-auto max-w-md");
+    toggle.type = "button";
+    previewHead.appendChild(toggle);
+    preview.appendChild(previewHead);
+
+    previewBody = el(
+      "div",
+      "admin-preview-body " + (previewCfg.width || "w-full"),
+    );
+    if (previewHidden) previewBody.classList.add("hidden");
     preview.appendChild(previewBody);
+
+    toggle.addEventListener("click", function () {
+      previewHidden = !previewHidden;
+      previewBody.classList.toggle("hidden", previewHidden);
+      toggle.textContent = previewHidden ? "Show preview" : "Hide preview";
+      try {
+        localStorage.setItem(PREVIEW_KEY, previewHidden ? "1" : "0");
+      } catch (e) {
+        /* storage blocked — the choice just won't stick */
+      }
+      if (!previewHidden) paintPreview();
+    });
+
+    preview.addEventListener("click", function (event) {
+      const link = event.target.closest("a");
+      if (link) event.preventDefault();
+    });
     panel.appendChild(preview);
+  }
+
+  /* the section's first array field — the source of "item" previews */
+  function listItems() {
+    const listField = section.fields.find(function (f) {
+      return f.type === "array";
+    });
+    if (!listField) return [];
+    return getPath(state[section.id], listField.path) || [];
+  }
+
+  /*
+    Called with an item to pin the "item" preview to it, or with
+    nothing to just re-render whatever is already showing. The
+    repaint is debounced so holding a key down rebuilds the
+    preview once per pause instead of once per character.
+  */
+  let previewTimer = null;
+
+  function paintPreview() {
+    if (!previewBody || previewHidden) return;
+
+    let data;
+    if (previewCfg.mode === "item") {
+      const items = listItems();
+      if (!items.length) {
+        previewBody.replaceChildren(
+          el("p", "admin-hint", "Nothing to preview yet — add an entry below."),
+        );
+        return;
+      }
+      /* the pinned item may have been deleted since */
+      data = items.indexOf(previewItem) === -1 ? items[0] : previewItem;
+      previewItem = data;
+    } else {
+      data = state[section.id];
+    }
+
+    try {
+      previewBody.replaceChildren(previewCfg.build(data, state));
+    } catch (e) {
+      previewBody.replaceChildren(
+        el(
+          "p",
+          "admin-hint",
+          "Preview unavailable — a field below is still empty or malformed.",
+        ),
+      );
+    }
   }
 
   function showPreview(item) {
     if (!previewBody) return;
-    previewBody.replaceChildren();
-    try {
-      previewBody.appendChild(
-        section.preview === "project"
-          ? buildProjectCard(item)
-          : buildCertCard(item),
-      );
-    } catch (e) {
-      previewBody.appendChild(
-        el("p", "admin-hint", "Preview unavailable for this item."),
-      );
-    }
+    if (item) previewItem = item;
+    clearTimeout(previewTimer);
+    previewTimer = setTimeout(paintPreview, 90);
   }
 
   /* form */
@@ -991,48 +1417,58 @@ function renderSection(sectionId) {
     }
 
     if (field.type === "array" || field.type === "textList") {
-      grid.appendChild(buildArrayEditor(field, section, showPreview));
+      grid.appendChild(buildArrayEditor(field, state[section.id], showPreview));
       return;
     }
 
-    const built = buildInput(field, state[section.id], "", null);
+    const built = buildInput(field, state[section.id], "", showPreview);
     validators.push(built.input);
     grid.appendChild(built.wrap);
   });
 
   panel.appendChild(form);
 
-  /* initial preview: first item */
-  if (previewBody) {
-    const listField = section.fields.find(function (f) {
-      return f.type === "array";
-    });
-    const items = getPath(state[section.id], listField.path);
-    if (items && items.length) showPreview(items[0]);
-  }
+  paintPreview();
 }
 
 /*
   Repeatable editor for arrays of objects (array) and
   arrays of paragraph strings (textList).
+
+  `root` is the object the list hangs off: a whole section at the
+  top level, or one item of an enclosing list when nested — which
+  is how each project's media figures and documents are edited.
+
+  `owners` is the chain of enclosing editors. Validators are tagged
+  with the whole chain so an *outer* rebuild() also drops the ones
+  a nested editor registered, instead of leaking them.
 */
-function buildArrayEditor(field, section, showPreview) {
-  const container = el("div");
+function buildArrayEditor(field, root, showPreview, owners) {
+  const container = el("div", owners ? "admin-nest" : null);
   container.appendChild(el("p", "admin-item-title", field.label));
+  if (field.hint) container.appendChild(el("p", "admin-hint", field.hint));
   const listWrap = el("div", "mt-3");
   container.appendChild(listWrap);
 
-  const root = state[section.id];
+  const chain = (owners || []).concat([field]);
 
   function items() {
-    return getPath(root, field.path);
+    let list = getPath(root, field.path);
+    if (!Array.isArray(list)) {
+      /* missing in an older draft, or a project added before this
+         field existed — start it empty rather than crashing */
+      list = [];
+      setPath(root, field.path, list);
+    }
+    return list;
   }
 
   function rebuild() {
     listWrap.replaceChildren();
-    /* drop stale validators that belonged to this list */
+    /* drop stale validators that belonged to this list, at any depth */
     for (let i = validators.length - 1; i >= 0; i--) {
-      if (validators[i]._listOwner === field) validators.splice(i, 1);
+      const owns = validators[i]._listOwners;
+      if (owns && owns.indexOf(field) !== -1) validators.splice(i, 1);
     }
 
     items().forEach(function (item, index) {
@@ -1107,6 +1543,7 @@ function buildArrayEditor(field, section, showPreview) {
         input.value = item;
         input.addEventListener("input", function () {
           items()[index] = input.value;
+          if (showPreview) showPreview();
           clearFieldError(input);
           saveDraft();
         });
@@ -1121,23 +1558,48 @@ function buildArrayEditor(field, section, showPreview) {
           input.classList.toggle("field-input-error", bad);
           return !bad;
         };
-        input._listOwner = field;
+        input._listOwners = chain;
         validators.push(input);
       } else {
         const inner = el("div", field.twoCol ? "admin-grid-2" : "grid gap-4");
         field.fields.forEach(function (sub) {
-          const built = buildInput(
-            sub,
-            items()[index],
-            sub.path ? "" : "",
-            function () {
-              title.textContent =
-                field.itemTitle(items()[index]) ||
-                field.itemName + " " + (index + 1);
-              if (showPreview) showPreview(items()[index]);
-            },
-          );
-          built.input._listOwner = field;
+          if (sub.type === "heading") {
+            const divider = el("div", "admin-sub-head");
+            divider.appendChild(el("p", "admin-item-title", sub.label));
+            const smallRule = el("span", "gold-rule gold-rule-sm");
+            smallRule.setAttribute("aria-hidden", "true");
+            divider.appendChild(smallRule);
+            if (sub.hint) divider.appendChild(el("p", "admin-hint", sub.hint));
+            inner.appendChild(divider);
+            return;
+          }
+
+          if (sub.type === "array" || sub.type === "textList") {
+            /* A list living inside this item (media, documents). Any
+               edit in there still previews the item that owns it,
+               never the nested row. */
+            inner.appendChild(
+              buildArrayEditor(
+                sub,
+                items()[index],
+                showPreview
+                  ? function () {
+                      showPreview(items()[index]);
+                    }
+                  : null,
+                chain,
+              ),
+            );
+            return;
+          }
+
+          const built = buildInput(sub, items()[index], "", function () {
+            title.textContent =
+              field.itemTitle(items()[index]) ||
+              field.itemName + " " + (index + 1);
+            if (showPreview) showPreview(items()[index]);
+          });
+          built.input._listOwners = chain;
           validators.push(built.input);
           inner.appendChild(built.wrap);
         });
@@ -1164,6 +1626,9 @@ function buildArrayEditor(field, section, showPreview) {
       rebuild();
     });
     listWrap.appendChild(add);
+
+    /* adding, deleting, reordering or duplicating all land here */
+    if (showPreview) showPreview();
   }
 
   rebuild();
@@ -1324,6 +1789,8 @@ function openPublishModal(message) {
 
 function closePublishModal() {
   document.getElementById("publish-modal").classList.add("hidden");
+  const tokenField = document.getElementById("publish-token");
+  if (tokenField) tokenField.value = "";
 }
 
 async function githubRequest(cfg, method, path, body) {

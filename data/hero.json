@@ -9,9 +9,11 @@
     "C++ / C# / Node.js Developer"
   ],
   "intro": {
-    "before": "Building full stack products on solid fundamentals — from ERD to secure API — while leading public relations at the ",
-    "highlight": "Cyber Security Society, UET Lahore",
-    "after": "."
+    "before": "Third-semester Computer Science ",
+    "highlight": "student at UET Lahore",
+    "mid": ", currently a Web Development Intern at ",
+    "highlight2": "GAOTek",
+    "after": " — building WordPress sites and shipping clean, solid full-stack work."
   },
   "ctas": {
     "primary": { "label": "Explore my work", "href": "projects.html" },
@@ -20,18 +22,18 @@
       "href": "https://www.linkedin.com/in/muhammad-ahmad-bajwa-b7594b381"
     },
     "resume": {
-      "label": "Download CV",
-      "href": "/resume/Muhammad-Ahmad-Bajwa-CV.pdf"
+      "label": "Download Resume",
+      "href": "/resume/Muhammad-Ahmad-Bajwa-Resume.pdf"
     }
   },
   "stats": [
     { "value": "6", "label": "Shipped Projects" },
-    { "value": "27", "label": "Certificates & Awards" },
-    { "value": "2", "label": "Dev Internships" },
+    { "value": "38", "label": "Certificates & Awards" },
+    { "value": "4", "label": "Dev Internships" },
     { "value": "2", "label": "Society Roles" }
   ],
   "portrait": {
-    "image": "/assets/ahmad.png",
+    "image": "/assets/ahmad.webp",
     "alt": "Muhammad Ahmad Bajwa portrait",
     "location": "Lahore, Punjab, Pakistan",
     "name": "Muhammad Ahmad Bajwa",
@@ -50,9 +52,13 @@
     "CSS3",
     "NoSQL",
     "Git",
+    "GitHub",
+    "Python",
+    "WordPress",
     "DevOps",
     "OOP",
     "Cybersecurity",
+    "Network Security",
     "Digital Logic Design"
   ]
 }

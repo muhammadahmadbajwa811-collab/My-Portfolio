@@ -1,25 +1,25 @@
 {
   "paragraphs": [
-    "I am pursuing a Bachelor’s in Computer Science at the University of Engineering and Technology, Lahore, as part of the CS-29 batch of 2025–2029. My work sits at the intersection of full stack engineering and cybersecurity — building things that are not only functional, but built on solid fundamentals.",
+    "I am pursuing a Bachelor’s in Computer Science at the University of Engineering and Technology, Lahore (CS-29, 2025–2029), currently in my 3rd semester. My work sits at the intersection of full stack engineering and cybersecurity — building things that are not only functional, but built on solid fundamentals.",
     "From console games in C++ and Windows Forms desktop applications in C#, to a full recommendation platform running on Node.js, Express and MySQL, and an Arduino-based smart ambulance traffic system, I enjoy taking a project from the first sketch all the way to a working, secure build.",
-    "Alongside my degree I serve as Public Relation Lead at the Cyber Security Society UET and as a member of the PR team at the UET Science Society. I have completed full stack development internships with CodeAlpha and Decodelabs, and I hold 18 licenses and certifications from Google, Coursera, LinkedIn Learning and DigiSkills.pk — plus certificates from bootcamps, masterclasses and IT competitions."
+    "I currently intern in web development at GAOTek, with prior full-stack internships at CodeAlpha and Decodelabs. On campus I lead Public Relations at the Cyber Security Society UET and serve on the Public Relations team at the UET Science Society."
   ],
   "education": [
     {
-      "degree": "Bachelor of Science in Computer Science",
+      "degree": "Bachelor's in Computer Science",
       "school": "University of Engineering and Technology, Lahore",
       "score": "GPA 3.78",
       "period": "2025 — Present",
-      "logo": "/assets/logo-uet.png",
+      "logo": "/assets/logo-uet.webp",
       "logoAlt": "University of Engineering and Technology, Lahore logo",
-      "details": "Coursework spanning Programming Fundamentals, Object-Oriented Programming, Data Structures, Database Systems, Digital Logic Design and AICT."
+      "details": "Currently in the 3rd semester of the CS-29 batch (2025–2029), pairing the degree with remote internships and campus leadership in cybersecurity and science societies."
     },
     {
       "degree": "FSc Pre-Engineering (Intermediate)",
       "school": "Aspire College Khanpur, Rahim Yar Khan",
       "score": "A+",
       "period": "2023 — 2025",
-      "logo": "/assets/logo-aspire.png",
+      "logo": "/assets/logo-aspire.webp",
       "logoAlt": "Aspire College Khanpur, Rahim Yar Khan logo",
       "details": "Pre-engineering group with Mathematics, Physics and Chemistry — graduated with an A+ grade."
     },
@@ -28,7 +28,7 @@
       "school": "Ali Higher Secondary School of Sciences, Khanpur",
       "score": "A+",
       "period": "2021 — 2023",
-      "logo": "/assets/logo-ali-school.png",
+      "logo": "/assets/logo-ali-school.webp",
       "logoAlt": "Ali Higher Secondary School of Sciences, Khanpur logo",
       "details": "Science group with Mathematics, Biology, Chemistry and Physics — graduated with an A+ grade."
     }

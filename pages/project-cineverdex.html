@@ -10,7 +10,7 @@
 -->
 
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#f0f2f5" />
     <meta
       name="description"
@@ -25,7 +25,7 @@
     />
     <link rel="stylesheet" href="/css/styles.css" />
   </head>
-  <body data-page="project">
+  <body data-page="project" data-project-id="cineverdex">
     <!-- ========== PAGE BACKGROUND ========== -->
     <div
       aria-hidden="true"
@@ -58,7 +58,7 @@
             class="relative grid h-11 w-11 place-items-center rounded-lg bg-[var(--color-royal)] font-mono text-sm font-semibold tracking-tight text-white"
             >MAB</span
           >
-          <span class="hidden min-w-0 text-sm leading-tight sm:block">
+          <span class="min-w-0 text-sm leading-tight">
             <span
               class="heading-sm block truncate text-sm max-[380px]:max-w-[9rem] sm:max-w-[12rem] sm:text-[15px] md:max-w-none md:whitespace-nowrap"
               >Muhammad Ahmad Bajwa</span
@@ -120,14 +120,16 @@
           <a
             href="https://www.linkedin.com/in/muhammad-ahmad-bajwa-b7594b381"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             class="btn-primary hidden !px-5 !py-2.5 sm:inline-flex"
             >Connect</a
           >
           <button
             type="button"
             id="menu-toggle"
-            aria-label="Toggle navigation menu"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
             class="glass grid h-11 w-11 place-items-center rounded-lg lg:hidden"
           >
             <span class="relative block h-3.5 w-5">
@@ -143,7 +145,7 @@
           </button>
         </div>
       </nav>
-      <div id="mobile-menu" class="mx-5 mt-3 hidden lg:hidden">
+      <div id="mobile-menu" class="site-shell mt-3 hidden lg:hidden">
         <div class="glass grid gap-1 rounded-xl p-3">
           <a
             href="index.html#home"
@@ -190,7 +192,7 @@
           <a
             href="https://www.linkedin.com/in/muhammad-ahmad-bajwa-b7594b381"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             class="btn-primary mt-1 justify-center"
             >Connect on LinkedIn</a
           >
@@ -206,469 +208,7 @@
             class="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.18em] text-[var(--color-muted)] uppercase transition underline-offset-4 hover:underline"
             ><span aria-hidden>&larr;</span> Back to projects</a
           >
-          <article class="mt-8">
-            <div class="flex flex-wrap items-center gap-3">
-              <span
-                class="rounded-md border border-[var(--color-line)] bg-white px-3 py-1 font-mono text-[10px] tracking-[0.14em] text-[var(--color-ink)] uppercase"
-                >Database Systems · Team Project</span
-              >
-              <span class="font-mono text-xs text-[var(--color-muted)]"
-                >2026</span
-              >
-            </div>
-            <h1 class="heading-xl mt-5 break-words text-[2.1rem] sm:text-4xl md:text-5xl">
-              CineVerdex
-            </h1>
-            <span class="gold-rule" aria-hidden="true"></span>
-            <p
-              class="mt-4 max-w-3xl text-base leading-relaxed text-[var(--color-ink-soft)] sm:text-lg"
-            >
-              A movie recommendation platform that serves every user a
-              personalised movie pick each day based on their favourite genres,
-              wrapped in a full cinematic browsing experience.
-            </p>
-            <div class="mt-7 flex flex-wrap gap-3">
-              <a
-                href="https://github.com/muhammadahmadbajwa811-collab/CineVerdex"
-                target="_blank"
-                rel="noreferrer"
-                class="btn-primary"
-                ><svg
-                  viewBox="0 0 24 24"
-                  class="h-4 w-4 fill-current"
-                  aria-hidden
-                >
-                  <path
-                    d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58 0-.29-.01-1.04-.02-2.05-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22 0 1.6-.01 2.89-.01 3.28 0 .32.21.7.82.58A12.01 12.01 0 0 0 24 12c0-6.63-5.37-12-12-12z"
-                  />
-                </svg>
-                GitHub repository</a
-              >
-
-              <a
-                href="https://www.linkedin.com/posts/muhammad-ahmad-bajwa-b7594b381_databasesystems-fullstackdevelopment-nodejs-activity-7481725571434196992-JbcM"
-                target="_blank"
-                rel="noreferrer"
-                class="btn-ghost"
-                ><svg
-                  viewBox="0 0 24 24"
-                  class="h-4 w-4 fill-current"
-                  aria-hidden
-                >
-                  <path
-                    d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"
-                  />
-                </svg>
-                View on LinkedIn</a
-              >
-            </div>
-            <section class="mt-12">
-              <h2 class="heading-md text-xl sm:text-2xl">Project video</h2>
-              <span class="gold-rule gold-rule-sm" aria-hidden="true"></span>
-              <div class="glass project-video-shell mt-5 overflow-hidden rounded-xl">
-                <div
-                  class="project-video"
-                >
-                  <iframe
-                    title="CineVerdex LinkedIn video"
-                    src="https://www.linkedin.com/embed/feed/update/urn:li:activity:7481725571434196992?compact=1"
-                    class="absolute inset-0 h-full w-full border-0"
-                    allowfullscreen
-                    loading="lazy"
-                  ></iframe>
-                </div>
-              </div>
-            </section>
-            <div class="mt-12 grid gap-6 lg:grid-cols-[1.4fr_0.8fr] lg:gap-8">
-              <div class="space-y-6">
-                <section class="glass rounded-xl p-5 sm:p-7">
-                  <h2 class="heading-md text-xl sm:text-2xl">Overview</h2>
-                  <span
-                    class="gold-rule gold-rule-sm"
-                    aria-hidden="true"
-                  ></span>
-                  <p
-                    class="mt-4 text-[15px] leading-relaxed text-[var(--color-ink-soft)] sm:text-base"
-                  >
-                    For my Database Systems project, my team and I built
-                    CineVerdex — a movie recommendation platform where you get a
-                    personalised movie pick every single day based on your
-                    favourite genres, plus a full cinematic browsing experience
-                    around it. The recommendation engine runs on a daily cron
-                    job that matches users to movies by genre interest. We
-                    designed the database from scratch (ERDs, normalisation,
-                    relational integrity) and built secure REST APIs with
-                    Express — no frontend frameworks, just fundamentals done
-                    right.
-                  </p>
-                </section>
-                <section class="glass rounded-xl p-5 sm:p-7">
-                  <h2 class="heading-md text-xl sm:text-2xl">What I built</h2>
-                  <span
-                    class="gold-rule gold-rule-sm"
-                    aria-hidden="true"
-                  ></span>
-                  <ul
-                    class="mt-4 space-y-2.5 border-l border-[var(--color-line)] pl-4"
-                  >
-                    <li
-                      class="text-[15px] leading-relaxed text-[var(--color-ink-soft)]"
-                    >
-                      Daily personalised movie recommendations driven by a cron
-                      job matching users to titles by genre interest.
-                    </li>
-                    <li
-                      class="text-[15px] leading-relaxed text-[var(--color-ink-soft)]"
-                    >
-                      Sign-up with genre preference selection, plus browse with
-                      search, filters and sorting.
-                    </li>
-                    <li
-                      class="text-[15px] leading-relaxed text-[var(--color-ink-soft)]"
-                    >
-                      Watchlist statuses: Planning, Watching, Completed and
-                      Dropped.
-                    </li>
-                    <li
-                      class="text-[15px] leading-relaxed text-[var(--color-ink-soft)]"
-                    >
-                      Star ratings and reviews with spoiler tags, plus
-                      notifications for each daily pick.
-                    </li>
-                    <li
-                      class="text-[15px] leading-relaxed text-[var(--color-ink-soft)]"
-                    >
-                      Badge rewards for engagement and a full admin panel to
-                      manage the platform.
-                    </li>
-                    <li
-                      class="text-[15px] leading-relaxed text-[var(--color-ink-soft)]"
-                    >
-                      Database designed from scratch — ERDs, normalisation and
-                      relational integrity.
-                    </li>
-                    <li
-                      class="text-[15px] leading-relaxed text-[var(--color-ink-soft)]"
-                    >
-                      Secure REST APIs with Node.js and Express; vanilla
-                      JavaScript on the frontend.
-                    </li>
-                  </ul>
-                </section>
-                <section class="glass rounded-xl p-5 sm:p-7">
-                  <h2 class="heading-md text-xl sm:text-2xl">What I learned</h2>
-                  <span
-                    class="gold-rule gold-rule-sm"
-                    aria-hidden="true"
-                  ></span>
-                  <ul
-                    class="mt-4 space-y-2.5 border-l border-[var(--color-line)] pl-4"
-                  >
-                    <li
-                      class="text-[15px] leading-relaxed text-[var(--color-ink-soft)]"
-                    >
-                      Designing a real relational schema end to end.
-                    </li>
-                    <li
-                      class="text-[15px] leading-relaxed text-[var(--color-ink-soft)]"
-                    >
-                      Building secure APIs and wiring a recommendation workflow.
-                    </li>
-                    <li
-                      class="text-[15px] leading-relaxed text-[var(--color-ink-soft)]"
-                    >
-                      Seeing how cron jobs, user preferences and content
-                      catalogues fit together.
-                    </li>
-                  </ul>
-                </section>
-              </div>
-              <aside class="space-y-5">
-                <section class="glass rounded-xl p-5 sm:p-6">
-                  <p
-                    class="font-mono text-[11px] font-semibold tracking-[0.16em] text-[var(--color-navy)] uppercase"
-                  >
-                    Tech stack
-                  </p>
-                  <span
-                    class="gold-rule gold-rule-sm"
-                    aria-hidden="true"
-                  ></span>
-                  <div class="mt-4 flex flex-wrap gap-2">
-                    <span
-                      class="rounded-md border border-[var(--color-line)] bg-white px-2.5 py-1.5 font-mono text-[11px] text-[var(--color-ink)]"
-                      >Node.js</span
-                    ><span
-                      class="rounded-md border border-[var(--color-line)] bg-white px-2.5 py-1.5 font-mono text-[11px] text-[var(--color-ink)]"
-                      >Express</span
-                    ><span
-                      class="rounded-md border border-[var(--color-line)] bg-white px-2.5 py-1.5 font-mono text-[11px] text-[var(--color-ink)]"
-                      >MySQL</span
-                    ><span
-                      class="rounded-md border border-[var(--color-line)] bg-white px-2.5 py-1.5 font-mono text-[11px] text-[var(--color-ink)]"
-                      >Vanilla JS</span
-                    ><span
-                      class="rounded-md border border-[var(--color-line)] bg-white px-2.5 py-1.5 font-mono text-[11px] text-[var(--color-ink)]"
-                      >Cron</span
-                    >
-                  </div>
-                </section>
-                <section class="glass rounded-xl p-5 sm:p-6">
-                  <p
-                    class="font-mono text-[11px] font-semibold tracking-[0.16em] text-[var(--color-navy)] uppercase"
-                  >
-                    Credits
-                  </p>
-                  <span
-                    class="gold-rule gold-rule-sm"
-                    aria-hidden="true"
-                  ></span>
-                  <div
-                    class="mt-4 space-y-3 text-sm text-[var(--color-ink-soft)]"
-                  >
-                    <div>
-                      <p
-                        class="font-mono text-[10px] tracking-[0.14em] text-[var(--color-muted)] uppercase"
-                      >
-                        Developer
-                      </p>
-                      <p class="mt-1 font-medium text-[var(--color-ink)]">
-                        Muhammad Ahmad Bajwa
-                      </p>
-                    </div>
-                    <div>
-                      <p
-                        class="font-mono text-[10px] tracking-[0.14em] text-[var(--color-muted)] uppercase"
-                      >
-                        Organization
-                      </p>
-                      <p class="mt-1 font-medium text-[var(--color-ink)]">
-                        Department of Computer Science · UET Lahore
-                      </p>
-                    </div>
-                    <div>
-                      <p
-                        class="font-mono text-[10px] tracking-[0.14em] text-[var(--color-muted)] uppercase"
-                      >
-                        Supervisor
-                      </p>
-                      <p class="mt-1 font-medium text-[var(--color-ink)]">
-                        Mam Maimoona
-                      </p>
-                    </div>
-                    <div>
-                      <p
-                        class="font-mono text-[10px] tracking-[0.14em] text-[var(--color-muted)] uppercase"
-                      >
-                        Teammates
-                      </p>
-                      <p class="mt-1 font-medium text-[var(--color-ink)]">
-                        Tayyab Amin, Hafiza Sana Shoukat
-                      </p>
-                    </div>
-                  </div>
-                </section>
-                <section class="glass rounded-xl p-5 sm:p-6">
-                  <p
-                    class="font-mono text-[11px] font-semibold tracking-[0.16em] text-[var(--color-navy)] uppercase"
-                  >
-                    Links
-                  </p>
-                  <span
-                    class="gold-rule gold-rule-sm"
-                    aria-hidden="true"
-                  ></span>
-                  <div class="mt-4 flex flex-col gap-3">
-                    <a
-                      href="https://github.com/muhammadahmadbajwa811-collab/CineVerdex"
-                      target="_blank"
-                      rel="noreferrer"
-                      class="inline-flex items-center gap-3 rounded-lg border border-[var(--color-line)] bg-white px-4 py-3 text-sm font-medium text-[var(--color-ink)] transition hover:border-[var(--color-gold-deep)]"
-                      ><span class="text-[var(--color-navy)]"
-                        ><svg
-                          viewBox="0 0 24 24"
-                          class="h-4 w-4 fill-current"
-                          aria-hidden
-                        >
-                          <path
-                            d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58 0-.29-.01-1.04-.02-2.05-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22 0 1.6-.01 2.89-.01 3.28 0 .32.21.7.82.58A12.01 12.01 0 0 0 24 12c0-6.63-5.37-12-12-12z"
-                          /></svg
-                      ></span>
-                      View on GitHub
-                      <span class="ml-auto text-[var(--color-navy)]" aria-hidden
-                        >&rarr;</span
-                      ></a
-                    >
-
-                    <a
-                      href="https://www.linkedin.com/posts/muhammad-ahmad-bajwa-b7594b381_databasesystems-fullstackdevelopment-nodejs-activity-7481725571434196992-JbcM"
-                      target="_blank"
-                      rel="noreferrer"
-                      class="inline-flex items-center gap-3 rounded-lg border border-[var(--color-line)] bg-white px-4 py-3 text-sm font-medium text-[var(--color-ink)] transition hover:border-[var(--color-gold-deep)]"
-                      ><span class="text-[var(--color-navy)]"
-                        ><svg
-                          viewBox="0 0 24 24"
-                          class="h-4 w-4 fill-current"
-                          aria-hidden
-                        >
-                          <path
-                            d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"
-                          /></svg
-                      ></span>
-                      View on LinkedIn
-                      <span class="ml-auto text-[var(--color-navy)]" aria-hidden
-                        >&rarr;</span
-                      ></a
-                    >
-                    <a
-                      href="/projects/cineverdex/CineVerdex-Database-Normalization-Report.pdf"
-                      target="_blank"
-                      rel="noreferrer"
-                      class="inline-flex items-center gap-3 rounded-lg border border-[var(--color-line)] bg-white px-4 py-3 text-sm font-medium text-[var(--color-ink)] transition hover:border-[var(--color-gold-deep)]"
-                      ><svg
-                        viewBox="0 0 24 24"
-                        class="h-4 w-4 fill-[var(--color-navy)]"
-                        aria-hidden
-                      >
-                        <path
-                          d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm1 7V3.5L18.5 9H15zM8 13h8v1.5H8V13zm0 3h8v1.5H8V16zm0-6h5V11H8V10z"
-                        />
-                      </svg>
-                      Database Normalization Report
-                      <span class="ml-auto text-[var(--color-navy)]" aria-hidden
-                        >&rarr;</span
-                      ></a
-                    ><a
-                      href="/projects/cineverdex/Full-Final-ERD.pdf"
-                      target="_blank"
-                      rel="noreferrer"
-                      class="inline-flex items-center gap-3 rounded-lg border border-[var(--color-line)] bg-white px-4 py-3 text-sm font-medium text-[var(--color-ink)] transition hover:border-[var(--color-gold-deep)]"
-                      ><svg
-                        viewBox="0 0 24 24"
-                        class="h-4 w-4 fill-[var(--color-navy)]"
-                        aria-hidden
-                      >
-                        <path
-                          d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm1 7V3.5L18.5 9H15zM8 13h8v1.5H8V13zm0 3h8v1.5H8V16zm0-6h5V11H8V10z"
-                        />
-                      </svg>
-                      Full Final ERD
-                      <span class="ml-auto text-[var(--color-navy)]" aria-hidden
-                        >&rarr;</span
-                      ></a
-                    >
-                  </div>
-                </section>
-              </aside>
-            </div>
-
-            <section class="glass mt-10 w-full rounded-xl p-5 sm:p-7 lg:p-8">
-              <h2 class="heading-md text-xl sm:text-2xl">Project documents</h2>
-              <span class="gold-rule gold-rule-sm" aria-hidden="true"></span>
-              <div class="mt-6 space-y-8">
-                <div>
-                  <div class="flex flex-wrap items-start justify-between gap-3">
-                    <div class="min-w-0 max-w-3xl">
-                      <h3
-                        class="text-base font-semibold text-[var(--color-ink)] sm:text-lg"
-                      >
-                        Database Normalization Report
-                      </h3>
-                      <p class="mt-1 text-sm text-[var(--color-ink-soft)]">
-                        Full write-up of the CineVerdex schema design and
-                        normalisation process.
-                      </p>
-                    </div>
-                    <div class="flex flex-wrap gap-2">
-                      <a
-                        href="/projects/cineverdex/CineVerdex-Database-Normalization-Report.pdf"
-                        target="_blank"
-                        rel="noreferrer"
-                        class="btn-ghost !px-3.5 !py-2 text-xs"
-                        >Open PDF</a
-                      ><a
-                        href="/projects/cineverdex/CineVerdex-Database-Normalization-Report.pdf"
-                        download
-                        class="btn-primary !px-3.5 !py-2 text-xs"
-                        >Download</a
-                      >
-                    </div>
-                  </div>
-                  <div class="project-pdf-wrap">
-                    <div class="project-pdf-mobile">
-                      <p>
-                        PDF preview is not supported in most mobile browsers.
-                        Tap below to open the document.
-                      </p>
-                      <a
-                        href="/projects/cineverdex/CineVerdex-Database-Normalization-Report.pdf"
-                        target="_blank"
-                        rel="noreferrer"
-                        class="btn-primary"
-                        >View document <span aria-hidden>&rarr;</span></a
-                      >
-                    </div>
-                    <iframe
-                      title="Database Normalization Report"
-                      src="/projects/cineverdex/CineVerdex-Database-Normalization-Report.pdf#view=FitH"
-                      class="project-pdf-frame"
-                      loading="lazy"
-                    ></iframe>
-                  </div>
-                </div>
-                <div>
-                  <div class="flex flex-wrap items-start justify-between gap-3">
-                    <div class="min-w-0 max-w-3xl">
-                      <h3
-                        class="text-base font-semibold text-[var(--color-ink)] sm:text-lg"
-                      >
-                        Full Final ERD
-                      </h3>
-                      <p class="mt-1 text-sm text-[var(--color-ink-soft)]">
-                        Complete entity-relationship diagram for the CineVerdex
-                        database.
-                      </p>
-                    </div>
-                    <div class="flex flex-wrap gap-2">
-                      <a
-                        href="/projects/cineverdex/Full-Final-ERD.pdf"
-                        target="_blank"
-                        rel="noreferrer"
-                        class="btn-ghost !px-3.5 !py-2 text-xs"
-                        >Open PDF</a
-                      ><a
-                        href="/projects/cineverdex/Full-Final-ERD.pdf"
-                        download
-                        class="btn-primary !px-3.5 !py-2 text-xs"
-                        >Download</a
-                      >
-                    </div>
-                  </div>
-                  <div class="project-pdf-wrap">
-                    <div class="project-pdf-mobile">
-                      <p>
-                        PDF preview is not supported in most mobile browsers.
-                        Tap below to open the document.
-                      </p>
-                      <a
-                        href="/projects/cineverdex/Full-Final-ERD.pdf"
-                        target="_blank"
-                        rel="noreferrer"
-                        class="btn-primary"
-                        >View document <span aria-hidden>&rarr;</span></a
-                      >
-                    </div>
-                    <iframe
-                      title="Full Final ERD"
-                      src="/projects/cineverdex/Full-Final-ERD.pdf#view=FitH"
-                      class="project-pdf-frame"
-                      loading="lazy"
-                    ></iframe>
-                  </div>
-                </div>
-              </div>
-            </section>
-          </article>
+          <div id="project-detail"></div>
         </div>
       </div>
     </main>
@@ -700,7 +240,7 @@
             <a
               href="https://www.linkedin.com/in/muhammad-ahmad-bajwa-b7594b381"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               class="inline-flex items-center gap-2 text-[13px] text-white/70 transition hover:text-white"
             >
               <svg
@@ -717,7 +257,7 @@
             <a
               href="https://github.com/muhammadahmadbajwa811-collab"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               class="inline-flex items-center gap-2 text-[13px] text-white/70 transition hover:text-white"
             >
               <svg
@@ -834,6 +374,6 @@
         </p>
       </div>
     </div>
-    <script type="module" src="/js/site.js"></script>
+    <script type="module" src="/js/project.js"></script>
   </body>
 </html>

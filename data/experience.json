@@ -1,42 +1,86 @@
 {
   "items": [
     {
-      "role": "Public Relation Lead",
+      "role": "Web Development Intern",
+      "company": "Skillify",
+      "type": "Internship · Remote",
+      "period": "Aug 2026 — Present",
+      "logo": "/assets/logo-skillify.webp",
+      "logoAlt": "Skillify logo",
+      "bullets": [
+        "Working as a Web Development Intern on practical frontend and full-stack tasks for Skillify.",
+        "Building and refining web interfaces with a focus on clean layout, responsiveness and maintainable code.",
+        "Collaborating remotely with the team to ship features and improve the product experience."
+      ],
+      "documents": []
+    },
+    {
+      "role": "Web Development Intern",
+      "company": "GAOTek Inc.",
+      "type": "Internship · Remote",
+      "period": "Aug 2026 — Present",
+      "logo": "/assets/logo-gaotek.webp",
+      "logoAlt": "GAOTek Inc. logo",
+      "bullets": [
+        "Web Development Intern at GAOTek Inc., focused mainly on building and customising websites with WordPress.",
+        "Creating pages, themes and content layouts that stay clean, responsive and easy for clients to update.",
+        "Collaborating remotely from Lahore with the team to ship WordPress sites and iterate on feedback."
+      ],
+      "documents": [
+        {
+          "title": "Agreement Form GAO TEK",
+          "href": "/docs/gaotek-internship-agreement.html",
+          "thumb": "/docs/gaotek-internship-agreement-thumb.webp"
+        }
+      ]
+    },
+    {
+      "role": "Public Relations Lead",
       "company": "Cyber Security Society, UET Lahore",
       "type": "Leadership · On-site",
       "period": "Jun 2026 — Present",
-      "logo": "/assets/logo-css-uet.png",
+      "logo": "/assets/logo-css-uet.webp",
       "logoAlt": "Cyber Security Society, UET Lahore logo",
       "bullets": [
-        "Lead public relations for a society established in collaboration with the National Centre for Cyber Security (NCCS) and KICS.",
+        "Lead Public Relations for the society — campus outreach, event communications and how the society shows up to students.",
         "Drive outreach, communications and community engagement for cybersecurity awareness events on campus.",
         "Coordinate with the technical team to promote hands-on security workshops for students."
-      ]
+      ],
+      "documents": []
     },
     {
       "role": "Member — Public Relations Team",
       "company": "UET Science Society",
       "type": "Society · On-site",
       "period": "Mar 2026 — Present",
-      "logo": "/assets/logo-uet-science.png",
+      "logo": "/assets/logo-uet-science.webp",
       "logoAlt": "UET Science Society logo",
       "bullets": [
-        "Serve on the PR team of one of the largest student science societies at UET Lahore.",
+        "Serve on the Public Relations team of one of the largest student science societies at UET Lahore.",
         "Support outreach and promotion for science events, competitions and student activities.",
         "Collaborate with fellow members to grow engagement across the student community."
-      ]
+      ],
+      "documents": []
     },
     {
       "role": "Full Stack Engineer — Virtual Internship",
       "company": "Decodelabs",
       "type": "Internship · Remote",
       "period": "May 2026 — Jun 2026",
-      "logo": "/assets/logo-decodelabs.png",
+      "durationMonths": 1,
+      "logo": "/assets/logo-decodelabs.webp",
       "logoAlt": "Decodelabs logo",
       "bullets": [
         "Completed the one-month DecodeLabs Virtual Internship Program in Full Stack Development (May 28 — Jun 28, 2026).",
         "Worked on practical projects solving real-world problems across the frontend and backend.",
         "Recognised for dedication, consistency and hands-on problem-solving across collaborative tasks."
+      ],
+      "documents": [
+        {
+          "title": "DecodeLabs Internship Certificate",
+          "href": "/certs/internship-01.webp",
+          "thumb": "/certs/internship-01.webp"
+        }
       ]
     },
     {
@@ -44,12 +88,25 @@
       "company": "CodeAlpha",
       "type": "Internship · Remote",
       "period": "Apr 2026",
-      "logo": "/assets/logo-codealpha.png",
+      "logo": "/assets/logo-codealpha.webp",
       "logoAlt": "CodeAlpha logo",
       "bullets": [
         "Completed the CodeAlpha Virtual Internship Program in Full Stack Development (Apr 1 — Apr 30, 2026).",
         "Built LUXE STORE, a fully deployed e-commerce platform, as the flagship internship task.",
         "Earned a Letter of Recommendation from the CEO for analytical skills and productivity."
+      ],
+      "documents": [
+        {
+          "title": "CodeAlpha Internship Certificate",
+          "href": "/certs/internship-02.webp",
+          "thumb": "/certs/internship-02.webp"
+        },
+        {
+          "title": "Letter of Recommendation",
+          "href": "/certs/internship-03.webp",
+          "thumb": "/certs/internship-03.webp",
+          "portrait": true
+        }
       ]
     }
   ]

@@ -217,7 +217,8 @@ if (!form) {
     event.preventDefault();
 
     /* Honeypot — bots often fill hidden fields */
-    if (form.website && form.website.value) return;
+    const honey = form.querySelector("[data-honeypot]");
+    if (honey && String(honey.value || "").trim()) return;
 
     if (isRateLimited()) {
       showFormError(

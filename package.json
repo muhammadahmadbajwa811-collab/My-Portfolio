@@ -12,7 +12,9 @@
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.3",
+    "mammoth": "^1.12.2",
     "prettier": "^3.9.6",
+    "sharp": "^0.35.4",
     "tailwindcss": "^4.3.3",
     "vite": "^8.1.5"
   },

@@ -5,6 +5,7 @@
       "items": [
         "C++",
         "C#",
+        "Python",
         "JavaScript",
         "ECMAScript 6+ (ES6+)",
         "HTML5",
@@ -15,6 +16,7 @@
       "title": "Frontend",
       "items": [
         "React.js",
+        "WordPress",
         "Responsive Web Design",
         "DOM Manipulation",
         "UI Layout Design",
@@ -48,7 +50,9 @@
       "items": [
         "Cybersecurity Foundations",
         "Security Risk Management",
-        "Security Frameworks & Controls"
+        "Network Security",
+        "Security Frameworks & Controls",
+        "Cyber Ops"
       ]
     },
     {

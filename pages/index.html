@@ -10,8 +10,9 @@
 -->
 
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#f0f2f5" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta
       name="description"
       content="Muhammad Ahmad Bajwa — Computer Science student at UET Lahore, Full Stack Engineer and Cybersecurity enthusiast. C++, C#, Node.js, MySQL."
@@ -60,7 +61,7 @@
             class="relative grid h-11 w-11 place-items-center rounded-lg bg-[var(--color-royal)] font-mono text-sm font-semibold tracking-tight text-white"
             >MAB</span
           >
-          <span class="hidden min-w-0 text-sm leading-tight sm:block">
+          <span class="min-w-0 text-sm leading-tight">
             <span
               class="heading-sm block truncate text-sm max-[380px]:max-w-[9rem] sm:max-w-[12rem] sm:text-[15px] md:max-w-none md:whitespace-nowrap"
               >Muhammad Ahmad Bajwa</span
@@ -122,14 +123,16 @@
           <a
             href="https://www.linkedin.com/in/muhammad-ahmad-bajwa-b7594b381"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             class="btn-primary hidden !px-5 !py-2.5 sm:inline-flex"
             >Connect</a
           >
           <button
             type="button"
             id="menu-toggle"
-            aria-label="Toggle navigation menu"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
             class="glass grid h-11 w-11 place-items-center rounded-lg lg:hidden"
           >
             <span class="relative block h-3.5 w-5">
@@ -145,7 +148,7 @@
           </button>
         </div>
       </nav>
-      <div id="mobile-menu" class="mx-5 mt-3 hidden lg:hidden">
+      <div id="mobile-menu" class="site-shell mt-3 hidden lg:hidden">
         <div class="glass grid gap-1 rounded-xl p-3">
           <a
             href="index.html#home"
@@ -192,7 +195,7 @@
           <a
             href="https://www.linkedin.com/in/muhammad-ahmad-bajwa-b7594b381"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             class="btn-primary mt-1 justify-center"
             >Connect on LinkedIn</a
           >
@@ -239,11 +242,13 @@
               id="hero-intro"
               class="mt-6 max-w-xl text-base leading-relaxed text-[var(--color-ink-soft)] sm:mt-7 sm:text-lg md:text-xl"
             >
-              Building full stack products on solid fundamentals &mdash; from
-              ERD to secure API &mdash; while leading public relations at the
+              Third-semester Computer Science
               <span class="font-semibold text-[var(--color-ink)]"
-                >Cyber Security Society, UET Lahore</span
-              >.
+                >student at UET Lahore</span
+              >, currently a Web Development Intern at
+              <span class="font-semibold text-[var(--color-ink)]">GAOTek</span>
+              — building WordPress sites and shipping clean, solid full-stack
+              work.
             </p>
             <div class="mt-8 flex flex-wrap items-center gap-3 sm:mt-10">
               <a id="hero-cta-primary" href="projects.html" class="btn-primary"
@@ -253,14 +258,14 @@
                 id="hero-cta-linkedin"
                 href="https://www.linkedin.com/in/muhammad-ahmad-bajwa-b7594b381"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 class="btn-ghost"
                 >LinkedIn Profile</a
               >
               <a
                 id="hero-cta-resume"
-                href="/resume/Muhammad-Ahmad-Bajwa-CV.pdf"
-                download="Muhammad-Ahmad-Bajwa-CV.pdf"
+                href="/resume/Muhammad-Ahmad-Bajwa-Resume.pdf"
+                download="Muhammad-Ahmad-Bajwa-Resume.pdf"
                 class="btn-ghost"
               >
                 <svg
@@ -272,7 +277,7 @@
                     d="M12 3a1 1 0 0 1 1 1v9.59l2.3-2.3a1 1 0 1 1 1.4 1.42l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.42L11 13.59V4a1 1 0 0 1 1-1zm-7 14a1 1 0 0 1 1 1v1h12v-1a1 1 0 1 1 2 0v2a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1z"
                   />
                 </svg>
-                <span id="hero-cta-resume-label">Download CV</span>
+                <span id="hero-cta-resume-label">Download Resume</span>
               </a>
             </div>
             <dl
@@ -329,7 +334,7 @@
             >
               <img
                 id="hero-portrait-img"
-                src="/assets/ahmad.png"
+                src="/assets/ahmad.webp"
                 alt="Muhammad Ahmad Bajwa portrait"
                 class="h-full w-full object-cover object-top"
                 fetchpriority="high"
@@ -517,7 +522,7 @@
             href="projects.html"
             class="explore-photo-banner group"
             style="
-              background-image: url('/banners/banner-projects.jpg');
+              background-image: url('/banners/banner-projects.webp');
             "
           >
             <div class="explore-photo-banner__content items-center text-center">
@@ -533,7 +538,7 @@
             href="certificates.html"
             class="explore-photo-banner group"
             style="
-              background-image: url('/banners/banner-certificates.jpg');
+              background-image: url('/banners/banner-certificates.webp');
             "
           >
             <div class="explore-photo-banner__content items-start text-left">
@@ -571,8 +576,8 @@
             >
               I&rsquo;m always open to internships, collaborations on full stack
               or security-focused builds, and conversations with people who love
-              shipping software. Reach me on LinkedIn, GitHub, or drop me an
-              email.
+              shipping software. Reach me on LinkedIn, GitHub, WhatsApp, or drop
+              me an email.
             </p>
             <div
               class="mt-8 flex flex-wrap items-center justify-center gap-3 sm:mt-10"
@@ -581,7 +586,7 @@
                 id="contact-cta-linkedin"
                 href="https://www.linkedin.com/in/muhammad-ahmad-bajwa-b7594b381"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 class="inline-flex items-center gap-2 rounded-lg bg-[var(--color-gold)] px-5 py-3.5 text-sm font-semibold text-[var(--color-navy)] transition hover:bg-[var(--color-gold-deep)]"
               >
                 <svg
@@ -599,7 +604,7 @@
                 id="contact-cta-github"
                 href="https://github.com/muhammadahmadbajwa811-collab"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 class="btn-ghost-light"
               >
                 <svg
@@ -614,6 +619,15 @@
                 View GitHub <span aria-hidden>&rarr;</span>
               </a>
               <a href="message.html" class="btn-ghost-light">Email me</a>
+              <a
+                id="contact-cta-whatsapp"
+                href="https://wa.me/923126106663?text=Hi%20Ahmad%2C%20I%20saw%20your%20portfolio."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-ghost-light"
+              >
+                WhatsApp me
+              </a>
               <a href="projects.html" class="btn-ghost-light"
                 >Review my projects</a
               >
@@ -662,7 +676,7 @@
             <a
               href="https://www.linkedin.com/in/muhammad-ahmad-bajwa-b7594b381"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               class="inline-flex items-center gap-2 text-[13px] text-white/70 transition hover:text-white"
             >
               <svg
@@ -679,7 +693,7 @@
             <a
               href="https://github.com/muhammadahmadbajwa811-collab"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               class="inline-flex items-center gap-2 text-[13px] text-white/70 transition hover:text-white"
             >
               <svg
